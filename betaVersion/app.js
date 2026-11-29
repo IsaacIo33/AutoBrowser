@@ -20,7 +20,9 @@ let whatsnew = `
  -- Added an Announcements button to Settings. (IsaacIo33)
  -- Fixed a bug with the Set all Tabs to be protected button. (IsaacIo33) 
  -- Fixed a bug with the Set current Tab to be protected button. (IsaacIo33) 
- -- Fixed a bug with the Control+w shortcut. (IsaacIo33) 
+ -- Fixed a bug with the Control+w shortcut. (IsaacIo33)
+ -- Fixed a bug where title previews didn't show the full title. (IsaacIo33) 
+ -- Added a Zoom Control feature to Developer tools. (IsaacIo33) 
  `;
 
 let credits = `
@@ -231,6 +233,12 @@ newContainerEl.innerHTML=`
 <input type="range" oninput="setVolume(this.value)" min="0" max="10" value="10">
 <br>
 <hr>
+
+<br>
+<p>Zoom Control:</p>
+<input type="range" oninput="document.querySelector('.activeWebview').setZoomLevel(this.value / 100)" min="0" max="300" value="10">
+<br>
+
 <p>Full Browser Session Console log:</p>
 <button onclick="browserConsoleLog = ''">Clear</button>
 <p id="browserConsoleLog"></p>
@@ -1042,7 +1050,7 @@ let newWebview = document.querySelectorAll(".webview")[ce.id];
 
     newTabEl.addEventListener("mouseover", () => {
         if (showBottomTitle){
-        notify(ce.title, 500, 30+"px", window.innerHeight - 30 + "px", true);
+        notify(newWebview.getTitle(), 500, 30+"px", window.innerHeight - 30 + "px", true);
         }
     });
 
