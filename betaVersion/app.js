@@ -16,6 +16,7 @@ let whatsnew = `
  -- Fixed a small layout issue with Tab Groups. (IsaacIo33)
  -- Fixed a small Design issue with the Tab Group section in Settings. (IsaacIo33)
  -- Fixed a bug where Mini Sidebar Browsers would save between sessions in reserve order. (IsaacIo33)
+ -- Added a Control+Shift+click shortcut to download images. (IsaacIo33)
  `;
 
 let credits = `
@@ -407,9 +408,16 @@ updateTabs();
     newWebview.addEventListener("dom-ready", () => {
         newWebview.executeJavaScript(`
         document.addEventListener("click", (event) => {
-            if (event.target.tagName.toLowerCase() == "img" && event.ctrlKey){
+            if (event.target.tagName.toLowerCase() == "img" && event.ctrlKey && !event.shiftKey){
                 event.preventDefault();
                 window.open(event.target.src, "_blank");
+            } else if (event.target.tagName.toLowerCase() == "img" && event.ctrlKey && event.shiftKey){
+                event.preventDefault();
+                let newLink = document.createElement("a");
+                newLink.href = event.target.src;
+                newLink.setAttribute("download", event.target.src);
+                document.body.appendChild(newLink);
+                newLink.click();
             }
         });
             `);
