@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://google.com/search?udm=14&q=";
-let version = "1.0.6.9";
+let version = "1.0.7.9";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -13,13 +13,10 @@ let tabs = [];
 let useragent = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 AutoBrowser/${version} Safari/537.36`;
 let whatsnew = `
 
- -- Tabs are now powered by JS Objects. (IsaacIo33)
- -- Removed unneeded code and replaced it with better code. (IsaacIo33)
- -- The Check for Updates button can now detect if your version is unreleased or modified. (IsaacIo33)
- -- Moved a section in Developer Tools. (IsaacIo33)
- -- Added Tab Groups. (IsaacIo33)
- -- Now when you close a tab it opens the tab that was before it instead of opening the last tab. (IsaacIo33)
- -- Fixed a bug where when you close the first tab it doesn't open any tab. (IsaacIo33)
+ -- Fixed a small layout issue with Tab Groups. (IsaacIo33)
+ -- Fixed a small Design issue with the Tab Group section in Settings. (IsaacIo33)
+ -- Fixed a bug where Mini Sidebar Browsers would save between sessions in reserve order. (IsaacIo33)
+ -- Added a Control+Shift+click shortcut to download images. (IsaacIo33)
  `;
 
 let credits = `
@@ -168,7 +165,7 @@ newContainerEl.innerHTML=`
 <br>
 
 <fieldset>
-<legend>New Tab with Tab Group:</legend>
+<legend><p>New Tab with Tab Group:</p></legend>
 <input placeholder="Tab Group name">
 <button onclick="newTab(homepage, this.parentElement.querySelector('input').value.replaceAll(' ', '_'))">Add</button>
 </fieldset>
@@ -411,9 +408,16 @@ updateTabs();
     newWebview.addEventListener("dom-ready", () => {
         newWebview.executeJavaScript(`
         document.addEventListener("click", (event) => {
-            if (event.target.tagName.toLowerCase() == "img" && event.ctrlKey){
+            if (event.target.tagName.toLowerCase() == "img" && event.ctrlKey && !event.shiftKey){
                 event.preventDefault();
                 window.open(event.target.src, "_blank");
+            } else if (event.target.tagName.toLowerCase() == "img" && event.ctrlKey && event.shiftKey){
+                event.preventDefault();
+                let newLink = document.createElement("a");
+                newLink.href = event.target.src;
+                newLink.setAttribute("download", event.target.src);
+                document.body.appendChild(newLink);
+                newLink.click();
             }
         });
             `);
@@ -536,7 +540,7 @@ function often(){
 
     let allSidebarWebviews = document.querySelectorAll(".miniSidebarBrowserWebviewContainer");
 
-    for (let i = 0; i < allSidebarWebviews.length; i++) {
+    for (let i = allSidebarWebviews.length - 1; i >= 0; i--) {
         let element = allSidebarWebviews[i].querySelector("webview");
         urls.push(element.getURL());
     }
