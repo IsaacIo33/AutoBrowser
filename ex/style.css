@@ -14,6 +14,7 @@ body {
 
 #root_container {
     background-color: var(--theme);
+    transition: 0.8s;
 }
 
 #tabbar {
@@ -31,7 +32,7 @@ body {
     background-color: rgba(255, 255, 255, 0.172);
     /* border-top-left-radius: 2px; */
     /* border-top-right-radius: 2px; */
-    /* margin-top: 10px; */
+    margin-top: 10px; 
     display: flex;
     align-items: center;
     justify-content: space-around;
@@ -43,7 +44,10 @@ body {
     background-repeat: no-repeat;
     background-position: 3% 50%;
     margin-right: 4px;
-    border-radius: 3px;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom-left-radius: -5px;
+    border-bottom-right-radius: -5px;
 }
 
 .tab span {
@@ -55,6 +59,11 @@ body {
 .tab button {
     display: none;
 }
+
+.tab:hover {
+    background-color: rgba(255, 255, 255, 0.363);
+}
+
 
 .tab:hover button, .group .newGroupTabBtn {
     border: none;
@@ -90,12 +99,16 @@ body {
     background-color: rgba(255, 255, 255, 0.831);
 }
 
+.active:hover {
+    background-color: rgba(255, 255, 255, 0.831);
+}
+
 #sidebar {
    position: fixed;
    height: calc(100% - 44px);
    margin-top: 44px;
    width: var(--sidebarWidth);
-    background-image: linear-gradient(80deg, rgba(255, 254, 254, 0.193), rgba(255, 254, 254, 0.624));
+    background-image: linear-gradient(80deg, rgba(194, 194, 194, 0.726), rgba(255, 254, 254, 0.624));
     /* backdrop-filter: blur(85px); */
     transition: 0.2s;
     background-color: var(--theme);
@@ -203,7 +216,8 @@ webview {
 
 
 #bar {
-    width: calc(99% - var(--sidebarWidth));
+    width: calc(100% - var(--sidebarWidth));
+    display: inline-block;
     height: 25px;
     margin-left: var(--sidebarWidth);
     outline: none;
@@ -246,4 +260,15 @@ div[contenteditable] {
 
 .group button, .group .tab {
 margin:5px;
+}
+
+#tabbarAndBar {
+    height: 77px;
+    width: 100vw;
+    border-bottom: 1px solid lightgray;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    margin: 0;
 }
