@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://google.com/search?udm=14&q=";
-let version = "1.0.7.10";
+let version = "1.0.8.10";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -13,18 +13,10 @@ let tabs = [];
 let useragent = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 AutoBrowser/${version} Safari/537.36`;
 let whatsnew = `
 
- -- Updated the Layout the Tab bar, address bar and toggle sidebar button to be cleaner. (IsaacIo33)
- -- Redesigned Tabs. (IsaacIo33)
- -- Fixed a bug where when you hover a link it would preview you what the url was even when the address bar was selected. (IsaacIo33)
- -- Added a AutoBrowser Introduction. (IsaacIo33)
- -- Added an Announcements button to Settings. (IsaacIo33)
- -- Fixed a bug with the Set all Tabs to be protected button. (IsaacIo33) 
- -- Fixed a bug with the Set current Tab to be protected button. (IsaacIo33) 
- -- Fixed a bug with the Control+w shortcut. (IsaacIo33)
- -- Fixed a bug where title previews didn't show the full title. (IsaacIo33) 
- -- Added a Zoom Control feature to Developer tools. (IsaacIo33) 
- -- Updated the layout in Developer Tools near the bottom a little. (IsaacIo33)
- -- Cleaned up Code. (IsaacIo33)
+ -- Updated tabs and tab groups for a smooth, balanced UI. (vikenaitProductions)
+ -- Cleaned up a little CSS code by suggestion of IsaacIo33. (vikenaitProductions)
+ -- Redesigned favicons and tab groups. (vikenaitProductions)
+ -- Fixed some bugs. (vikenaitProductions)
  `;
 
 let credits = `
@@ -427,7 +419,7 @@ function newTab(url, tabParent){
     });
 
     newWebview.addEventListener("page-favicon-updated", (event) => {
-        newTabObj.favicon=`url(${event.favicons[0]})`;
+        newTabObj.favicon=`${event.favicons[0]}`;
 updateTabs();
     });
 
@@ -1012,9 +1004,30 @@ toAppendTo = document.querySelector(`.group_${ce.root}`);
 
 let newWebview = document.querySelectorAll(".webview")[ce.id];
     let newTabEl = document.createElement("div");
-    newTabEl.innerHTML=`<span>${ce.title}</span>`;
+    let newTabAlignmentContainerEl = document.createElement("div");
+    newTabAlignmentContainerEl.style.width = "fit-content";
+    newTabAlignmentContainerEl.style.height = "100%";
+    newTabAlignmentContainerEl.style.display = "flex";
+    newTabAlignmentContainerEl.style.alignItems = "center";
+    newTabAlignmentContainerEl.style.justifyContent = "space-evenly";
+    newTabEl.appendChild(newTabAlignmentContainerEl);
+    newTabAlignmentContainerEl.innerHTML=`<span>${ce.title}</span>`;
     newTabEl.classList.add("tab");
-	newTabEl.style.backgroundImage = ce.favicon;
+    newTabEl.classList.add("websiteTab");
+	// newTabEl.style.backgroundImage = ce.favicon;
+
+        
+          if (ce.favicon !== null) {
+            let newIconEl = document.createElement("img");
+            newIconEl.src = ce.favicon;
+            newTabAlignmentContainerEl.prepend(newIconEl);
+  
+            newIconEl.addEventListener("error", () => {
+              newIconEl.outerHTML = "";
+            });
+          }
+        
+
 	if (ce.active){
     newTabEl.classList.add("active");
 	newWebview.classList.remove("hidden");
