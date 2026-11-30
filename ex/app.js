@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://google.com/search?udm=14&q=";
-let version = "1.0.7.9";
+let version = "1.0.7.10";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -13,10 +13,18 @@ let tabs = [];
 let useragent = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 AutoBrowser/${version} Safari/537.36`;
 let whatsnew = `
 
- -- Fixed a small layout issue with Tab Groups. (IsaacIo33)
- -- Fixed a small Design issue with the Tab Group section in Settings. (IsaacIo33)
- -- Fixed a bug where Mini Sidebar Browsers would save between sessions in reserve order. (IsaacIo33)
- -- Added a Control+Shift+click shortcut to download images. (IsaacIo33)
+ -- Updated the Layout the Tab bar, address bar and toggle sidebar button to be cleaner. (IsaacIo33)
+ -- Redesigned Tabs. (IsaacIo33)
+ -- Fixed a bug where when you hover a link it would preview you what the url was even when the address bar was selected. (IsaacIo33)
+ -- Added a AutoBrowser Introduction. (IsaacIo33)
+ -- Added an Announcements button to Settings. (IsaacIo33)
+ -- Fixed a bug with the Set all Tabs to be protected button. (IsaacIo33) 
+ -- Fixed a bug with the Set current Tab to be protected button. (IsaacIo33) 
+ -- Fixed a bug with the Control+w shortcut. (IsaacIo33)
+ -- Fixed a bug where title previews didn't show the full title. (IsaacIo33) 
+ -- Added a Zoom Control feature to Developer tools. (IsaacIo33) 
+ -- Updated the layout in Developer Tools near the bottom a little. (IsaacIo33)
+ -- Cleaned up Code. (IsaacIo33)
  `;
 
 let credits = `
@@ -146,7 +154,7 @@ newContainerEl.innerHTML=`
 <button onclick="document.getElementById('devToolsOpenBtn').classList.toggle('hidden')">Toggle Developer Tools Button</button><br>
 <hr>
 <button onclick="document.querySelector('.activeWebview').print()">Print current Page</button><br>
-<button onclick="document.querySelector('.active button').outerHTML=''">Change current Tab to be Protected</button><br>
+<button onclick="setCurrentTabAsProtected()">Change current Tab to be Protected</button><br>
 <button onclick="setAllAsProtected()">Change all Tabs to be Protected</button><br>
 <button onclick="closeAllTabs()">Close all Tabs</button>
 
@@ -182,12 +190,13 @@ newContainerEl.innerHTML=`
 </div>
 <button onclick="newTab('http://ioposts.farleyengineeredsolutions.com/auto/releases.html')">Releases</button>
 <button onclick="newTab('http://ioposts.farleyengineeredsolutions.com/auto/')">Website</button>
-<button onclick="notify(whatsnew, 3000, '700px')">Whats New</button>
-<button onclick="notify(credits, 5000, '400px')">Credits</button>
+<button onclick="notify(whatsnew, 3000, '700px', null, true)">Whats New</button>
+<button onclick="notify(credits, 5000, '400px', null, true)">Credits</button>
 <button onclick="newTab('https://github.com/IsaacIo33/AutoBrowser/wiki')">Wiki</button>
 <button onclick="newTab('https://github.com/IsaacIo33/AutoBrowser/')">Repo</button>
 <button onclick="newTab('https://isaacio33.github.io/auto-start-page/addons.html')">Addons</button><br>
 <button onclick="checkForUpdates()">Check for Updates</button>
+<button onclick="newTab('https://github.com/IsaacIo33/AutoBrowser/discussions/categories/announcements')">Announcements</button>
 
 
 </fieldset>
@@ -216,16 +225,22 @@ newContainerEl.innerHTML=`
 <button onclick="document.querySelector('.activeWebview').setUserAgent('Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0'); document.querySelector('.activeWebview').reload()">Set User Agent to Firefox</button><br><br>
 <button onclick="document.querySelector('.activeWebview').setUserAgent('Mozilla/5.0 (Windows NT 10.0; Trident/7.0; rv:11.0) like Gecko'); document.querySelector('.activeWebview').reload()">Set User Agent to IE</button><br><br>
 <button onclick="document.querySelector('.activeWebview').setUserAgent('Mozilla/5.0 (Windows; U; Windows NT 6.0; en-US; rv:1.7.5) Gecko/20070321 Netscape/8.1.3'); document.querySelector('.activeWebview').reload()">Set User Agent to Netscape</button>
-<button onclick="document.querySelector('.activeWebview').setUserAgent('Mozilla/4.79 (Win98; I)'); document.querySelector('.activeWebview').reload(); notify('Please note: This User Agent is of a Very old version of Netscape most websites will not work', 1000)">Set User Agent to Netscape 4.79</button>
+<button onclick="document.querySelector('.activeWebview').setUserAgent('Mozilla/4.79 (Win98; I)'); document.querySelector('.activeWebview').reload(); notify('Please note: This User Agent is of a Very old version of Netscape most websites will not work', 1000, false, null, true)">Set User Agent to Netscape 4.79</button>
 <br>
 <p>Custom User Agent:</p>
 <textarea onchange="document.querySelector('.activeWebview').setUserAgent(this.value); document.querySelector('.activeWebview').reload()" placeholder="Enter User Agent"></textarea>
 <hr>
-<br>
 <p>Volume Control:</p>
 <input type="range" oninput="setVolume(this.value)" min="0" max="10" value="10">
 <br>
 <hr>
+
+<p>Zoom Control:</p>
+<input type="range" oninput="document.querySelector('.activeWebview').setZoomLevel(this.value / 100)" min="0" max="300" value="10">
+<br>
+
+<hr>
+
 <p>Full Browser Session Console log:</p>
 <button onclick="browserConsoleLog = ''">Clear</button>
 <p id="browserConsoleLog"></p>
@@ -237,22 +252,31 @@ newContainerEl.innerHTML=`
 <div contenteditable="true" oninput="localStorage.setItem('noteData', this.innerHTML)">${localStorage.getItem("noteData")}</div>
 <hr>
 <h1>History</h1>
-<input type="checkbox" onchange="incognito = this.checked; notify('Incognito Status updated: '+incognito, 500)"><span>Incognito</span><br>
+<input type="checkbox" onchange="incognito = this.checked; notify('Incognito Status updated: '+incognito, 500, false, false, true)"><span>Incognito</span><br>
 <button onclick="browsingHistory = ''">Clear History</button>
 <p id="historyText"></p>
 </div>
 
 
-<div style="display:flex; align-items:center; justify-content:center;">
+<div style="display:flex; align-items:center; justify-content:center;" id="tabbarAndBar">
+
+
+<div style="display:flex; align-items:center; justify-content:center; width:100%;">
+
 <img src="https://ioposts.farleyengineeredsolutions.com/drive/files/ioTest/2026_11_07_0qz_Kleki.png" style="background-color:rgba(255, 254, 254, 0.624);" alt="Menu" height="50" width="40" draggable="false" onclick="document.querySelector('#sidebar').classList.toggle('sidebarHidden'); if (document.querySelector('#sidebar').classList.contains('sidebarHidden')){ document.documentElement.style.setProperty('--sidebarWidth', '0px'); } else { document.documentElement.style.setProperty('--sidebarWidth', '45px'); }">
+
 <div id="tabbar">
 <div id="tabContainer"></div>
-<div class="tab" style="font-size:1.4rem; width:40px; height:35px; margin-left:5px;" id="newTabBtn" onclick="newTab(homepage)"><p>+</p></div>
+<div class="tab" style="font-size:1.4rem; width:40px; height:35px; margin-top:15px; margin-left:5px;" id="newTabBtn" onclick="newTab(homepage)"><p>+</p></div>
 
 <!-- <div style="width:24%;" id="extraTabMargin"></div> -->
 </div>
+
 </div>
 <input id="bar" placeholder="Search the Web or Enter URL">
+
+
+</div>
 `;
 newContainerEl.id = "root_container";
 document.body.appendChild(newContainerEl);
@@ -263,6 +287,16 @@ document.body.appendChild(newContainerEl);
 
 if (!localStorage.getItem("data")){
     localStorage.setItem("data", `${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}%%%${homepage}%%%${searchURL}%%%${lastClosedTab}%%%${browsingHistory}%%%${incognito}%%%${showBottomTitle}`);
+    notify("Welcome to AutoBrowser!", 2000, "100vh", "0", false);
+
+    setTimeout(() => {
+    notify("AutoBrowser is a fast, open source, private, secure and forkable Web Browser.", 8000, "100vh", "0", false);
+    }, 2000);
+
+    setTimeout(() => {
+    notify("Settings will be opened so you can customize AutoBrowser.<br><br> (This Introduction only appears on the first ever startup of AutoBrowser)", 5000, "100vh", "0", false);
+    toggleSettings();
+    }, 10000);
 } else {
     let cookie = localStorage.getItem("data");
     let sCookie = cookie.split("%%%");
@@ -370,7 +404,7 @@ function newTab(url, tabParent){
 
 
     newWebview.addEventListener("update-target-url", (event) => {
-        if (event.url){
+        if (event.url && document.activeElement !== addressBarEl){
             updateAddress = false;
             addressBarEl.value = event.url;
             addressBarEl.style.backgroundColor="black";
@@ -462,9 +496,9 @@ function update(){
 
     
 
-    if (document.querySelector('.activeWebview').canGoBack()){
+    if (document.querySelector('.activeWebview').canGoBack() && document.getElementById("goBack").style.display !== "flex"){
         document.getElementById("goBack").style.display="flex";
-    } else {
+    } else if (!document.querySelector('.activeWebview').canGoBack() && document.getElementById("goBack").style.display !== "none") {
         document.getElementById("goBack").style.display="none";
     }
     if (document.querySelector('.activeWebview').canGoForward()){
@@ -518,6 +552,14 @@ setInterval(update, updateTime);
 function often(){
     let cookie = localStorage.getItem("data");
     let sCookie = cookie.split("%%%");
+
+    if (localStorage.getItem("data") !== `${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}%%%${homepage}%%%${searchURL}%%%${lastClosedTab}%%%${browsingHistory}%%%${incognito}%%%${showBottomTitle}`){
+    localStorage.setItem("data", `${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}%%%${homepage}%%%${searchURL}%%%${lastClosedTab}%%%${browsingHistory}%%%${incognito}%%%${showBottomTitle}`);
+    }
+
+
+/*
+
     if (window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim() !== sCookie[0]){
     localStorage.setItem("data", `${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}%%%${homepage}%%%${searchURL}%%%${lastClosedTab}%%%${browsingHistory}%%%${incognito}%%%${showBottomTitle}`);
     } else if (homepage !== sCookie[1]){
@@ -534,6 +576,8 @@ function often(){
     localStorage.setItem("data", `${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}%%%${homepage}%%%${searchURL}%%%${lastClosedTab}%%%${browsingHistory}%%%${incognito}%%%${showBottomTitle}`);
     }
 
+
+*/
         
    if (localStorage.getItem("sidebarPages") || localStorage.getItem("sidebarPages") == ""){
     let urls = [];
@@ -595,7 +639,7 @@ setTimeout(() => {
 
 
 
-// Address bar event listener:
+// Address bar event listener(s):
 
 addressBarEl.addEventListener("keydown", (event) => {
 if (event.key.toLowerCase() == "enter"){
@@ -617,6 +661,7 @@ if (event.key.toLowerCase() == "enter"){
     }
 }
 });
+
 
 // To close other Sidebar Pages:
 
@@ -645,14 +690,7 @@ function toggleHistory(){
     document.querySelector("#history").classList.toggle("hidden");
 }
 
-function setAllAsProtected(){
-    let allCloseBtns = document.querySelectorAll('.tab button');
 
-    for (let i = 0; i < allCloseBtns.length; i++) {
-        let element = allCloseBtns[i];
-        element.outerHTML="";
-    }
-}
 
 // The function to create a new Mini Sidebar Browser:
 
@@ -746,7 +784,7 @@ function readingMode(){
 
 // Notify function for "whats new popup" etc.
 
-function notify(content, end, height, margintop){
+function notify(content, end, height, margintop, cursor){
     let newPopup = document.createElement("div");
     newPopup.style.position="fixed";
     newPopup.style.width="100%";
@@ -763,6 +801,9 @@ function notify(content, end, height, margintop){
     newPopup.style.display="flex";
     newPopup.style.alignItems="center";
     newPopup.style.justifyContent="center";
+    if (!cursor){
+    newPopup.style.cursor="none";
+    }
     newPopup.style.zIndex="10000000000000000000000";
     newPopup.innerHTML=`<pre style="font-family:'Saira', system-ui, -apple-system, sans-serif;">${content}</pre>`;
     document.body.prepend(newPopup);
@@ -870,14 +911,27 @@ document.addEventListener("keydown", (event) => {
         document.querySelector(".activeWebview").goForward();
     } else if (event.key.toLowerCase() == "w" && event.ctrlKey){
         event.preventDefault();
-        lastClosedTab = document.querySelector(".activeWebview").getURL();
-        setTimeout(() => {
-    document.querySelector(".activeWebview").outerHTML="";
-    document.querySelector(".active").outerHTML="";
-        deselectTabs();
-    document.querySelector(".tab").click();
-        }, 100);
+    let currentTabIndex;
+    for (let i = 0; i < document.querySelectorAll(".tab").length; i++) {
+        let element = document.querySelectorAll(".tab")[i];
+        if (element == document.querySelector(".active")){
+             currentTabIndex = i;
+        }
     }
+    tabs.splice(currentTabIndex, 1);
+    if (!tabs[currentTabIndex - 1]){
+        tabs[0].active = true;
+    } else {
+        tabs[currentTabIndex - 1].active = true;
+    }
+
+    document.querySelector(".activeWebview").outerHTML='';
+    
+
+    updateTabs();
+    }
+
+
 });
 
 // Check for updates: 
@@ -981,7 +1035,9 @@ let newWebview = document.querySelectorAll(".webview")[ce.id];
     });
     let newCloseBtn = document.createElement("button");
     newCloseBtn.innerHTML='<i class="fa-solid fa-xmark"></i>';
+    if (!ce.protected){
     newTabEl.appendChild(newCloseBtn);
+    }
 	
 	    newCloseBtn.addEventListener("mousedown", () => {
         deselectTabs();
@@ -1006,7 +1062,7 @@ let newWebview = document.querySelectorAll(".webview")[ce.id];
 
     newTabEl.addEventListener("mouseover", () => {
         if (showBottomTitle){
-        notify(ce.title, 500, 30+"px", window.innerHeight - 30 + "px");
+        notify(newWebview.getTitle(), 500, 30+"px", window.innerHeight - 30 + "px", true);
         }
     });
 
@@ -1028,4 +1084,25 @@ let newWebview = document.querySelectorAll(".webview")[ce.id];
 
 
 
+}
+
+
+function setAllAsProtected(){
+    for (let i = 0; i < tabs.length; i++) {
+        let element = tabs[i];
+        tabs[i].protected = true;
+    }
+    updateTabs();
+}
+
+function setCurrentTabAsProtected(){
+    let currentTabIndex;
+    for (let i = 0; i < document.querySelectorAll(".tab").length; i++) {
+        let element = document.querySelectorAll(".tab")[i];
+        if (element == document.querySelector(".active")){
+             currentTabIndex = i;
+        }
+    }
+    tabs[currentTabIndex].protected = true;
+    updateTabs();
 }
