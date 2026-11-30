@@ -23,6 +23,8 @@ let whatsnew = `
  -- Fixed a bug with the Control+w shortcut. (IsaacIo33)
  -- Fixed a bug where title previews didn't show the full title. (IsaacIo33) 
  -- Added a Zoom Control feature to Developer tools. (IsaacIo33) 
+ -- Updated the layout in Developer Tools near the bottom a little. (IsaacIo33)
+ -- Cleaned up Code. (IsaacIo33)
  `;
 
 let credits = `
@@ -228,16 +230,16 @@ newContainerEl.innerHTML=`
 <p>Custom User Agent:</p>
 <textarea onchange="document.querySelector('.activeWebview').setUserAgent(this.value); document.querySelector('.activeWebview').reload()" placeholder="Enter User Agent"></textarea>
 <hr>
-<br>
 <p>Volume Control:</p>
 <input type="range" oninput="setVolume(this.value)" min="0" max="10" value="10">
 <br>
 <hr>
 
-<br>
 <p>Zoom Control:</p>
 <input type="range" oninput="document.querySelector('.activeWebview').setZoomLevel(this.value / 100)" min="0" max="300" value="10">
 <br>
+
+<hr>
 
 <p>Full Browser Session Console log:</p>
 <button onclick="browserConsoleLog = ''">Clear</button>
@@ -550,6 +552,14 @@ setInterval(update, updateTime);
 function often(){
     let cookie = localStorage.getItem("data");
     let sCookie = cookie.split("%%%");
+
+    if (localStorage.getItem("data") !== `${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}%%%${homepage}%%%${searchURL}%%%${lastClosedTab}%%%${browsingHistory}%%%${incognito}%%%${showBottomTitle}`){
+    localStorage.setItem("data", `${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}%%%${homepage}%%%${searchURL}%%%${lastClosedTab}%%%${browsingHistory}%%%${incognito}%%%${showBottomTitle}`);
+    }
+
+
+/*
+
     if (window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim() !== sCookie[0]){
     localStorage.setItem("data", `${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}%%%${homepage}%%%${searchURL}%%%${lastClosedTab}%%%${browsingHistory}%%%${incognito}%%%${showBottomTitle}`);
     } else if (homepage !== sCookie[1]){
@@ -566,6 +576,8 @@ function often(){
     localStorage.setItem("data", `${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}%%%${homepage}%%%${searchURL}%%%${lastClosedTab}%%%${browsingHistory}%%%${incognito}%%%${showBottomTitle}`);
     }
 
+
+*/
         
    if (localStorage.getItem("sidebarPages") || localStorage.getItem("sidebarPages") == ""){
     let urls = [];
