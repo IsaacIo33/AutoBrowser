@@ -16,7 +16,9 @@ let whatsnew = `
  -- Updated tabs and tab groups for a smooth, balanced UI. (vikenaitProductions)
  -- Cleaned up a little CSS code by suggestion of IsaacIo33. (vikenaitProductions)
  -- Redesigned favicons and tab groups. (vikenaitProductions)
- -- Fixed some bugs. (vikenaitProductions)
+ -- Fixed some bugs. (vikenaitProductions, IsaacIo33)
+ -- Fixed some bugs that formed during Development. (IsaacIo33, vikenaitProductions)
+ -- Now Tab Groups save between sessions. (IsaacIo33)
  `;
 
 let credits = `
@@ -53,6 +55,7 @@ newContainerEl.innerHTML=`
 <h1 onclick="toggleDevTools()" id="devToolsOpenBtn"><i class="fa-solid fa-code"></i></h1>
 <h1 onclick="toggleHistory()" id="historyOpenBtn"><i class="fa-solid fa-clock-rotate-left"></i></h1>
 <h1 onclick="window.location.reload()" id="updateBtn" class="hidden"><i class="fa-solid fa-cloud-arrow-down"></i></h1>
+<h1 onclick="clearSidebars(document.getElementById('newTabGroup')); document.getElementById('newTabGroup').classList.toggle('hidden')" id="newTabGroupBtn"><i class="fa-solid fa-layer-group"></i></h1>
 <h1 onclick="newSidebarPage(document.querySelector('.activeWebview').getURL())"><i class="fa-regular fa-square-plus"></i></h1>
 </div>
 
@@ -250,6 +253,16 @@ newContainerEl.innerHTML=`
 </div>
 
 
+<div class="sidebarApp hidden" id="newTabGroup">
+<h3>New Tab in Tab Group:</h3>
+<input placeholder="Enter Tab Group name">
+<button onclick="newTab(homepage, this.parentElement.querySelector('input').value.replaceAll(' ', '_')); this.parentElement.querySelector('pre').innerHTML+='<br>'+this.parentElement.querySelector('input').value.replaceAll(' ', '_')">Add</button>
+<p>Recently used Tab Group Names:</p>
+<pre id="recentlyUsedNames"></pre>
+</div>
+
+
+
 <div style="display:flex; align-items:center; justify-content:center;" id="tabbarAndBar">
 
 
@@ -325,11 +338,16 @@ if (!localStorage.getItem("tabs")){
     for (let i = 0; i < urls.length; i++) {
         let element = urls[i];
         setTimeout(() => {
-        newTab(element);
+        if (element.split("^^^")[1] == "null" || element.split("^^^")[1] == "undefined"){
+        newTab(element.split("^^^")[0]);
+        } else {
+        newTab(element.split("^^^")[0], element.split("^^^")[1]);
+        }
         }, 500);
     }
 
 }
+
 
 }
 
@@ -595,7 +613,7 @@ function often(){
 
     for (let i = 0; i < allWebviews.length; i++) {
         let element = allWebviews[i];
-        urls.push(element.getURL());
+        urls.push(element.getURL()+"^^^"+tabs[i].root);
     }
 
 
@@ -812,18 +830,13 @@ function notify(content, end, height, margintop, cursor){
 // Function to close all Tabs
 
 function closeAllTabs(){
-    let tabs = document.querySelectorAll('.tab');
-    for (let i = 0; i < tabs.length; i++) {
-        let element = tabs[i];
-        if (element !== document.querySelectorAll('.tab')[document.querySelectorAll('.tab').length - 1] && element !== document.querySelectorAll('.tab')[document.querySelectorAll('.tab').length - 2]){
-        element.outerHTML='';
-        }
-    }
+    tabs = [];
     let webviews = document.querySelectorAll('.webview');
     for (let i = 0; i < webviews.length; i++) {
         let element = webviews[i];
         element.outerHTML='';
     }
+    newTab(homepage, null);
 }
 
 
