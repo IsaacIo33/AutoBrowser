@@ -19,6 +19,10 @@ let whatsnew = `
  -- Fixed some bugs. (vikenaitProductions, IsaacIo33)
  -- Fixed some bugs that formed during Development. (IsaacIo33, vikenaitProductions)
  -- Now Tab Groups save between sessions. (IsaacIo33)
+ -- Reworded Reset Most data as Reset Settings and History data in Settings. (IsaacIo33)
+ -- Moved the New Tab with Tab Group section in Settings to a new Sidebar Page. (IsaacIo33)
+ -- Added a Bookmark Button to the Sidebar. (IsaacIo33)
+ -- Moved the New Tab button to be the right of tabs. (IsaacIo33)
  `;
 
 let credits = `
@@ -56,6 +60,7 @@ newContainerEl.innerHTML=`
 <h1 onclick="toggleHistory()" id="historyOpenBtn"><i class="fa-solid fa-clock-rotate-left"></i></h1>
 <h1 onclick="window.location.reload()" id="updateBtn" class="hidden"><i class="fa-solid fa-cloud-arrow-down"></i></h1>
 <h1 onclick="clearSidebars(document.getElementById('newTabGroup')); document.getElementById('newTabGroup').classList.toggle('hidden')" id="newTabGroupBtn"><i class="fa-solid fa-layer-group"></i></h1>
+<h1 onclick='document.querySelector("#history div[contenteditable]").innerHTML+="<br>"+document.querySelector(".activeWebview").getURL(); notify("The URL of the current webview was added to Notes", 5000); localStorage.setItem("noteData", document.querySelector("#history div[contenteditable]").innerHTML)'><i class="fa-regular fa-star"></i></h1>
 <h1 onclick="newSidebarPage(document.querySelector('.activeWebview').getURL())"><i class="fa-regular fa-square-plus"></i></h1>
 </div>
 
@@ -123,7 +128,7 @@ newContainerEl.innerHTML=`
 <fieldset>
 <legend><p>Data Reset</p></legend>
 <button onclick="localStorage.clear(); window.location.reload()">Reset ALL Data to default</button><br>
-<button onclick="localStorage.removeItem('data'); window.location.reload()">Reset Most Data to default</button><br>
+<button onclick="localStorage.removeItem('data'); window.location.reload()">Reset Settings and History Data to default</button><br>
 <button onclick="localStorage.removeItem('sidebarPages'); window.location.reload()">Reset Mini Sidebar Browser Data to default</button><br>
 <button onclick="localStorage.removeItem('tabs'); window.location.reload()">Reset Tab Data to default</button><br>
 <button onclick="localStorage.removeItem('noteData'); window.location.reload()">Rest Note Data to Default</button>
@@ -165,13 +170,6 @@ newContainerEl.innerHTML=`
 
 </fieldset>
 
-<br>
-
-<fieldset>
-<legend><p>New Tab with Tab Group:</p></legend>
-<input placeholder="Tab Group name">
-<button onclick="newTab(homepage, this.parentElement.querySelector('input').value.replaceAll(' ', '_'))">Add</button>
-</fieldset>
 
 
 <br>
@@ -256,7 +254,7 @@ newContainerEl.innerHTML=`
 <div class="sidebarApp hidden" id="newTabGroup">
 <h3>New Tab in Tab Group:</h3>
 <input placeholder="Enter Tab Group name">
-<button onclick="newTab(homepage, this.parentElement.querySelector('input').value.replaceAll(' ', '_')); this.parentElement.querySelector('pre').innerHTML+='<br>'+this.parentElement.querySelector('input').value.replaceAll(' ', '_')">Add</button>
+<button onclick=" let gName = this.parentElement.querySelector('input').value.replaceAll(' ', '_'); if (gName === ''){ gName = 'Untitled'; }  newTab(homepage, gName); this.parentElement.querySelector('pre').innerHTML+='<br>'+gName; this.parentElement.classList.add('hidden')">Add</button>
 <p>Recently used Tab Group Names:</p>
 <pre id="recentlyUsedNames"></pre>
 </div>
@@ -268,7 +266,7 @@ newContainerEl.innerHTML=`
 
 <div style="display:flex; align-items:center; justify-content:center; width:100%;">
 
-<img src="https://ioposts.farleyengineeredsolutions.com/drive/files/ioTest/2026_11_07_0qz_Kleki.png" style="background-color:rgba(255, 254, 254, 0.624);" alt="Menu" height="50" width="40" draggable="false" onclick="document.querySelector('#sidebar').classList.toggle('sidebarHidden'); if (document.querySelector('#sidebar').classList.contains('sidebarHidden')){ document.documentElement.style.setProperty('--sidebarWidth', '0px'); } else { document.documentElement.style.setProperty('--sidebarWidth', '45px'); }">
+<img src="https://ioposts.farleyengineeredsolutions.com/drive/files/ioTest/2026_11_07_0qz_Kleki.png" style="background-color:rgba(255, 254, 254, 0.624);" alt="Menu" height="50" width="45" draggable="false" onclick="document.querySelector('#sidebar').classList.toggle('sidebarHidden'); if (document.querySelector('#sidebar').classList.contains('sidebarHidden')){ document.documentElement.style.setProperty('--sidebarWidth', '0px'); } else { document.documentElement.style.setProperty('--sidebarWidth', '45px'); }">
 
 <div id="tabbar">
 <div id="tabContainer"></div>
