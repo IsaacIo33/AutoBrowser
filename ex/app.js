@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://google.com/search?udm=14&q=";
-let version = "1.0.7.10";
+let version = "1.0.8.10";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -13,18 +13,16 @@ let tabs = [];
 let useragent = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 AutoBrowser/${version} Safari/537.36`;
 let whatsnew = `
 
- -- Updated the Layout the Tab bar, address bar and toggle sidebar button to be cleaner. (IsaacIo33)
- -- Redesigned Tabs. (IsaacIo33)
- -- Fixed a bug where when you hover a link it would preview you what the url was even when the address bar was selected. (IsaacIo33)
- -- Added a AutoBrowser Introduction. (IsaacIo33)
- -- Added an Announcements button to Settings. (IsaacIo33)
- -- Fixed a bug with the Set all Tabs to be protected button. (IsaacIo33) 
- -- Fixed a bug with the Set current Tab to be protected button. (IsaacIo33) 
- -- Fixed a bug with the Control+w shortcut. (IsaacIo33)
- -- Fixed a bug where title previews didn't show the full title. (IsaacIo33) 
- -- Added a Zoom Control feature to Developer tools. (IsaacIo33) 
- -- Updated the layout in Developer Tools near the bottom a little. (IsaacIo33)
- -- Cleaned up Code. (IsaacIo33)
+ -- Updated tabs and tab groups for a smooth, balanced UI. (vikenaitProductions)
+ -- Cleaned up a little CSS code by suggestion of IsaacIo33. (vikenaitProductions)
+ -- Redesigned favicons and tab groups. (vikenaitProductions)
+ -- Fixed some bugs. (vikenaitProductions, IsaacIo33)
+ -- Fixed some bugs that formed during Development. (IsaacIo33, vikenaitProductions)
+ -- Now Tab Groups save between sessions. (IsaacIo33)
+ -- Reworded Reset Most data as Reset Settings and History data in Settings. (IsaacIo33)
+ -- Moved the New Tab with Tab Group section in Settings to a new Sidebar Page. (IsaacIo33)
+ -- Added a Bookmark Button to the Sidebar. (IsaacIo33)
+ -- Moved the New Tab button to be the right of tabs. (IsaacIo33)
  `;
 
 let credits = `
@@ -61,6 +59,8 @@ newContainerEl.innerHTML=`
 <h1 onclick="toggleDevTools()" id="devToolsOpenBtn"><i class="fa-solid fa-code"></i></h1>
 <h1 onclick="toggleHistory()" id="historyOpenBtn"><i class="fa-solid fa-clock-rotate-left"></i></h1>
 <h1 onclick="window.location.reload()" id="updateBtn" class="hidden"><i class="fa-solid fa-cloud-arrow-down"></i></h1>
+<h1 onclick="clearSidebars(document.getElementById('newTabGroup')); document.getElementById('newTabGroup').classList.toggle('hidden')" id="newTabGroupBtn"><i class="fa-solid fa-layer-group"></i></h1>
+<h1 onclick='document.querySelector("#history div[contenteditable]").innerHTML+="<br>"+document.querySelector(".activeWebview").getURL(); notify("The URL of the current webview was added to Notes", 5000); localStorage.setItem("noteData", document.querySelector("#history div[contenteditable]").innerHTML)'><i class="fa-regular fa-star"></i></h1>
 <h1 onclick="newSidebarPage(document.querySelector('.activeWebview').getURL())"><i class="fa-regular fa-square-plus"></i></h1>
 </div>
 
@@ -128,7 +128,7 @@ newContainerEl.innerHTML=`
 <fieldset>
 <legend><p>Data Reset</p></legend>
 <button onclick="localStorage.clear(); window.location.reload()">Reset ALL Data to default</button><br>
-<button onclick="localStorage.removeItem('data'); window.location.reload()">Reset Most Data to default</button><br>
+<button onclick="localStorage.removeItem('data'); window.location.reload()">Reset Settings and History Data to default</button><br>
 <button onclick="localStorage.removeItem('sidebarPages'); window.location.reload()">Reset Mini Sidebar Browser Data to default</button><br>
 <button onclick="localStorage.removeItem('tabs'); window.location.reload()">Reset Tab Data to default</button><br>
 <button onclick="localStorage.removeItem('noteData'); window.location.reload()">Rest Note Data to Default</button>
@@ -170,13 +170,6 @@ newContainerEl.innerHTML=`
 
 </fieldset>
 
-<br>
-
-<fieldset>
-<legend><p>New Tab with Tab Group:</p></legend>
-<input placeholder="Tab Group name">
-<button onclick="newTab(homepage, this.parentElement.querySelector('input').value.replaceAll(' ', '_'))">Add</button>
-</fieldset>
 
 
 <br>
@@ -258,12 +251,22 @@ newContainerEl.innerHTML=`
 </div>
 
 
+<div class="sidebarApp hidden" id="newTabGroup">
+<h3>New Tab in Tab Group:</h3>
+<input placeholder="Enter Tab Group name">
+<button onclick=" let gName = this.parentElement.querySelector('input').value.replaceAll(' ', '_'); if (gName === ''){ gName = 'Untitled'; }  newTab(homepage, gName); this.parentElement.querySelector('pre').innerHTML+='<br>'+gName; this.parentElement.classList.add('hidden')">Add</button>
+<p>Recently used Tab Group Names:</p>
+<pre id="recentlyUsedNames"></pre>
+</div>
+
+
+
 <div style="display:flex; align-items:center; justify-content:center;" id="tabbarAndBar">
 
 
 <div style="display:flex; align-items:center; justify-content:center; width:100%;">
 
-<img src="https://ioposts.farleyengineeredsolutions.com/drive/files/ioTest/2026_11_07_0qz_Kleki.png" style="background-color:rgba(255, 254, 254, 0.624);" alt="Menu" height="50" width="40" draggable="false" onclick="document.querySelector('#sidebar').classList.toggle('sidebarHidden'); if (document.querySelector('#sidebar').classList.contains('sidebarHidden')){ document.documentElement.style.setProperty('--sidebarWidth', '0px'); } else { document.documentElement.style.setProperty('--sidebarWidth', '45px'); }">
+<img src="https://ioposts.farleyengineeredsolutions.com/drive/files/ioTest/2026_11_07_0qz_Kleki.png" style="background-color:rgba(255, 254, 254, 0.624);" alt="Menu" height="50" width="45" draggable="false" onclick="document.querySelector('#sidebar').classList.toggle('sidebarHidden'); if (document.querySelector('#sidebar').classList.contains('sidebarHidden')){ document.documentElement.style.setProperty('--sidebarWidth', '0px'); } else { document.documentElement.style.setProperty('--sidebarWidth', '45px'); }">
 
 <div id="tabbar">
 <div id="tabContainer"></div>
@@ -333,11 +336,16 @@ if (!localStorage.getItem("tabs")){
     for (let i = 0; i < urls.length; i++) {
         let element = urls[i];
         setTimeout(() => {
-        newTab(element);
+        if (element.split("^^^")[1] == "null" || element.split("^^^")[1] == "undefined"){
+        newTab(element.split("^^^")[0]);
+        } else {
+        newTab(element.split("^^^")[0], element.split("^^^")[1]);
+        }
         }, 500);
     }
 
 }
+
 
 }
 
@@ -427,7 +435,7 @@ function newTab(url, tabParent){
     });
 
     newWebview.addEventListener("page-favicon-updated", (event) => {
-        newTabObj.favicon=`url(${event.favicons[0]})`;
+        newTabObj.favicon=`${event.favicons[0]}`;
 updateTabs();
     });
 
@@ -603,7 +611,7 @@ function often(){
 
     for (let i = 0; i < allWebviews.length; i++) {
         let element = allWebviews[i];
-        urls.push(element.getURL());
+        urls.push(element.getURL()+"^^^"+tabs[i].root);
     }
 
 
@@ -820,18 +828,13 @@ function notify(content, end, height, margintop, cursor){
 // Function to close all Tabs
 
 function closeAllTabs(){
-    let tabs = document.querySelectorAll('.tab');
-    for (let i = 0; i < tabs.length; i++) {
-        let element = tabs[i];
-        if (element !== document.querySelectorAll('.tab')[document.querySelectorAll('.tab').length - 1] && element !== document.querySelectorAll('.tab')[document.querySelectorAll('.tab').length - 2]){
-        element.outerHTML='';
-        }
-    }
+    tabs = [];
     let webviews = document.querySelectorAll('.webview');
     for (let i = 0; i < webviews.length; i++) {
         let element = webviews[i];
         element.outerHTML='';
     }
+    newTab(homepage, null);
 }
 
 
@@ -1012,9 +1015,30 @@ toAppendTo = document.querySelector(`.group_${ce.root}`);
 
 let newWebview = document.querySelectorAll(".webview")[ce.id];
     let newTabEl = document.createElement("div");
-    newTabEl.innerHTML=`<span>${ce.title}</span>`;
+    let newTabAlignmentContainerEl = document.createElement("div");
+    newTabAlignmentContainerEl.style.width = "fit-content";
+    newTabAlignmentContainerEl.style.height = "100%";
+    newTabAlignmentContainerEl.style.display = "flex";
+    newTabAlignmentContainerEl.style.alignItems = "center";
+    newTabAlignmentContainerEl.style.justifyContent = "space-evenly";
+    newTabEl.appendChild(newTabAlignmentContainerEl);
+    newTabAlignmentContainerEl.innerHTML=`<span>${ce.title}</span>`;
     newTabEl.classList.add("tab");
-	newTabEl.style.backgroundImage = ce.favicon;
+    newTabEl.classList.add("websiteTab");
+	// newTabEl.style.backgroundImage = ce.favicon;
+
+        
+          if (ce.favicon !== null) {
+            let newIconEl = document.createElement("img");
+            newIconEl.src = ce.favicon;
+            newTabAlignmentContainerEl.prepend(newIconEl);
+  
+            newIconEl.addEventListener("error", () => {
+              newIconEl.outerHTML = "";
+            });
+          }
+        
+
 	if (ce.active){
     newTabEl.classList.add("active");
 	newWebview.classList.remove("hidden");
