@@ -196,13 +196,16 @@ webview {
     width: fit-content;
 }
 
-#historyText p {
+#historyText p, .bookmark {
     background-color: white;
     padding: 2px;
     /* border-radius: 5px; */
     /* width: 80%; */
     /* margin-left: 10%; */
     overflow: auto;
+    text-decoration: none;
+    color: black;
+    display: block;
 }
 
 .sidebarApp fieldset {
@@ -224,7 +227,7 @@ webview {
 
 
 #bar {
-    width: calc(100% - var(--sidebarWidth));
+    width: calc(99% - var(--sidebarWidth));
     display: inline-block;
     height: 25px;
     margin-left: var(--sidebarWidth);
