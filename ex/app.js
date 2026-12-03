@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://google.com/search?udm=14&q=";
-let version = "1.0.8.10";
+let version = "1.0.8.11";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -10,19 +10,15 @@ let updateHistory = true;
 let lastUpdatedHistory = "";
 let browserConsoleLog = "";
 let tabs = [];
+let bookmarks = "";
 let useragent = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 AutoBrowser/${version} Safari/537.36`;
 let whatsnew = `
 
- -- Updated tabs and tab groups for a smooth, balanced UI. (vikenaitProductions)
- -- Cleaned up a little CSS code by suggestion of IsaacIo33. (vikenaitProductions)
- -- Redesigned favicons and tab groups. (vikenaitProductions)
- -- Fixed some bugs. (vikenaitProductions, IsaacIo33)
- -- Fixed some bugs that formed during Development. (IsaacIo33, vikenaitProductions)
- -- Now Tab Groups save between sessions. (IsaacIo33)
- -- Reworded Reset Most data as Reset Settings and History data in Settings. (IsaacIo33)
- -- Moved the New Tab with Tab Group section in Settings to a new Sidebar Page. (IsaacIo33)
- -- Added a Bookmark Button to the Sidebar. (IsaacIo33)
- -- Moved the New Tab button to be the right of tabs. (IsaacIo33)
+ -- Added Bookmarks. (IsaacIo33)
+ -- Fixed bugs. (IsaacIo33)
+ -- Added a Reset Bookmark Data to Default button to settings. (IsaacIo33)
+ -- Fixed a spelling error. (IsaacIo33)
+ -- Renamed History to Records. (IsaacIo33)
  `;
 
 let credits = `
@@ -44,6 +40,12 @@ if (localStorage.getItem("noteData") == null){
 localStorage.setItem("noteData", "");
 }
 
+
+if (localStorage.getItem("bookmarks")){
+    bookmarks = localStorage.getItem("bookmarks");
+}
+
+
 let newContainerEl = document.createElement("div");
 newContainerEl.innerHTML=`
 
@@ -57,10 +59,10 @@ newContainerEl.innerHTML=`
 <h1 onclick="document.querySelector('.activeWebview').print()" id="printOpenBtn" class="hidden"><i class="fa-solid fa-print"></i></h1>
 <h1 onclick="readingMode()" id="readOpenBtn"><i class="fa-solid fa-book-open"></i></h1>
 <h1 onclick="toggleDevTools()" id="devToolsOpenBtn"><i class="fa-solid fa-code"></i></h1>
-<h1 onclick="toggleHistory()" id="historyOpenBtn"><i class="fa-solid fa-clock-rotate-left"></i></h1>
+<h1 onclick="toggleHistory()" id="historyOpenBtn"><i class="fa-solid fa-database"></i></h1>
 <h1 onclick="window.location.reload()" id="updateBtn" class="hidden"><i class="fa-solid fa-cloud-arrow-down"></i></h1>
 <h1 onclick="clearSidebars(document.getElementById('newTabGroup')); document.getElementById('newTabGroup').classList.toggle('hidden')" id="newTabGroupBtn"><i class="fa-solid fa-layer-group"></i></h1>
-<h1 onclick='document.querySelector("#history div[contenteditable]").innerHTML+="<br>"+document.querySelector(".activeWebview").getURL(); notify("The URL of the current webview was added to Notes", 5000); localStorage.setItem("noteData", document.querySelector("#history div[contenteditable]").innerHTML)'><i class="fa-regular fa-star"></i></h1>
+<h1 onclick='addNewBookmark()'><i class="fa-regular fa-star"></i></h1>
 <h1 onclick="newSidebarPage(document.querySelector('.activeWebview').getURL())"><i class="fa-regular fa-square-plus"></i></h1>
 </div>
 
@@ -131,7 +133,8 @@ newContainerEl.innerHTML=`
 <button onclick="localStorage.removeItem('data'); window.location.reload()">Reset Settings and History Data to default</button><br>
 <button onclick="localStorage.removeItem('sidebarPages'); window.location.reload()">Reset Mini Sidebar Browser Data to default</button><br>
 <button onclick="localStorage.removeItem('tabs'); window.location.reload()">Reset Tab Data to default</button><br>
-<button onclick="localStorage.removeItem('noteData'); window.location.reload()">Rest Note Data to Default</button>
+<button onclick="localStorage.removeItem('noteData'); window.location.reload()">Reset Note Data to Default</button><br>
+<button onclick="localStorage.removeItem('bookmarks'); window.location.reload()">Reset Bookmark Data to Default</button>
 </fieldset>
 
 <!--
@@ -241,10 +244,22 @@ newContainerEl.innerHTML=`
 </div>
 
 <div class="sidebarApp hidden" id="history">
+<h1>Records</h1>
+<hr>
 <h3>Notes:</h3>
 <div contenteditable="true" oninput="localStorage.setItem('noteData', this.innerHTML)">${localStorage.getItem("noteData")}</div>
 <hr>
-<h1>History</h1>
+
+<h3>Bookmarks:</h3>
+
+
+<button onclick="bookmarks = ''; localStorage.setItem('bookmarks', bookmarks)">Clear Bookmarks</button>
+<p id="bookmarks"></p>
+
+<hr>
+
+
+<h2>History:</h2>
 <input type="checkbox" onchange="incognito = this.checked; notify('Incognito Status updated: '+incognito, 500, false, false, true)"><span>Incognito</span><br>
 <button onclick="browsingHistory = ''">Clear History</button>
 <p id="historyText"></p>
@@ -537,8 +552,18 @@ function update(){
     document.getElementById("browserConsoleLog").innerText = browserConsoleLog;
     }
 	
-	
-	
+
+
+    let bookmarksToText = bookmarks;
+
+    if (bookmarksToText == ""){
+        bookmarksToText = "No Bookmarks...";
+    }
+
+
+    if (document.getElementById("bookmarks").innerHTML !== bookmarksToText){
+    document.getElementById("bookmarks").innerHTML = bookmarksToText;
+    }
 
 	
 
@@ -1111,6 +1136,8 @@ let newWebview = document.querySelectorAll(".webview")[ce.id];
 }
 
 
+// Protected Tab functions:
+
 function setAllAsProtected(){
     for (let i = 0; i < tabs.length; i++) {
         let element = tabs[i];
@@ -1129,4 +1156,12 @@ function setCurrentTabAsProtected(){
     }
     tabs[currentTabIndex].protected = true;
     updateTabs();
+}
+
+// Bookmarks function:
+
+function addNewBookmark(){
+    bookmarks += `<br><br><a class="bookmark" onclick="newTab(\`${document.querySelector(".activeWebview").getURL()}\`)">${document.querySelector(".activeWebview").getTitle()}</a>`;
+    notify("The current webview was added to Bookmarks", 3000);
+    localStorage.setItem("bookmarks", bookmarks);
 }
