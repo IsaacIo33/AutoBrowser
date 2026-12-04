@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
-let searchURL = "https://google.com/search?udm=14&q=";
-let version = "1.0.8.11";
+let searchURL = "https://search.brave.com/search?q=";
+let version = "1.0.9.11";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -11,14 +11,23 @@ let lastUpdatedHistory = "";
 let browserConsoleLog = "";
 let tabs = [];
 let bookmarks = "";
+let openLastOpenTabs = true;
+if (localStorage.getItem("openLastOpenTabs") === "false"){
+    openLastOpenTabs = false;
+} else if (localStorage.getItem("openLastOpenTabs") === "true"){
+    openLastOpenTabs = true;
+}
 let useragent = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 AutoBrowser/${version} Safari/537.36`;
+
+
 let whatsnew = `
 
- -- Added Bookmarks. (IsaacIo33)
- -- Fixed bugs. (IsaacIo33)
- -- Added a Reset Bookmark Data to Default button to settings. (IsaacIo33)
- -- Fixed a spelling error. (IsaacIo33)
- -- Renamed History to Records. (IsaacIo33)
+ -- Changed the default Search Engine. (IsaacIo33)
+ -- Added the option to make AutoBrowser not open the last tabs on Startup. (IsaacIo33)
+ -- Added a "Reset Open Last Open Tabs checkbox Data to Default" button to Settings. (IsaacIo33)
+ -- Added Bookmarks to the AutoBrowser Homepage. (IsaacIo33)
+ -- Redesigned buttons in Sidebar pages. (IsaacIo33)
+ -- Fixed some Bugs. (IsaacIo33)
  `;
 
 let credits = `
@@ -35,6 +44,14 @@ let credits = `
 // This function is executed on startup:
 
 function startup(){
+
+// let startupLastOpenedTabsOption = "";
+
+// if (openLastOpenTabs){
+//     startupLastOpenedTabsOption = "checked";
+// }
+
+// // alert(startupLastOpenedTabsOption);
 
 if (localStorage.getItem("noteData") == null){
 localStorage.setItem("noteData", "");
@@ -109,6 +126,7 @@ newContainerEl.innerHTML=`
 <fieldset>
 <legend><p>Search Engine:</p></legend>
 <select onchange="searchURL = this.value">
+<option value="https://search.brave.com/search?q=">Brave</option>
 <option value="https://google.com/search?udm=14&q=">Google No-AI</option>
 <option value="https://google.com/search?q=">Google</option>
 <option value="https://bing.com/search?q=">Bing</option>
@@ -134,7 +152,8 @@ newContainerEl.innerHTML=`
 <button onclick="localStorage.removeItem('sidebarPages'); window.location.reload()">Reset Mini Sidebar Browser Data to default</button><br>
 <button onclick="localStorage.removeItem('tabs'); window.location.reload()">Reset Tab Data to default</button><br>
 <button onclick="localStorage.removeItem('noteData'); window.location.reload()">Reset Note Data to Default</button><br>
-<button onclick="localStorage.removeItem('bookmarks'); window.location.reload()">Reset Bookmark Data to Default</button>
+<button onclick="localStorage.removeItem('bookmarks'); window.location.reload()">Reset Bookmark Data to Default</button><br>
+<button onclick="localStorage.removeItem('openLastOpenTabs'); window.location.reload()">Reset Open Last Open Tabs checkbox Data to Default</button>
 </fieldset>
 
 <!--
@@ -162,6 +181,17 @@ newContainerEl.innerHTML=`
 <button onclick="closeAllTabs()">Close all Tabs</button>
 
 </fieldset>
+
+<br>
+
+<fieldset>
+<legend><p>On Startup</p></legend>
+<span>
+<input type="checkbox" onclick="openLastOpenTabs = this.checked; localStorage.setItem('openLastOpenTabs', this.checked)" id="openLastOpenTabsCheckBox">
+Open last opened Tabs
+</span>
+</fieldset>
+
 
 <br>
 
@@ -281,7 +311,7 @@ newContainerEl.innerHTML=`
 
 <div style="display:flex; align-items:center; justify-content:center; width:100%;">
 
-<img src="https://ioposts.farleyengineeredsolutions.com/drive/files/ioTest/2026_11_07_0qz_Kleki.png" style="background-color:rgba(255, 254, 254, 0.624);" alt="Menu" height="50" width="45" draggable="false" onclick="document.querySelector('#sidebar').classList.toggle('sidebarHidden'); if (document.querySelector('#sidebar').classList.contains('sidebarHidden')){ document.documentElement.style.setProperty('--sidebarWidth', '0px'); } else { document.documentElement.style.setProperty('--sidebarWidth', '45px'); }">
+<img src="https://ioposts.farleyengineeredsolutions.com/drive/files/ioTest/2026_11_07_0qz_Kleki.png" style="background-color:rgba(255, 254, 254, 0.624);" alt="Menu" height="50" width="45" draggable="false" onclick="document.querySelector('#sidebar').classList.toggle('sidebarHidden'); if (document.querySelector('#sidebar').classList.contains('sidebarHidden')){ document.documentElement.style.setProperty('--sidebarWidth', '0px'); clearSidebars(null) } else { document.documentElement.style.setProperty('--sidebarWidth', '45px'); }">
 
 <div id="tabbar">
 <div id="tabContainer"></div>
@@ -346,7 +376,7 @@ if (!localStorage.getItem("sidebarPages")){
 
 if (!localStorage.getItem("tabs")){
     localStorage.setItem("tabs", "");
-} else {
+} else if (openLastOpenTabs) {
     let urls = localStorage.getItem("tabs").split("%%%");
     for (let i = 0; i < urls.length; i++) {
         let element = urls[i];
@@ -359,13 +389,21 @@ if (!localStorage.getItem("tabs")){
         }, 500);
     }
 
+} else {
+setTimeout(() => {
+    newTab(homepage);
+}, 500);
 }
+
 
 
 }
 
 startup();
 
+if (openLastOpenTabs){
+    document.getElementById("openLastOpenTabsCheckBox").checked = true;
+}
 
 
 let tabbarEl = document.getElementById("tabbar");
@@ -477,7 +515,37 @@ updateTabs();
                 newLink.click();
             }
         });
+
+        
             `);
+            console.log(newWebview.getURL());
+            if (newWebview.getURL().toLowerCase().trim() == "https://isaacio33.github.io/auto-start-page/"){
+                newWebview.executeJavaScript(`
+
+                    function newTab(url){
+                    window.open(url, "_blank");
+                    }
+
+                    let newStyle = document.createElement("style");
+                    newStyle.textContent = \`
+                    
+                    div a {
+                    padding:8px;
+                    border-radius:3px;
+                    background-color:lightgray;
+                    font-family:sans-serif;
+                    display:block;
+                    cursor:pointer;
+                    }
+                    
+                    \`;
+                    document.body.appendChild(newStyle);
+
+                    let newHistory = document.createElement("div");
+                    newHistory.innerHTML += \`${bookmarks.replaceAll('`', '\\`')}\`;
+                    document.body.appendChild(newHistory);
+                `);
+            }
     });
 
 	// newWebview.addEventListener("did-fail-load", (event) => {
@@ -964,7 +1032,7 @@ document.addEventListener("keydown", (event) => {
 
 // Check for updates: 
 
-function checkForUpdates(){
+function checkForUpdates(doNotShow){
 
 let url = "https://raw.githubusercontent.com/IsaacIo33/AutoBrowser/refs/heads/main/ex/app.js"
 // 1. Create the request object
@@ -983,12 +1051,18 @@ let localVersion = Number(version.replaceAll(".", ""));
 let parsedOnlineVersion = Number(versionOnline.replaceAll(".", ""));;
 if (localVersion < parsedOnlineVersion){
 document.getElementById("updateBtn").classList.remove("hidden");
+if (!doNotShow){
 alert("Your version is out of date click the cloud arrow down button to update!");
+}
 } else if (localVersion > parsedOnlineVersion){
 document.getElementById("updateBtn").classList.remove("hidden");
+if (!doNotShow){
 alert("Your version is unreleased or modified click the cloud arrow down button to refresh!");
+}
 } else {
+if (!doNotShow){ 
 alert("The version you are using is the latest version.");
+}
 }
   } else {
     console.error('Server returned an error:', xhr.status);
@@ -1162,6 +1236,12 @@ function setCurrentTabAsProtected(){
 
 function addNewBookmark(){
     bookmarks += `<br><br><a class="bookmark" onclick="newTab(\`${document.querySelector(".activeWebview").getURL()}\`)">${document.querySelector(".activeWebview").getTitle()}</a>`;
-    notify("The current webview was added to Bookmarks", 3000);
+    notify("The current webview was added to Bookmarks", 1300);
     localStorage.setItem("bookmarks", bookmarks);
 }
+
+
+
+
+
+checkForUpdates(true);
