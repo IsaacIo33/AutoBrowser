@@ -7,7 +7,7 @@
 body {
     margin: 0;
     user-select: none;
-    font-family: "Saira", system-ui, -apple-system, sans-serif;
+    font-family: system-ui, -apple-system, sans-serif;
     text-align: center;
     overflow:hidden;
 }
@@ -103,13 +103,14 @@ body {
     z-index: 5;
 }
 
-.active, .tab:active {
+.active.tab, .tab:active {
     background-color: rgba(255, 255, 255, 0.831);
 }
 
-.active:hover {
+.active.tab:hover {
     background-color: rgba(255, 255, 255, 0.831);
 }
+
 
 #sidebar {
    position: fixed;
@@ -140,6 +141,16 @@ body {
     background-color: rgba(206, 206, 206, 0.513);
 }
 
+#sidebar .active {
+    background-color: rgba(163, 163, 163, 0.466);
+}
+
+
+#sidebar .active:hover, #sidebar h1:active {
+    background-color: rgba(126, 126, 126, 0.466);
+}
+
+
 .sidebarApp {
     position: fixed;
     height: 100%;
@@ -158,40 +169,61 @@ body {
 }
 
 
-.sidebarApp input, .sidebarApp select, .sidebarApp button, .bookmarkBtn {
+.sidebarApp input, .sidebarApp select, .sidebarApp button, .bookmarkBtn, .sidebarApp textarea {
     /* border: 1px solid rgb(146, 146, 146); */
     border: none;
     outline: none;
     padding: 5px;
     /* border-top-left-radius: 5px; */
     /* border-top-right-radius: 5px; */
-    background-color: rgba(255, 255, 255, 0.911);
+    background-color: #eaeaea;
     /* border-radius: 5px; */
     margin: 2px;
+    border-radius: 6px;
 }
 
-.sidebarApp input:hover, .sidebarApp select:hover, .sidebarApp button:hover, .bookmarkBtn:hover {
-    /* bosrder: 1px solid rgb(59, 116, 250); */
-    background-color: rgba(207, 207, 207, 0.911);
+.sidebarApp input:hover, .sidebarApp select:hover, .sidebarApp button:hover, .bookmarkBtn:hover, .sidebarApp textarea:hover {
+    /* border: 1px solid rgb(59, 116, 250); */
+    background-color: #e3e3e3;
     /* border-top-left-radius: 5px; */
     /* border-top-right-radius: 5px; */
     /* background-image: linear-gradient(rgba(228, 226, 226, 0.62), rgba(220, 220, 220, 0.538)); */
 }
 
 
-.sidebarApp input:focus, .sidebarApp select:focus, .sidebarApp button:focus, .bookmarkBtn:focus {
+.sidebarApp input:focus, .sidebarApp select:focus, .sidebarApp button:focus, .bookmarkBtn:focus, .sidebarApp textarea:focus {
     /* border: 1px solid rgb(59, 116, 250); */
     outline: none;
-    background-color: rgba(196, 196, 196, 0.911);
+    border: 1px solid #0a7aff;
+    outline: 2px solid #d8eaff;
+    padding: 4px;
+    background-color: #eaeaea;
     /* border-top-left-radius: 5px; */
     /* border-top-right-radius: 5px; */
     /* background-image: linear-gradient(rgba(228, 226, 226, 0.62), rgba(220, 220, 220, 0.538)); */
 }
 
 
-.selectOption {
-    height: 20px;
-    width: 20px;
+.selectOptionContainer {
+    border: 1px solid #d1d1d1;
+    border-radius: 10px;
+    width: fit-content;
+    margin-left: 10%;
+}
+
+.selectOptionContainer .selectOption {
+    height: 19px;
+    width: 30px;
+}
+
+.selectOptionContainer .selectOptionElone {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+.selectOptionContainer .selectOptionElend {
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
 }
 
 webview {
