@@ -280,7 +280,7 @@ webview {
     background-color: white;
 }
 
-#bar:hover {
+#bar:active {
 transition: none;
 }
 
@@ -363,6 +363,8 @@ margin:5px;
     min-width: 15%;
     background-color: white;
     color: black;
+    padding-left: 2px;
+    padding-right: 2px;
 }
 
 .miniTabContainer .miniTab:hover {
