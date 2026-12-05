@@ -29,6 +29,11 @@ let whatsnew = `
  -- Now when you select the address bar it has a blue border. (IsaacIo33)
  -- Addons from the Addon page now install instantly. (IsaacIo33)
  -- Added the Tabs Section to Records which lets you search for Tabs. (IsaacIo33)
+ -- Renamed the Tab Group Sidebar Page to the Tools section and updated the icon for it. (IsaacIo33)
+ -- Added the Find In Page feature to Tools. (IsaacIo33)
+ -- Added tabs to the Tools Sidebar page. (IsaacIo33)
+ -- Added the Ctrl+F Keyboard shortcut. (IsaacIo33)
+ -- Moved Volume and Zoom control to Tools. (IsaacIo33)
  `;
 
 let credits = `
@@ -81,7 +86,7 @@ newContainerEl.innerHTML=`
 <h1 onclick="toggleDevTools()" id="devToolsOpenBtn"><i class="fa-solid fa-code"></i></h1>
 <h1 onclick="toggleHistory()" id="historyOpenBtn"><i class="fa-solid fa-database"></i></h1>
 <h1 onclick="window.location.reload()" id="updateBtn" class="hidden"><i class="fa-solid fa-cloud-arrow-down"></i></h1>
-<h1 onclick="toggleNewTabGroup()" id="newTabGroupBtn"><i class="fa-solid fa-layer-group"></i></h1>
+<h1 onclick="toggleNewTabGroup()" id="newTabGroupBtn"><i class="fa-solid fa-screwdriver-wrench"></i></h1>
 <h1 onclick='addNewBookmark()'><i class="fa-regular fa-star"></i></h1>
 <h1 onclick="newSidebarPage(document.querySelector('.activeWebview').getURL())"><i class="fa-regular fa-square-plus"></i></h1>
 </div>
@@ -175,6 +180,7 @@ newContainerEl.innerHTML=`
 
 
 </fieldset>
+
 
 </div>
 
@@ -305,7 +311,6 @@ Open last opened Tabs
 <div class="miniTab">Console</div>
 <div class="miniTab">Code</div>
 <div class="miniTab">U/A</div>
-<div class="miniTab">Controls</div>
 <div class="miniTab">Security</div>
 </div>
 <div class="miniContent">
@@ -378,28 +383,7 @@ Open last opened Tabs
 
 </div>
 
-<div class="miniContent">
-<br><br>
 
-
-<h1>Developer Tools</h1>
-
-<br>
-
-
-<p>Volume Control:</p>
-<input type="range" oninput="setVolume(this.value)" min="0" max="10" value="10">
-<br>
-<hr>
-
-<p>Zoom Control:</p>
-<input type="range" oninput="document.querySelector('.activeWebview').setZoomLevel(this.value / 100)" min="0" max="300" value="10">
-<br>
-
-
-
-
-</div>
 
 <div class="miniContent">
 <br><br>
@@ -524,11 +508,75 @@ Open last opened Tabs
 
 
 <div class="sidebarApp hidden" id="newTabGroup">
+
+
+<div class="miniTabContentContainer">
+<div class="miniTabContainer">
+<div class="miniTab">New Tab in Group</div>
+<div class="miniTab">Find in Page</div>
+<div class="miniTab">Control</div>
+</div>
+
+
+<div class="miniContent">
+
 <h3>New Tab in Tab Group:</h3>
 <input placeholder="Enter Tab Group name">
 <button onclick=" let gName = this.parentElement.querySelector('input').value.replaceAll(' ', '_'); if (gName === ''){ gName = 'Untitled'; }  newTab(homepage, gName); this.parentElement.querySelector('pre').innerHTML+='<br>'+gName; toggleNewTabGroup()">Add</button>
 <p>Recently used Tab Group Names:</p>
 <pre id="recentlyUsedNames"></pre>
+
+</div>
+
+
+<div class="miniContent">
+
+<div>
+<br><br>
+
+<h3>Find in Page:</h3>
+
+<input placeholder="Search in page" style="width:70%;">
+<button onclick="findInPage(this.parentElement.querySelector('input').value)">Find</button>
+<button onclick="document.querySelector('.activeWebview').stopFindInPage('clearSelection')">Stop</button>
+</div>
+
+</div>
+
+
+
+<div class="miniContent">
+<br><br>
+
+
+<h3>Control:</h3>
+
+
+
+<p>Volume Control:</p>
+<input type="range" oninput="setVolume(this.value)" min="0" max="10" value="10">
+<br>
+<hr>
+
+<p>Zoom Control:</p>
+<input type="range" oninput="document.querySelector('.activeWebview').setZoomLevel(this.value / 100)" min="0" max="300" value="10">
+<br>
+
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
 </div>
 
 
@@ -1307,6 +1355,10 @@ document.addEventListener("keydown", (event) => {
     
 
     updateTabs();
+    } else if (event.key == "f" && event.ctrlKey){
+        event.preventDefault();
+        toggleNewTabGroup();
+        document.querySelector("#newTabGroup").querySelectorAll(".miniTab")[1].click();
     }
 
 
@@ -1567,4 +1619,11 @@ function searchTabs(query){
         htmlContent = "";
     }
     document.getElementById("searchTabs").innerHTML = htmlContent;
+}
+
+function findInPage(query){
+    document.querySelector(".activeWebview").findInPage(query, {
+  forward: true,
+  matchCase: false
+})
 }
