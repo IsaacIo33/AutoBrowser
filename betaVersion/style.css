@@ -142,7 +142,7 @@ body {
 }
 
 #sidebar .active {
-    background-color: rgba(207, 207, 207, 0.411);
+    background-color: rgba(207, 207, 207, 0.658);
 }
 
 
@@ -365,6 +365,8 @@ margin:5px;
     color: black;
     padding-left: 2px;
     padding-right: 2px;
+    transition: 0.1s;
+    border-color:rgb(0, 119, 255);
 }
 
 .miniTabContainer .miniTab:hover {
