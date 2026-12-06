@@ -40,6 +40,9 @@ let whatsnew = `
  -- Added a reset button below Zoom Control. (IsaacIo33)
  -- Now the Search bar in the homepage lists the name of the search engine instead of a shortened URL. (IsaacIo33)
  -- Redesigned the AutoBrowser Home page. (IsaacIo33)
+ -- You can now resize notes vertically. (IsaacIo33)
+ -- Fixed a bug where normal Google would act as Google No-AI when searching on the HomePage. (IsaacIo33)
+ -- Made Mini Sidebar Browser favicons no longer flicker when first created. (IsaacIo33)
  `;
 
 let credits = `
@@ -528,7 +531,7 @@ Open last opened Tabs
 <button onclick="document.execCommand('createLink', false, window.getSelection().toString())"><i class="fa-solid fa-link"></i></button>
 <button onclick="document.execCommand('unlink')"><i class="fa-solid fa-link-slash"></i></button>
 <button onclick="document.execCommand('removeFormat')"><i class="fa-solid fa-text-slash"></i></button>
-<div contenteditable="true" oninput="localStorage.setItem('noteData', this.innerHTML)">${localStorage.getItem("noteData")}</div>
+<div contenteditable="true" oninput="localStorage.setItem('noteData', this.innerHTML)" style="resize:vertical;">${localStorage.getItem("noteData")}</div>
 
 
 
@@ -975,6 +978,9 @@ function newTab(url, tabParent){
                 form input:focus {
                     transform: translateY(-4px);
                 }
+
+
+
                     
                     \`;
                     document.body.appendChild(newStyle);
@@ -985,6 +991,10 @@ function newTab(url, tabParent){
 
                     document.querySelector("form").action="${searchURL.split("?")[0]}";
                     document.querySelector("form").querySelectorAll("input")[1].placeholder="Search with ${sName}";
+                    if (!document.querySelector("form").querySelectorAll("input")[1].placeholder.endsWith("UDM14")){
+                    document.querySelector("form").querySelector("input").remove();
+                    }
+
                 `);
             }
     });
@@ -1233,7 +1243,10 @@ function newSidebarPage(url){
         newSidebarPageEl.classList.toggle("active");
     });
     newWebviewEl.querySelector("webview").addEventListener("page-favicon-updated", (event) => {
-        newSidebarPageEl.innerHTML=`<img src="${event.favicons[0]}" alt="" onerror="this.src='https://cdn.pixabay.com/photo/2013/04/01/08/26/browser-98386_1280.png'" height="20">`;
+        newSidebarPageEl.querySelector("img").src = event.favicons[0];
+        newSidebarPageEl.querySelector("img").addEventListener("error", () => {
+            newSidebarPageEl.querySelector("img").src='https://cdn.pixabay.com/photo/2013/04/01/08/26/browser-98386_1280.png'
+        });
     });
     newWebviewEl.querySelector("webview").addEventListener("did-navigate", (event) => {
         if (newWebviewEl.querySelector("input") !== document.activeElement){
