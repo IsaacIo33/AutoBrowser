@@ -1,5 +1,5 @@
 :root {
-    --theme: lightgray;
+    --theme: #d3d3d3;
     --sidebarWidth: 45px;
 }
 
@@ -138,16 +138,16 @@ body {
 }
 
 #sidebar h1:hover {
-    background-color: rgba(206, 206, 206, 0.513);
+    background-color: rgba(255, 255, 255, 0.411);
 }
 
 #sidebar .active {
-    background-color: rgba(163, 163, 163, 0.466);
+    background-color: rgba(207, 207, 207, 0.411);
 }
 
 
 #sidebar .active:hover, #sidebar h1:active {
-    background-color: rgba(126, 126, 126, 0.466);
+    background-color: rgba(126, 126, 126, 0.295);
 }
 
 
