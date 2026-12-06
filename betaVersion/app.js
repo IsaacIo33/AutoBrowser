@@ -10,6 +10,7 @@ let updateHistory = true;
 let lastUpdatedHistory = "";
 let browserConsoleLog = "";
 let tabs = [];
+let workingFaviconUrls = [];
 let bookmarks = "";
 let openLastOpenTabs = true;
 if (localStorage.getItem("openLastOpenTabs") === "false"){
@@ -34,6 +35,7 @@ let whatsnew = `
  -- Added tabs to the Tools Sidebar page. (IsaacIo33)
  -- Added the Ctrl+F Keyboard shortcut. (IsaacIo33)
  -- Moved Volume and Zoom control to Tools. (IsaacIo33)
+ -- Redesigned the Theme Color Picker and it now uses a libary. (IsaacIo33)
  `;
 
 let credits = `
@@ -51,6 +53,11 @@ let credits = `
 
 function startup(){
 
+    if (localStorage.getItem("data")){
+
+        document.documentElement.style.setProperty('--theme', localStorage.getItem("data").split("%%%")[0]);
+    }
+
 // let startupLastOpenedTabsOption = "";
 
 // if (openLastOpenTabs){
@@ -67,6 +74,14 @@ localStorage.setItem("noteData", "");
 if (localStorage.getItem("bookmarks")){
     bookmarks = localStorage.getItem("bookmarks");
 }
+
+
+let newScript = document.createElement("script");
+newScript.type="module";
+newScript.src="https://cdn.skypack.dev/vanilla-colorful";
+document.head.appendChild(newScript);
+
+// <script type="module" src="https://cdn.skypack.dev/vanilla-colorful"></script>
 
 
 let newContainerEl = document.createElement("div");
@@ -111,6 +126,10 @@ newContainerEl.innerHTML=`
 <fieldset>
 <legend><p>Theme Color:</p></legend>
 
+
+<hex-color-picker color="${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}" style="margin-left:32%;"></hex-color-picker>
+<button onclick="document.querySelector('hex-color-picker').color='#d3d3d3'; document.documentElement.style.setProperty('--theme', '#d3d3d3')">Reset</button>
+<!--
 <div style="display:flex; align-items:center; justify-content:center;" class="selectOptionContainer">
 <div class="selectOption selectOptionElone" style="background-color:lightgray;" onclick="document.documentElement.style.setProperty('--theme', 'lightgray');"></div>
 <div class="selectOption" style="background-color:red;" onclick="document.documentElement.style.setProperty('--theme', 'red');"></div>
@@ -128,8 +147,9 @@ newContainerEl.innerHTML=`
 <div class="selectOption" style="background-color:#8D1FCC;" onclick="document.documentElement.style.setProperty('--theme', '#8D1FCC');"></div>
 <div class="selectOption selectOptionElend" style="background-color:purple;" onclick="document.documentElement.style.setProperty('--theme', 'purple');"></div>
 </div>
+-->
 <br>
-<span>Custom Color: </span><input onchange="document.documentElement.style.setProperty('--theme', this.value);" type="color">
+<span>Custom RGB/HEX Color: </span><input onchange="document.documentElement.style.setProperty('--theme', this.value);" type="color">
 
 </fieldset>
 
@@ -1464,8 +1484,17 @@ let newWebview = document.querySelectorAll(".webview")[ce.id];
           if (ce.favicon !== null) {
             let newIconEl = document.createElement("img");
             newIconEl.src = ce.favicon;
+            if (!workingFaviconUrls.includes(ce.favicon)){
+            newIconEl.style.display = "none";
+            }
             newTabAlignmentContainerEl.prepend(newIconEl);
   
+            newIconEl.addEventListener("load", () => {
+                newIconEl.style.display = "inline";
+                workingFaviconUrls.push(ce.favicon);
+            });
+
+
             newIconEl.addEventListener("error", () => {
               newIconEl.outerHTML = "";
             });
@@ -1627,3 +1656,18 @@ function findInPage(query){
   matchCase: false
 })
 }
+
+
+let newScript2 = document.createElement("script");
+newScript2.type = "module";
+newScript2.textContent = `
+//   import 'vanilla-colorful';
+  const picker = document.querySelector('hex-color-picker');
+  picker.addEventListener('color-changed', (event) => {
+    // get updated color value
+    const newColor = event.detail.value;
+    document.documentElement.style.setProperty('--theme', newColor);
+  });
+`;
+
+document.body.appendChild(newScript2);
