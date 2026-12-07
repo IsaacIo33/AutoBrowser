@@ -12,7 +12,16 @@ let browserConsoleLog = "";
 let tabs = [];
 let workingFaviconUrls = [];
 let unWorkingFaviconUrls = [];
-let bookmarks = "";
+let updateBookmarks = true;
+let bookmarks = `
+<br><br><a class="bookmark" onclick="newTab('https://google.com')">Google</a>
+<br><br><a class="bookmark" onclick="newTab('https://bing.com')">Bing</a>
+<br><br><a class="bookmark" onclick="newTab('https://farleyengineeredsolutions.org/')">FES</a>
+<br><br><a class="bookmark" onclick="newTab('https://gmail.com')">Gmail</a>
+<br><br><a class="bookmark" onclick="newTab('https://mail.yahoo.com')">Yahoo Mail</a>
+<br><br><a class="bookmark" onclick="newTab('https://outlook.live.com/mail/')">Outlook Mail</a>
+<br><br><a class="bookmark" onclick="newTab('https://amazon.com')">Amazon</a>
+`;
 let openLastOpenTabs = true;
 let toUpdate = false;
 if (localStorage.getItem("openLastOpenTabs") === "false"){
@@ -43,6 +52,12 @@ let whatsnew = `
  -- You can now resize notes vertically. (IsaacIo33)
  -- Fixed a bug where normal Google would act as Google No-AI when searching on the HomePage. (IsaacIo33)
  -- Made Mini Sidebar Browser favicons no longer flicker when first created. (IsaacIo33)
+ -- Redesigned Sidebar buttons. (IsaacIo33)
+ -- Added a Match case option to Find in page. (IsaacIo33)
+ -- Added preset bookmarks. (IsaacIo33)
+ -- Redesigned Bookmarks on the Homepage. (IsaacIo33)
+ -- Redesigned the Homepage. (IsaacIo33)
+ -- You can now right click bookmarks in the Records sidebar page to delete them. (IsaacIo33)
  `;
 
 let credits = `
@@ -129,7 +144,7 @@ localStorage.setItem("noteData", "");
 }
 
 
-if (localStorage.getItem("bookmarks")){
+if (localStorage.getItem("bookmarks") || localStorage.getItem("bookmarks") == ""){
     bookmarks = localStorage.getItem("bookmarks");
 }
 
@@ -607,8 +622,11 @@ Open last opened Tabs
 <h3>Find in Page:</h3>
 
 <input placeholder="Search in page" style="width:70%;">
-<button onclick="findInPage(this.parentElement.querySelector('input').value)">Find</button>
+<button onclick="findInPage(this.parentElement.querySelector('input').value, this.parentElement.querySelector('input[type=checkbox]').checked)">Find</button>
 <button onclick="document.querySelector('.activeWebview').stopFindInPage('clearSelection')">Stop</button>
+<br>
+<input type="checkbox">
+Match Case
 </div>
 
 </div>
@@ -782,10 +800,24 @@ for (let i = 0; i < document.querySelectorAll(".miniTabContentContainer").length
 }
 
 
+
 }
 
 
 postStartup();
+
+document.getElementById("bookmarks").addEventListener("contextmenu", (event) => {
+    if (event.target.tagName.toLowerCase() == "a"){
+    console.log(event.target);
+    updateBookmarks = false;
+    let link = event.target;
+    link.outerHTML='';
+    localStorage.setItem("bookmarks", document.getElementById("bookmarks").innerHTML);
+    bookmarks = document.getElementById("bookmarks").innerHTML;
+    updateBookmarks = true;
+    }
+});
+
 
 
 let tabbarEl = document.getElementById("tabbar");
@@ -862,7 +894,7 @@ function newTab(url, tabParent){
             newInput.style.left="0";
             newInput.style.height="20px";
             newInput.style.marginTop="0";
-            newInput.style.zIndex="99999999";
+            newInput.style.zIndex="10";
             newInput.classList.add("urlPreview");
             document.getElementById("root_container").prepend(newInput);
             }
@@ -954,29 +986,46 @@ function newTab(url, tabParent){
 
                     let newStyle = document.createElement("style");
                     newStyle.textContent = \`
+
                     
+                    
+                    #bookmarks {
+                    display:grid;
+                    grid-template-columns:auto auto auto auto auto;
+                    width:100%;
+                    min-height:50vh;
+                    }
+
+
                     div a {
-                    padding:8px;
-                    border-radius:3px;
-                    background-color:lightgray;
+                    background-color:#ffffff88;
                     font-family:sans-serif;
                     display:block;
                     cursor:pointer;
+                    width:89%;
+                    height:89%;
+                    display:flex;
+                    align-items:center;
+                    transition:0.2s;
+                    justify-content:center;
+                    border-radius:15px;
+                    box-shadow:2px 2px 5px #aabdaa88;
                     }
+
+                    div a:hover {
+                    transform: translateY(-4px);
+                    }
+                    
 
                 form input {
                     border-radius:50px;
                     box-shadow:2px 2px 3px lightgray;
                     transition:0.2s;
-                    border-color:${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()};
+                    border:none;
                 }
 
                 form input:hover {
                     transform: translateY(-2px);
-                }
-
-                form input:focus {
-                    transform: translateY(-4px);
                 }
 
 
@@ -985,8 +1034,14 @@ function newTab(url, tabParent){
                     \`;
                     document.body.appendChild(newStyle);
 
+                    document.body.style.backgroundColor='${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}';
+
+                    document.body.querySelector('img').style.display='none';
+
+                    document.body.innerHTML+='<br><br>';
                     let newHistory = document.createElement("div");
-                    newHistory.innerHTML += \`${bookmarks.replaceAll('`', '\\`')}\`;
+                    newHistory.id="bookmarks";
+                    newHistory.innerHTML += \`${bookmarks.replaceAll('`', '\\`').replaceAll("<br>", "")}\`;
                     document.body.appendChild(newHistory);
 
                     document.querySelector("form").action="${searchURL.split("?")[0]}";
@@ -1088,7 +1143,7 @@ function update(){
     }
 
 
-    if (document.getElementById("bookmarks").innerHTML !== bookmarksToText){
+    if (document.getElementById("bookmarks").innerHTML !== bookmarksToText && updateBookmarks){
     document.getElementById("bookmarks").innerHTML = bookmarksToText;
     }
 
@@ -1334,7 +1389,7 @@ function notify(content, end, height, margintop, cursor){
     if (!cursor){
     newPopup.style.cursor="none";
     }
-    newPopup.style.zIndex="10000000000000000000000";
+    newPopup.style.zIndex="9";
     newPopup.innerHTML=`<pre style="font-family:'Saira', system-ui, -apple-system, sans-serif;">${content}</pre>`;
     document.body.prepend(newPopup);
     setTimeout(() => {
@@ -1727,10 +1782,10 @@ function searchTabs(query, openTabIndex){
     document.getElementById("searchTabs").innerHTML = htmlContent;
 }
 
-function findInPage(query){
+function findInPage(query, caseSen){
     document.querySelector(".activeWebview").findInPage(query, {
   forward: true,
-  matchCase: false
+  matchCase: caseSen
 })
 }
 
