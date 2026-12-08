@@ -140,11 +140,11 @@ body {
 }
 
 #sidebar h1:hover {
-    background-color: rgba(255, 255, 255, 0.411);
+    background-color: rgba(255, 255, 255, 0.308);
 }
 
 #sidebar .active {
-    background-color: rgba(187, 187, 187, 0.658);
+    background-color: rgba(165, 165, 165, 0.658);
     width: 95%;
     border-top-right-radius: 0px;
     border-bottom-right-radius: 0px;
@@ -241,6 +241,9 @@ webview {
     align-items: center;
     justify-content: left;
     width: fit-content;
+    max-width:calc(100% - 200px);
+    overflow: auto;
+    margin-left: 60px;
 }
 
 #historyText p, .bookmark {
@@ -387,4 +390,35 @@ margin:5px;
 .miniContent {
     overflow: auto;
     height: calc(100% - 20px);
+}
+
+*::-webkit-scrollbar {
+    width: 10px;
+    border-radius: 0;
+    background-color: gray;
+    cursor: default;
+}
+
+*::-webkit-scrollbar-thumb {
+    background-color: lightgray;
+    border-radius: 5px;
+    cursor: default;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    cursor: grab;
+}
+
+*::-webkit-scrollbar-thumb:active {
+    cursor: grabbing;
+}
+
+*::-webkit-scrollbar-button {
+    background-color: lightgray;
+    color: gray;
+}
+
+#toggleSidebarBtn {
+    position:absolute;
+    background-color: transparent;
 }
