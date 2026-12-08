@@ -2071,8 +2071,11 @@ fetch(url, {
 function signup(email, un, pw, redo){
     // alert(`${email} - ${un} - ${pw}`);
 
-    if (!user.un){ return; }
 
+	
+    if (!user.un){ return; }
+	user.un = un;
+	user.pw = pw;
     console.log("z");
 
 
