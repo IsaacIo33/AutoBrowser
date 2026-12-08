@@ -2073,7 +2073,7 @@ function signup(email, un, pw, redo){
 
 
 	
-    if (!user.un){ return; }
+    if (!un){ return; }
 	user.un = un;
 	user.pw = pw;
     console.log("z");
