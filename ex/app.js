@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://search.brave.com/search?q=";
-let version = "1.2.10.12";
+let version = "1.2.10.12.1";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -12,6 +12,7 @@ let browserConsoleLog = "";
 let tabs = [];
 let workingFaviconUrls = [];
 let unWorkingFaviconUrls = [];
+let writeToData = [];
 let updateBookmarks = true;
 let lastSetLocalStorage;
 let user = {
@@ -623,6 +624,8 @@ Open last opened Tabs
 
 <br>
 
+<button onclick="signup('hi', user.un, user.pw)">Save Data to cloud</button>
+<button onclick="login(user.un, user.pw)">Get Data from cloud</button>
 
 </div>
 
@@ -749,9 +752,6 @@ document.body.appendChild(newContainerEl);
 
 
 
-if (user.un && user.pw){
-    return;
-}
 
 
 
@@ -831,11 +831,11 @@ startup();
 function postStartup(){
 
 
-if (user.un && user.pw){
-    closeAllTabs(true);
-    login(user.un, user.pw);
+// if (user.un && user.pw){
+//     closeAllTabs(true);
+//     login(user.un, user.pw);
 
-}
+// }
 
 
 if (openLastOpenTabs){
@@ -1272,7 +1272,55 @@ function often(){
 
     if (user.un){
         localStorage.setItem("card", `${user.un}%%%${user.pw}`);
+
+    let toSetSidebarPages = "";
+
+    let urls2 = [];
+
+    let allSidebarWebviews = document.querySelectorAll(".miniSidebarBrowserWebviewContainer");
+
+    for (let i = allSidebarWebviews.length - 1; i >= 0; i--) {
+        let element = allSidebarWebviews[i].querySelector("webview");
+        urls2.push(element.getURL());
     }
+
+
+    toSetSidebarPages = urls2.join("%%%");
+
+
+
+
+let toSetTabs = "";
+
+
+    let urls = [];
+
+    let allWebviews = document.querySelectorAll(".webview");
+
+    for (let i = 0; i < allWebviews.length; i++) {
+        let element = allWebviews[i];
+        urls.push(element.getURL()+"^^^"+tabs[i].root);
+    }
+
+
+    toSetTabs = urls.join("%%%");
+
+
+
+        writeToData = [null, user.un, user.pw, `${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}%%%${homepage}%%%${searchURL}%%%${lastClosedTab}%%%${browsingHistory}%%%${incognito}%%%${showBottomTitle}`, localStorage.getItem("noteData"), bookmarks, openLastOpenTabs, toSetSidebarPages, toSetTabs]; 
+        // data, noteData, bookmarks, openLastOpenTabs, sidebarPages, tabs ...
+
+
+    }
+
+
+
+
+
+
+
+
+
 
 }
 
@@ -1814,7 +1862,7 @@ closeThisTab();
 save('tabs');
 
 
-signup(null, user.un, user.pw, false);
+// signup(null, user.un, user.pw, false);
 
 }
 
@@ -1909,18 +1957,24 @@ function togglePinCurrentTab(){
 // }
 
 function login(un, pw){
+
+
+
 let url = `https://ioposts.farleyengineeredsolutions.com/auto/data/${un}__${pw}`;
-// 1. Create the request object
-const xhr = new XMLHttpRequest();
 
-// 2. Configure it: GET-request for the URL
-xhr.open('GET', url, true);
+const params = new URLSearchParams();
 
-// 3. Set up a listener for when the request loads
-xhr.onload = function() {
-  if (xhr.status >= 200 && xhr.status < 300) {
+
+fetch(url, {
+    method: 'POST',
+    body: params
+})
+.then(response => response.text()) // Use .json() if PHP returns JSON
+.then(result => {
+
+
     // Parse the string response into JSON
-    const data = xhr.responseText;
+    const data = result;
     let sData = data.split("|^&^&//MASTERSEP//&^&^|");
     let data1 = sData[3];
     localStorage.clear();
@@ -1968,6 +2022,8 @@ xhr.onload = function() {
         newSidebarPage(element);
     }
     localStorage.setItem("sidebarPages", data1);
+    closeAllTabs(true);
+
 
     data1 = sData[8];
 
@@ -2001,18 +2057,11 @@ xhr.onload = function() {
 
 
 
-  } else {
-    console.error('Server returned an error:', xhr.status);
-  }
-};
 
-// 4. Handle networking errors
-xhr.onerror = function() {
-  console.error('Network request failed');
-};
-
-// 5. Send the request
-xhr.send();
+})
+.catch(error => {
+    console.error('Error:', error);
+});
 
 
 
@@ -2026,60 +2075,40 @@ function signup(email, un, pw, redo){
 
     console.log("z");
 
-    let toSetSidebarPages = "";
-
-    let urls = [];
-
-    let allSidebarWebviews = document.querySelectorAll(".miniSidebarBrowserWebviewContainer");
-
-    for (let i = allSidebarWebviews.length - 1; i >= 0; i--) {
-        let element = allSidebarWebviews[i].querySelector("webview");
-        urls.push(element.getURL());
-    }
-
-
-    toSetSidebarPages = urls.join("%%%");
-
-
-
-
-let toSetTabs = "";
-
-
-    urls = [];
-
-    let allWebviews = document.querySelectorAll(".webview");
-
-    for (let i = 0; i < allWebviews.length; i++) {
-        let element = allWebviews[i];
-        urls.push(element.getURL()+"^^^"+tabs[i].root);
-    }
-
-
-    toSetTabs = urls.join("%%%");
-
-
-
-        let writeToData = [email, un, pw, `${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}%%%${homepage}%%%${searchURL}%%%${lastClosedTab}%%%${browsingHistory}%%%${incognito}%%%${showBottomTitle}`, localStorage.getItem("noteData"), bookmarks, openLastOpenTabs, toSetSidebarPages, toSetTabs]; 
-        // data, noteData, bookmarks, openLastOpenTabs, sidebarPages, tabs ...
-
 
 
 let url = `https://ioposts.farleyengineeredsolutions.com/auto/data/post.php`;
 
-        $.ajax({
-          url: 'https://ioposts.farleyengineeredsolutions.com/auto/data/post.php', // API endpoint
-          method: 'POST',       // HTTP method (GET is default)
-          dataType: 'html',    // Expected response format
-          data: { data: writeToData.join("|^&^&//MASTERSEP//&^&^|"), filename: `${un}__${pw}` },
-          success: function(response) {
-console.log("zGood "+response);
-          },
-          error: function(xhr, status, error) {
-            // Runs if the request fails
-            console.error(error);
-          }
-        });
+const params = new URLSearchParams();
+params.append('wData', writeToData.join("|^&^&//MASTERSEP//&^&^|"));
+params.append('filename', `${un}__${pw}`);
+
+fetch(url, {
+    method: 'POST',
+    body: params
+})
+.then(response => response.text()) // Use .json() if PHP returns JSON
+.then(result => {
+    console.log('Server response:', result);
+})
+.catch(error => {
+    console.error('Error:', error);
+});
+
+
+//         $.ajax({
+//           url: 'https://ioposts.farleyengineeredsolutions.com/auto/data/post.php', // API endpoint
+//           method: 'POST',       // HTTP method (GET is default)
+//           dataType: 'html',    // Expected response format
+//           data: { wData: writeToData.join("|^&^&//MASTERSEP//&^&^|"), filename: `${un}__${pw}` },
+//           success: function(response) {
+// console.log("Respone: "+response);
+//           },
+//           error: function(xhr, status, error) {
+//             // Runs if the request fails
+//             console.error(error);
+//           }
+//         });
 
 
 
