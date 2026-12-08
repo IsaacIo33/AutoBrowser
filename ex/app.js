@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://search.brave.com/search?q=";
-let version = "1.1.10.12";
+let version = "1.2.10.12";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -13,6 +13,17 @@ let tabs = [];
 let workingFaviconUrls = [];
 let unWorkingFaviconUrls = [];
 let updateBookmarks = true;
+let lastSetLocalStorage;
+let user = {
+    un: null,
+    pw: null
+};
+
+if (localStorage.getItem("card")){
+    user.un = localStorage.getItem("card").split("%%%")[0];
+    user.pw = localStorage.getItem("card").split("%%%")[1];
+}
+
 let bookmarks = `
 <br><br><a class="bookmark" onclick="newTab('https://google.com')">Google</a>
 <br><br><a class="bookmark" onclick="newTab('https://bing.com')">Bing</a>
@@ -34,30 +45,14 @@ let useragent = `Mozilla/5.0 (${navigator.platform}) AppleWebKit/537.36 (KHTML, 
 
 let whatsnew = `
 
- -- Cleaned up Code. (IsaacIo33)
- -- Now when you click a search result when searching for tabs in Records it opens the tab. (IsaacIo33)
- -- Fixed a bug where AutoBrowser will still try to access a favicon even after a 404 was returned. (IsaacIo33)
- -- Fixed a bug where code will be ran on Webviews even when there dom isn't ready. (IsaacIo33)
- -- Fixed a bug where AutoBrowser will try to get the url even when no webviews exist. (IsaacIo33)
- -- Fixed some more bugs. (IsaacIo33)
- -- Added a transition to Tabs inside Sidebar Pages. <sup>(Mini Tabs)</sup> (IsaacIo33)
- -- Added controls to Notes. (IsaacIo33)
- -- Reordered some things in Records. (IsaacIo33)
- -- Slightly changed the color of active icons in the sidebar. (IsaacIo33)
- -- Fixed potential speed issues. (IsaacIo33)
- -- You can now zoom out with Zoom Control. (IsaacIo33)
- -- Added a reset button below Zoom Control. (IsaacIo33)
- -- Now the Search bar in the homepage lists the name of the search engine instead of a shortened URL. (IsaacIo33)
- -- Redesigned the AutoBrowser Home page. (IsaacIo33)
- -- You can now resize notes vertically. (IsaacIo33)
- -- Fixed a bug where normal Google would act as Google No-AI when searching on the HomePage. (IsaacIo33)
- -- Made Mini Sidebar Browser favicons no longer flicker when first created. (IsaacIo33)
- -- Redesigned Sidebar buttons. (IsaacIo33)
- -- Added a Match case option to Find in page. (IsaacIo33)
- -- Added preset bookmarks. (IsaacIo33)
- -- Redesigned Bookmarks on the Homepage. (IsaacIo33)
- -- Redesigned the Homepage. (IsaacIo33)
- -- You can now right click bookmarks in the Records sidebar page to delete them. (IsaacIo33)
+ -- You can now Pin Tabs. (IsaacIo33)
+ -- Fixed a bug where middle clicking tabs didn't close them. (IsaacIo33)
+ -- Redesigned the Scrollbar on AutoBrowser. (IsaacIo33)
+ -- Orginazed the Tab Bar and Toggle Sidebar button. (IsaacIo33)
+ -- Now tabs get smaller when there is less room, like Chrome. (IsaacIo33)
+ -- Slightly changed the hover color of Sidebar buttons. (IsaacIo33)
+ -- Added a Reset button near the homepage input in Settings. (IsaacIo33)
+ -- Introducing AutoID! It lets you log in across devices and sync data. (IsaacIo33)
  `;
 
 let credits = `
@@ -154,6 +149,10 @@ newScript.type="module";
 newScript.src="https://cdn.skypack.dev/vanilla-colorful";
 document.head.appendChild(newScript);
 
+let jqScript = document.createElement("script");
+jqScript.src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js";
+document.head.appendChild(jqScript);
+
 // <script type="module" src="https://cdn.skypack.dev/vanilla-colorful"></script>
 
 
@@ -230,8 +229,8 @@ newContainerEl.innerHTML=`
 <fieldset>
 
 <legend><p>Homepage: (Include https://)</p></legend>
-<input onchange="homepage = this.value" type="text" value="${homepage}" style="width:80%;" id="homepageInput">
-
+<input onchange="homepage = this.value" type="text" value="${homepage}" style="width:80%;" id="homepageInput"><br>
+<button onclick="this.parentElement.querySelector('input').value = 'https://isaacio33.github.io/auto-start-page'; homepage = 'https://isaacio33.github.io/auto-start-page'">Reset</button>
 </fieldset>
 
 <br>
@@ -313,6 +312,7 @@ Open last opened Tabs
 <button onclick="document.querySelector('.activeWebview').print()">Print current Page</button><br>
 <button onclick="setCurrentTabAsProtected()">Change current Tab to be Protected</button><br>
 <button onclick="setAllAsProtected()">Change all Tabs to be Protected</button><br>
+<button onclick="togglePinCurrentTab()" id="pinCurrentTabButton">Pin current Tab</button><br>
 <button onclick="closeAllTabs()">Close all Tabs</button>
 
 </fieldset>
@@ -343,8 +343,14 @@ Open last opened Tabs
 <button onclick="newTab('https://isaacio33.github.io/auto-start-page/addons.html')">Addons</button>
 <button onclick="checkForUpdates()">Check for Updates</button>
 
+<br>
+
+
+
+
 
 </fieldset>
+
 
 <br>
 
@@ -495,6 +501,7 @@ Open last opened Tabs
 <div class="miniTab">Bookmarks</div>
 <div class="miniTab">Notes</div>
 <div class="miniTab">Tabs</div>
+<div class="miniTab">AutoID</div>
 </div>
 
 
@@ -546,7 +553,7 @@ Open last opened Tabs
 <button onclick="document.execCommand('createLink', false, window.getSelection().toString())"><i class="fa-solid fa-link"></i></button>
 <button onclick="document.execCommand('unlink')"><i class="fa-solid fa-link-slash"></i></button>
 <button onclick="document.execCommand('removeFormat')"><i class="fa-solid fa-text-slash"></i></button>
-<div contenteditable="true" oninput="localStorage.setItem('noteData', this.innerHTML)" style="resize:vertical;">${localStorage.getItem("noteData")}</div>
+<div contenteditable="true" oninput="localStorage.setItem('noteData', this.innerHTML); if (user.un){  signup(null, user.un, user.pw, false) }" style="resize:vertical;" id="noteDiv">${localStorage.getItem("noteData")}</div>
 
 
 
@@ -569,6 +576,52 @@ Open last opened Tabs
 <h3>Tabs:</h3>
 <input placeholder="Search Tabs..." style="width:80%;" oninput="searchTabs(this.value)">
 <div id="searchTabs"></div>
+
+
+</div>
+
+
+<div class="miniContent">
+<br>
+
+<h1>Records</h1>
+
+<h2>AutoID:</h2>
+
+<h3 id="greeting">ERROR</h3>
+
+<br>
+
+
+<div>
+<p>Log In</p>
+
+<div>
+<input placeholder="Enter Username"><br>
+<input placeholder="Enter Password" type="password"><br>
+<button onclick="if (this.parentElement.querySelectorAll('input')[1].type == 'password'){ this.parentElement.querySelectorAll('input')[1].type = 'text'; } else { this.parentElement.querySelectorAll('input')[1].type = 'password'; }">Toggle View</button>
+<button onclick="login(this.parentElement.querySelectorAll('input')[0].value, this.parentElement.querySelectorAll('input')[1].value)">Log In</button><br>
+<button onclick='localStorage.removeItem(\`card\`); window.location.reload()'>Log Out</button>
+</div>
+</div>
+
+
+
+<br>
+
+<div>
+
+<p>Sign up</p>
+
+<div>
+<input placeholder="Enter Username"><br>
+<input placeholder="Enter Password" type="password"><br>
+<button onclick="if (this.parentElement.querySelectorAll('input')[1].type == 'password'){ this.parentElement.querySelectorAll('input')[1].type = 'text'; } else { this.parentElement.querySelectorAll('input')[1].type = 'password'; }">Toggle View</button>
+<button onclick="signup(null, this.parentElement.querySelectorAll('input')[0].value, this.parentElement.querySelectorAll('input')[1].value); login(this.parentElement.querySelectorAll('input')[0].value, this.parentElement.querySelectorAll('input')[1].value)">Sign up</button>
+</div>
+</div>
+
+<br>
 
 
 </div>
@@ -673,9 +726,9 @@ Match Case
 <div style="display:flex; align-items:center; justify-content:center;" id="tabbarAndBar">
 
 
-<div style="display:flex; align-items:center; justify-content:center; width:100%;">
+<div style="display:flex; align-items:center; justify-content:left; width:100%;">
 
-<img src="https://ioposts.farleyengineeredsolutions.com/drive/files/ioTest/2026_11_07_0qz_Kleki.png" style="background-color:rgba(255, 254, 254, 0.624);" alt="Menu" height="50" width="45" draggable="false" onclick="document.querySelector('#sidebar').classList.toggle('sidebarHidden'); if (document.querySelector('#sidebar').classList.contains('sidebarHidden')){ document.documentElement.style.setProperty('--sidebarWidth', '0px'); clearSidebars(null) } else { document.documentElement.style.setProperty('--sidebarWidth', '45px'); }">
+<img src="https://ioposts.farleyengineeredsolutions.com/drive/files/ioTest/2026_11_07_0qz_Kleki.png" id="toggleSidebarBtn" alt="Menu" height="50" width="45" draggable="false" onclick="document.querySelector('#sidebar').classList.toggle('sidebarHidden'); if (document.querySelector('#sidebar').classList.contains('sidebarHidden')){ document.documentElement.style.setProperty('--sidebarWidth', '0px'); clearSidebars(null) } else { document.documentElement.style.setProperty('--sidebarWidth', '45px'); }">
 
 <div id="tabbar">
 <div id="tabContainer"></div>
@@ -693,6 +746,16 @@ Match Case
 newContainerEl.id = "root_container";
 document.body.appendChild(newContainerEl);
 // newSidebarPage("https://wikipedia.org/");
+
+
+
+if (user.un && user.pw){
+    return;
+}
+
+
+
+
 
 
 
@@ -767,9 +830,18 @@ startup();
 
 function postStartup(){
 
+
+if (user.un && user.pw){
+    closeAllTabs(true);
+    login(user.un, user.pw);
+
+}
+
+
 if (openLastOpenTabs){
     document.getElementById("openLastOpenTabsCheckBox").checked = true;
 }
+
 
 
       const picker = document.querySelector('hex-color-picker');
@@ -778,6 +850,10 @@ if (openLastOpenTabs){
     const newColor = event.detail.value;
     document.documentElement.style.setProperty('--theme', newColor);
   });
+
+  
+
+
 
 for (let i = 0; i < document.querySelectorAll(".miniTabContentContainer").length; i++) {
     let element = document.querySelectorAll(".miniTabContentContainer")[i];
@@ -801,10 +877,9 @@ for (let i = 0; i < document.querySelectorAll(".miniTabContentContainer").length
 
 
 
+
 }
 
-
-postStartup();
 
 document.getElementById("bookmarks").addEventListener("contextmenu", (event) => {
     if (event.target.tagName.toLowerCase() == "a"){
@@ -824,6 +899,10 @@ let tabbarEl = document.getElementById("tabbar");
 
 let newContainerEl = document.getElementById("root_container");
 let addressBarEl = document.getElementById("bar");
+
+
+
+postStartup();
 
 // To "click off" of every tab: (Really to make all tabs unselected)
 
@@ -1165,6 +1244,12 @@ function update(){
         }
 
 
+if (user.un){
+    document.getElementById("greeting").innerText = `Welcome back, ${user.un}!`;
+} else {
+    document.getElementById("greeting").innerText = `I don't know you... So Log In or Sign up!`;
+}
+
 
 
 }
@@ -1184,6 +1269,11 @@ setInterval(update, updateTime);
 function often(){
     save('data');
     save('miniSidebarBrowsers');
+
+    if (user.un){
+        localStorage.setItem("card", `${user.un}%%%${user.pw}`);
+    }
+
 }
 
 setInterval(often, 1200);
@@ -1195,7 +1285,7 @@ setInterval(often, 1200);
 
 
 setTimeout(() => {
-    if (!localStorage.getItem("tabs")){
+    if (!localStorage.getItem("tabs") && !user.un){
     newTab(homepage);
     }
 }, 100);
@@ -1404,14 +1494,16 @@ function notify(content, end, height, margintop, cursor){
 
 // Function to close all Tabs
 
-function closeAllTabs(){
+function closeAllTabs(doNotOpen){
     tabs = [];
     let webviews = document.querySelectorAll('.webview');
     for (let i = 0; i < webviews.length; i++) {
         let element = webviews[i];
         element.outerHTML='';
     }
+    if (!doNotOpen){
     newTab(homepage, null);
+    }
 }
 
 
@@ -1608,7 +1700,17 @@ let newWebview = document.querySelectorAll(".webview")[ce.id];
     newTabAlignmentContainerEl.style.alignItems = "center";
     newTabAlignmentContainerEl.style.justifyContent = "space-evenly";
     newTabEl.appendChild(newTabAlignmentContainerEl);
+    if (!ce.pinned){
     newTabAlignmentContainerEl.innerHTML=`<span>${ce.title}</span>`;
+    if (newWebview == document.querySelector(".activeWebview")){
+    document.getElementById("pinCurrentTabButton").innerText = "Pin current Tab";
+    }
+    } else {
+        newTabEl.style.width="40px";
+    if (newWebview == document.querySelector(".activeWebview")){
+    document.getElementById("pinCurrentTabButton").innerText = "Unpin current Tab";
+    }
+    }
     newTabEl.classList.add("tab");
     newTabEl.classList.add("websiteTab");
 	// newTabEl.style.backgroundImage = ce.favicon;
@@ -1645,7 +1747,10 @@ let newWebview = document.querySelectorAll(".webview")[ce.id];
 	}
     toAppendTo.appendChild(newTabEl);
 	
-    newTabEl.addEventListener("mousedown", () => {
+    newTabEl.addEventListener("mousedown", (event) => {
+        if (event.button === 1){
+            closeThisTab();
+        }
     deselectTabs();
     newWebview.classList.add("activeWebview");
     newWebview.style.display='flex';
@@ -1661,11 +1766,11 @@ let newWebview = document.querySelectorAll(".webview")[ce.id];
     });
     let newCloseBtn = document.createElement("button");
     newCloseBtn.innerHTML='<i class="fa-solid fa-xmark"></i>';
-    if (!ce.protected){
+    if (!ce.protected && !ce.pinned){
     newTabEl.appendChild(newCloseBtn);
     }
-	
-	    newCloseBtn.addEventListener("mousedown", () => {
+
+    function closeThisTab(){
         deselectTabs();
         lastClosedTab = newWebview.getURL();
     newWebview.outerHTML="";
@@ -1683,6 +1788,10 @@ let newWebview = document.querySelectorAll(".webview")[ce.id];
 		updateTabs();
 	}, 10);
 	}, 20);
+    }
+
+	    newCloseBtn.addEventListener("mousedown", () => {
+closeThisTab();
 
     });
 
@@ -1692,18 +1801,6 @@ let newWebview = document.querySelectorAll(".webview")[ce.id];
         }
     });
 
-    newTabEl.addEventListener("auxclick", (event) => {
-        if (event.button === 1){
-          deselectTabs();
-        lastClosedTab = newWebview.getURL();
-    newWebview.outerHTML="";
-    newTabEl.outerHTML="";
-    document.querySelector(".tab").click();
-        }
-	setTimeout(() => {
-		updateTabs();
-	}, 10);
-    });
 
 
 
@@ -1716,6 +1813,8 @@ let newWebview = document.querySelectorAll(".webview")[ce.id];
 
 save('tabs');
 
+
+signup(null, user.un, user.pw, false);
 
 }
 
@@ -1789,5 +1888,202 @@ function findInPage(query, caseSen){
 })
 }
 
+function togglePinCurrentTab(){
+    for (let i = 0; i < tabs.length; i++) {
+        let element = tabs[i];
+        if (document.querySelectorAll(".webview")[i] == document.querySelector(".activeWebview")){
+            tabs[i].pinned = !tabs[i].pinned;
+            updateTabs();
+        }
+        
+    }
+}
 
 
+// Accounts:
+
+// function updateData(){
+//     if (user.un && user.pw){
+
+//     }
+// }
+
+function login(un, pw){
+let url = `https://ioposts.farleyengineeredsolutions.com/auto/data/${un}__${pw}`;
+// 1. Create the request object
+const xhr = new XMLHttpRequest();
+
+// 2. Configure it: GET-request for the URL
+xhr.open('GET', url, true);
+
+// 3. Set up a listener for when the request loads
+xhr.onload = function() {
+  if (xhr.status >= 200 && xhr.status < 300) {
+    // Parse the string response into JSON
+    const data = xhr.responseText;
+    let sData = data.split("|^&^&//MASTERSEP//&^&^|");
+    let data1 = sData[3];
+    localStorage.clear();
+
+    let sCookie = data1.split("%%%");
+    document.documentElement.style.setProperty('--theme', sCookie[0]);
+    homepage = sCookie[1];
+	document.getElementById("homepageInput").value = homepage;
+    searchURL = sCookie[2];
+    lastClosedTab = sCookie[3];
+    browsingHistory = sCookie[4];
+    incognito = eval(sCookie[5]);
+    showBottomTitle = eval(sCookie[6]);
+    document.querySelector("select").value = sCookie[2];
+    if (document.querySelector("select").value == ''){
+    document.querySelector("#customSearchEngineInput").value = sCookie[2];
+    }
+
+    
+    localStorage.setItem("data", data1);
+
+
+
+
+    data1 = sData[4];
+    localStorage.setItem("noteData", data1);
+    document.getElementById("noteDiv").innerHTML = sData[4];
+    
+    
+    data1 = sData[5];
+    bookmarks = data1;
+    localStorage.setItem("bookmarks", data1);
+   
+    data1 = sData[6];
+    openLastOpenTabs = eval(data1);
+    localStorage.setItem("openLastOpenTabs", data1);
+   
+   
+    data1 = sData[7]; // sidebarPages
+    sCookie = data1.split("%%%");
+
+    for (let i = 0; i < sCookie.length; i++) {
+        const element = sCookie[i];
+        if (!element){ continue; }
+        newSidebarPage(element);
+    }
+    localStorage.setItem("sidebarPages", data1);
+
+    data1 = sData[8];
+
+    let urls = data1.split("%%%");
+    for (let i = 0; i < urls.length; i++) {
+        let element = urls[i];
+        setTimeout(() => {
+        if (element.split("^^^")[1] == "null" || element.split("^^^")[1] == "undefined"){
+        newTab(element.split("^^^")[0]);
+        } else {
+        newTab(element.split("^^^")[0], element.split("^^^")[1]);
+        }
+        }, 500);
+    }
+    updateTabs();
+    localStorage.setItem("tabs", data1);
+
+    user.un = un;
+    user.pw = pw;
+
+
+    
+        localStorage.setItem("card", `${un}%%%${pw}`);
+
+        lastSetLocalStorage = localStorage;
+    
+
+
+        
+
+
+
+
+  } else {
+    console.error('Server returned an error:', xhr.status);
+  }
+};
+
+// 4. Handle networking errors
+xhr.onerror = function() {
+  console.error('Network request failed');
+};
+
+// 5. Send the request
+xhr.send();
+
+
+
+
+}
+
+function signup(email, un, pw, redo){
+    // alert(`${email} - ${un} - ${pw}`);
+
+    if (!user.un){ return; }
+
+    console.log("z");
+
+    let toSetSidebarPages = "";
+
+    let urls = [];
+
+    let allSidebarWebviews = document.querySelectorAll(".miniSidebarBrowserWebviewContainer");
+
+    for (let i = allSidebarWebviews.length - 1; i >= 0; i--) {
+        let element = allSidebarWebviews[i].querySelector("webview");
+        urls.push(element.getURL());
+    }
+
+
+    toSetSidebarPages = urls.join("%%%");
+
+
+
+
+let toSetTabs = "";
+
+
+    urls = [];
+
+    let allWebviews = document.querySelectorAll(".webview");
+
+    for (let i = 0; i < allWebviews.length; i++) {
+        let element = allWebviews[i];
+        urls.push(element.getURL()+"^^^"+tabs[i].root);
+    }
+
+
+    toSetTabs = urls.join("%%%");
+
+
+
+        let writeToData = [email, un, pw, `${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}%%%${homepage}%%%${searchURL}%%%${lastClosedTab}%%%${browsingHistory}%%%${incognito}%%%${showBottomTitle}`, localStorage.getItem("noteData"), bookmarks, openLastOpenTabs, toSetSidebarPages, toSetTabs]; 
+        // data, noteData, bookmarks, openLastOpenTabs, sidebarPages, tabs ...
+
+
+
+let url = `https://ioposts.farleyengineeredsolutions.com/auto/data/post.php`;
+
+        $.ajax({
+          url: 'https://ioposts.farleyengineeredsolutions.com/auto/data/post.php', // API endpoint
+          method: 'POST',       // HTTP method (GET is default)
+          dataType: 'html',    // Expected response format
+          data: { data: writeToData.join("|^&^&//MASTERSEP//&^&^|"), filename: `${un}__${pw}` },
+          success: function(response) {
+console.log("zGood "+response);
+          },
+          error: function(xhr, status, error) {
+            // Runs if the request fails
+            console.error(error);
+          }
+        });
+
+
+
+
+lastSetLocalStorage = localStorage;
+
+}
