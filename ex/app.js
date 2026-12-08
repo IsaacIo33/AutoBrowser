@@ -2074,8 +2074,7 @@ function signup(email, un, pw, redo){
 
 	
     if (!un){ return; }
-	user.un = un;
-	user.pw = pw;
+
     console.log("z");
 
 
@@ -2118,4 +2117,8 @@ fetch(url, {
 
 lastSetLocalStorage = localStorage;
 
+	user.un = un;
+	user.pw = pw;
+
+	
 }
