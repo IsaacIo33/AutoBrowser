@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://search.brave.com/search?q=";
-let version = "1.2.10.12.1";
+let version = "1.2.11.12.1";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -12,18 +12,7 @@ let browserConsoleLog = "";
 let tabs = [];
 let workingFaviconUrls = [];
 let unWorkingFaviconUrls = [];
-let writeToData = [];
 let updateBookmarks = true;
-let lastSetLocalStorage;
-let user = {
-    un: null,
-    pw: null
-};
-
-if (localStorage.getItem("card")){
-    user.un = localStorage.getItem("card").split("%%%")[0];
-    user.pw = localStorage.getItem("card").split("%%%")[1];
-}
 
 let bookmarks = `
 <br><br><a class="bookmark" onclick="newTab('https://google.com')">Google</a>
@@ -34,26 +23,36 @@ let bookmarks = `
 <br><br><a class="bookmark" onclick="newTab('https://outlook.live.com/mail/')">Outlook Mail</a>
 <br><br><a class="bookmark" onclick="newTab('https://amazon.com')">Amazon</a>
 `;
+
+let welcomePageCode = `
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome!</title>
+</head>
+<body style="text-align:center; font-family:system-ui, verdana, sans-serif; background-image:url(https://cdn.pixabay.com/photo/2012/06/08/06/19/clouds-49520_1280.jpg); background-size:100vw 100vh;">
+<h1>Welcome to AutoBrowser</h1>
+<img src="https://isaacio33.github.io/images/2026_10_27_0j9_Kleki.png" alt="Desktop running AutoBrowser" height="200">
+<h3>Open Settings by clicking the gear icon in the sidebar to customize AutoBrowser.</h3>
+</body>
+</html>
+`;
+
 let openLastOpenTabs = true;
 let toUpdate = false;
-if (localStorage.getItem("openLastOpenTabs") === "false"){
-    openLastOpenTabs = false;
-} else if (localStorage.getItem("openLastOpenTabs") === "true"){
-    openLastOpenTabs = true;
-}
 let useragent = `Mozilla/5.0 (${navigator.platform}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 AutoBrowser/${version} Safari/537.36`;
 
 
 let whatsnew = `
 
- -- You can now Pin Tabs. (IsaacIo33)
- -- Fixed a bug where middle clicking tabs didn't close them. (IsaacIo33)
- -- Redesigned the Scrollbar on AutoBrowser. (IsaacIo33)
- -- Orginazed the Tab Bar and Toggle Sidebar button. (IsaacIo33)
- -- Now tabs get smaller when there is less room, like Chrome. (IsaacIo33)
- -- Slightly changed the hover color of Sidebar buttons. (IsaacIo33)
- -- Added a Reset button near the homepage input in Settings. (IsaacIo33)
- -- Introducing AutoID! It lets you log in across devices and sync data. (IsaacIo33)
+ -- Removed the unstable AutoID. (vikenaitProductions, IsaacIo33)
+ -- Fixed some bugs. (IsaacIo33)
+ -- Now when you click urls in browsing history it adds the url again to show that you visited it again. (IsaacIo33)
+ -- Now when you delete bookmarks it removes the line breaks above it. (IsaacIo33)
+ -- Changed the color of the line below the address bar to be your theme color. (IsaacIo33)
+ -- Changed the setup to be a Welcome Page. (IsaacIo33)
+ -- Redesigned Tab Search Results. (IsaacIo33)
+ -- Redesigned Record paragraphs. (IsaacIo33)
  `;
 
 let credits = `
@@ -150,9 +149,6 @@ newScript.type="module";
 newScript.src="https://cdn.skypack.dev/vanilla-colorful";
 document.head.appendChild(newScript);
 
-let jqScript = document.createElement("script");
-jqScript.src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js";
-document.head.appendChild(jqScript);
 
 // <script type="module" src="https://cdn.skypack.dev/vanilla-colorful"></script>
 
@@ -201,7 +197,7 @@ newContainerEl.innerHTML=`
 
 
 <hex-color-picker color="${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}" style="margin-left:32%;"></hex-color-picker>
-<button onclick="document.querySelector('hex-color-picker').color='#d3d3d3'; document.documentElement.style.setProperty('--theme', '#d3d3d3')">Reset</button>
+<button onclick="document.querySelector('hex-color-picker').color='#74b7e3'; document.documentElement.style.setProperty('--theme', '#74b7e3')">Reset</button>
 
 <br>
 <span>Custom RGB/HEX Color: </span><input onchange="document.documentElement.style.setProperty('--theme', this.value);" type="color">
@@ -502,7 +498,6 @@ Open last opened Tabs
 <div class="miniTab">Bookmarks</div>
 <div class="miniTab">Notes</div>
 <div class="miniTab">Tabs</div>
-<div class="miniTab">AutoID</div>
 </div>
 
 
@@ -554,7 +549,7 @@ Open last opened Tabs
 <button onclick="document.execCommand('createLink', false, window.getSelection().toString())"><i class="fa-solid fa-link"></i></button>
 <button onclick="document.execCommand('unlink')"><i class="fa-solid fa-link-slash"></i></button>
 <button onclick="document.execCommand('removeFormat')"><i class="fa-solid fa-text-slash"></i></button>
-<div contenteditable="true" oninput="localStorage.setItem('noteData', this.innerHTML); if (user.un){  signup(null, user.un, user.pw, false) }" style="resize:vertical;" id="noteDiv">${localStorage.getItem("noteData")}</div>
+<div contenteditable="true" oninput="localStorage.setItem('noteData', this.innerHTML)" style="resize:vertical;" id="noteDiv">${localStorage.getItem("noteData")}</div>
 
 
 
@@ -580,55 +575,6 @@ Open last opened Tabs
 
 
 </div>
-
-
-<div class="miniContent">
-<br>
-
-<h1>Records</h1>
-
-<h2>AutoID:</h2>
-
-<h3 id="greeting">ERROR</h3>
-
-<br>
-
-
-<div>
-<p>Log In</p>
-
-<div>
-<input placeholder="Enter Username"><br>
-<input placeholder="Enter Password" type="password"><br>
-<button onclick="if (this.parentElement.querySelectorAll('input')[1].type == 'password'){ this.parentElement.querySelectorAll('input')[1].type = 'text'; } else { this.parentElement.querySelectorAll('input')[1].type = 'password'; }">Toggle View</button>
-<button onclick="login(this.parentElement.querySelectorAll('input')[0].value, this.parentElement.querySelectorAll('input')[1].value)">Log In</button><br>
-<button onclick='localStorage.removeItem(\`card\`); window.location.reload()'>Log Out</button>
-</div>
-</div>
-
-
-
-<br>
-
-<div>
-
-<p>Sign up</p>
-
-<div>
-<input placeholder="Enter Username"><br>
-<input placeholder="Enter Password" type="password"><br>
-<button onclick="if (this.parentElement.querySelectorAll('input')[1].type == 'password'){ this.parentElement.querySelectorAll('input')[1].type = 'text'; } else { this.parentElement.querySelectorAll('input')[1].type = 'password'; }">Toggle View</button>
-<button onclick="signup(null, this.parentElement.querySelectorAll('input')[0].value, this.parentElement.querySelectorAll('input')[1].value); login(this.parentElement.querySelectorAll('input')[0].value, this.parentElement.querySelectorAll('input')[1].value)">Sign up</button>
-</div>
-</div>
-
-<br>
-
-<button onclick="signup('hi', user.un, user.pw)">Save Data to cloud</button>
-<button onclick="login(user.un, user.pw)">Get Data from cloud</button>
-
-</div>
-
 
 
 
@@ -762,16 +708,19 @@ document.body.appendChild(newContainerEl);
 
 if (!localStorage.getItem("data")){
     localStorage.setItem("data", `${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}%%%${homepage}%%%${searchURL}%%%${lastClosedTab}%%%${browsingHistory}%%%${incognito}%%%${showBottomTitle}`);
-    notify("Welcome to AutoBrowser!", 2000, "100vh", "0", false);
+    // notify("Welcome to AutoBrowser!", 2000, "100vh", "0", false);
 
-    setTimeout(() => {
-    notify("AutoBrowser is a fast, open source, private, secure and forkable Web Browser.", 8000, "100vh", "0", false);
-    }, 2000);
+    // setTimeout(() => {
+    // notify("AutoBrowser is a fast, open source, private, secure and forkable Web Browser.", 8000, "100vh", "0", false);
+    // }, 2000);
 
+    // setTimeout(() => {
+    // notify("Settings will be opened so you can customize AutoBrowser.<br><br> (This Introduction only appears on the first ever startup of AutoBrowser)", 5000, "100vh", "0", false);
+    // toggleSettings();
+    // }, 10000);
     setTimeout(() => {
-    notify("Settings will be opened so you can customize AutoBrowser.<br><br> (This Introduction only appears on the first ever startup of AutoBrowser)", 5000, "100vh", "0", false);
-    toggleSettings();
-    }, 10000);
+        newTab(`data:text/html;base64,${btoa(welcomePageCode)}`, "Welcome");
+    }, 1000);
 } else {
     let cookie = localStorage.getItem("data");
     let sCookie = cookie.split("%%%");
@@ -883,6 +832,10 @@ for (let i = 0; i < document.querySelectorAll(".miniTabContentContainer").length
 
 document.getElementById("bookmarks").addEventListener("contextmenu", (event) => {
     if (event.target.tagName.toLowerCase() == "a"){
+        let brAbove = event.target.previousElementSibling;
+        let brAboveAbove = event.target.previousElementSibling.previousElementSibling;
+        brAbove.remove();
+        brAboveAbove.remove();
     console.log(event.target);
     updateBookmarks = false;
     let link = event.target;
@@ -946,6 +899,12 @@ function newTab(url, tabParent){
 	
 	tabs.push(newTabObj);
 
+    if (url !== homepage){
+        addNewUrlToHistory(url);
+    }
+
+
+
     let newWebview = document.createElement("webview");
     newWebview.src = url;
     newWebview.setAttribute("allowpopups", "true");
@@ -991,7 +950,7 @@ function newTab(url, tabParent){
     newWebview.addEventListener("will-navigate", (event) => {
         let url = event.url;
           if (!incognito){
-             browsingHistory += "<p>"+url+"</p>";
+            addNewUrlToHistory(url);
         }
     });
 
@@ -1130,6 +1089,7 @@ function newTab(url, tabParent){
                     }
 
                 `);
+
             }
     });
 
@@ -1244,11 +1204,6 @@ function update(){
         }
 
 
-if (user.un){
-    document.getElementById("greeting").innerText = `Welcome back, ${user.un}!`;
-} else {
-    document.getElementById("greeting").innerText = `I don't know you... So Log In or Sign up!`;
-}
 
 
 
@@ -1269,59 +1224,6 @@ setInterval(update, updateTime);
 function often(){
     save('data');
     save('miniSidebarBrowsers');
-
-    if (user.un){
-        localStorage.setItem("card", `${user.un}%%%${user.pw}`);
-
-    let toSetSidebarPages = "";
-
-    let urls2 = [];
-
-    let allSidebarWebviews = document.querySelectorAll(".miniSidebarBrowserWebviewContainer");
-
-    for (let i = allSidebarWebviews.length - 1; i >= 0; i--) {
-        let element = allSidebarWebviews[i].querySelector("webview");
-        urls2.push(element.getURL());
-    }
-
-
-    toSetSidebarPages = urls2.join("%%%");
-
-
-
-
-let toSetTabs = "";
-
-
-    let urls = [];
-
-    let allWebviews = document.querySelectorAll(".webview");
-
-    for (let i = 0; i < allWebviews.length; i++) {
-        let element = allWebviews[i];
-        urls.push(element.getURL()+"^^^"+tabs[i].root);
-    }
-
-
-    toSetTabs = urls.join("%%%");
-
-
-
-        writeToData = [null, user.un, user.pw, `${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}%%%${homepage}%%%${searchURL}%%%${lastClosedTab}%%%${browsingHistory}%%%${incognito}%%%${showBottomTitle}`, localStorage.getItem("noteData"), bookmarks, openLastOpenTabs, toSetSidebarPages, toSetTabs]; 
-        // data, noteData, bookmarks, openLastOpenTabs, sidebarPages, tabs ...
-
-
-    }
-
-
-
-
-
-
-
-
-
-
 }
 
 setInterval(often, 1200);
@@ -1333,7 +1235,7 @@ setInterval(often, 1200);
 
 
 setTimeout(() => {
-    if (!localStorage.getItem("tabs") && !user.un){
+    if (!localStorage.getItem("tabs")){
     newTab(homepage);
     }
 }, 100);
@@ -1358,7 +1260,7 @@ if (event.key.toLowerCase() == "enter"){
     document.querySelector(".activeWebview").focus();
     }
     if (!incognito){
-        browsingHistory += "<p>"+addressBarEl.value+"</p>";
+        addNewUrlToHistory(addressBarEl.value);
     }
 }
 });
@@ -1559,7 +1461,7 @@ function closeAllTabs(doNotOpen){
 
 window.electronAPI.onOpenNewTab((url) => {
   if (!incognito){
-  browsingHistory += "<p>"+url+"</p>";
+  addNewUrlToHistory(url);
   }
   newTab(url);
 });
@@ -1718,6 +1620,9 @@ document.getElementById("tabContainer").innerHTML='';
 for (let i = 0; i < tabs.length; i++){
 let ce = tabs[i];
 tabs[i].id = i;
+if (document.querySelectorAll(".webview")[i].getURL().startsWith("view-source:")){
+    tabs[i].title = "Source code";
+}
 }
 
 for (let i = 0; i < tabs.length; i++){
@@ -1906,7 +1811,7 @@ checkForUpdates(true);
 
 function searchTabs(query, openTabIndex){
 
-    if (openTabIndex){
+    if (openTabIndex || openTabIndex == 0){
         deselectTabs();
         tabs[openTabIndex].active = true;
         document.querySelectorAll(".webview")[openTabIndex].style.display="flex";
@@ -1920,7 +1825,7 @@ function searchTabs(query, openTabIndex){
         let element = tabs[i].title.toLowerCase(); // zuzu18ProMax
         query = query.toLowerCase();
         if (element.replaceAll("&nbsp;", " ").includes(query)){
-        htmlContent += `<br><button style="width:99%; margin-left:0.5%;" onclick="searchTabs(null, ${i})">${tabs[i].title}</button>`;
+        htmlContent += `<br><p onclick="searchTabs(null, ${i})" class="tabInSearch">${tabs[i].title}</p>`;
         }
     }
     if (query == ""){
@@ -1956,169 +1861,7 @@ function togglePinCurrentTab(){
 //     }
 // }
 
-function login(un, pw){
-
-
-
-let url = `https://ioposts.farleyengineeredsolutions.com/auto/data/${un}__${pw}`;
-
-const params = new URLSearchParams();
-
-
-fetch(url, {
-    method: 'POST',
-    body: params
-})
-.then(response => response.text()) // Use .json() if PHP returns JSON
-.then(result => {
-
-
-    // Parse the string response into JSON
-    const data = result;
-    let sData = data.split("|^&^&//MASTERSEP//&^&^|");
-    let data1 = sData[3];
-    localStorage.clear();
-
-    let sCookie = data1.split("%%%");
-    document.documentElement.style.setProperty('--theme', sCookie[0]);
-    homepage = sCookie[1];
-	document.getElementById("homepageInput").value = homepage;
-    searchURL = sCookie[2];
-    lastClosedTab = sCookie[3];
-    browsingHistory = sCookie[4];
-    incognito = eval(sCookie[5]);
-    showBottomTitle = eval(sCookie[6]);
-    document.querySelector("select").value = sCookie[2];
-    if (document.querySelector("select").value == ''){
-    document.querySelector("#customSearchEngineInput").value = sCookie[2];
-    }
-
-    
-    localStorage.setItem("data", data1);
-
-
-
-
-    data1 = sData[4];
-    localStorage.setItem("noteData", data1);
-    document.getElementById("noteDiv").innerHTML = sData[4];
-    
-    
-    data1 = sData[5];
-    bookmarks = data1;
-    localStorage.setItem("bookmarks", data1);
-   
-    data1 = sData[6];
-    openLastOpenTabs = eval(data1);
-    localStorage.setItem("openLastOpenTabs", data1);
-   
-   
-    data1 = sData[7]; // sidebarPages
-    sCookie = data1.split("%%%");
-
-    for (let i = 0; i < sCookie.length; i++) {
-        const element = sCookie[i];
-        if (!element){ continue; }
-        newSidebarPage(element);
-    }
-    localStorage.setItem("sidebarPages", data1);
-    closeAllTabs(true);
-
-
-    data1 = sData[8];
-
-    let urls = data1.split("%%%");
-    for (let i = 0; i < urls.length; i++) {
-        let element = urls[i];
-        setTimeout(() => {
-        if (element.split("^^^")[1] == "null" || element.split("^^^")[1] == "undefined"){
-        newTab(element.split("^^^")[0]);
-        } else {
-        newTab(element.split("^^^")[0], element.split("^^^")[1]);
-        }
-        }, 500);
-    }
-    updateTabs();
-    localStorage.setItem("tabs", data1);
-
-    user.un = un;
-    user.pw = pw;
-
-
-    
-        localStorage.setItem("card", `${un}%%%${pw}`);
-
-        lastSetLocalStorage = localStorage;
-    
-
-
-        
-
-
-
-
-
-})
-.catch(error => {
-    console.error('Error:', error);
-});
-
-
-
-
+function addNewUrlToHistory(url){
+browsingHistory += "<p>"+url+"</p>";
 }
 
-function signup(email, un, pw, redo){
-    // alert(`${email} - ${un} - ${pw}`);
-
-
-	
-    if (!un){ return; }
-
-    console.log("z");
-
-
-
-let url = `https://ioposts.farleyengineeredsolutions.com/auto/data/post.php`;
-
-const params = new URLSearchParams();
-params.append('wData', writeToData.join("|^&^&//MASTERSEP//&^&^|"));
-params.append('filename', `${un}__${pw}`);
-
-fetch(url, {
-    method: 'POST',
-    body: params
-})
-.then(response => response.text()) // Use .json() if PHP returns JSON
-.then(result => {
-    console.log('Server response:', result);
-})
-.catch(error => {
-    console.error('Error:', error);
-});
-
-
-//         $.ajax({
-//           url: 'https://ioposts.farleyengineeredsolutions.com/auto/data/post.php', // API endpoint
-//           method: 'POST',       // HTTP method (GET is default)
-//           dataType: 'html',    // Expected response format
-//           data: { wData: writeToData.join("|^&^&//MASTERSEP//&^&^|"), filename: `${un}__${pw}` },
-//           success: function(response) {
-// console.log("Respone: "+response);
-//           },
-//           error: function(xhr, status, error) {
-//             // Runs if the request fails
-//             console.error(error);
-//           }
-//         });
-
-
-
-
-lastSetLocalStorage = localStorage;
-
-	user.un = un;
-	user.pw = pw;
-
-	
-}
