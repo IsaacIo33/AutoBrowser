@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://search.brave.com/search?q=";
-let version = "1.2.11.12.1";
+let version = "1.2.11.12.2";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -45,14 +45,14 @@ let useragent = `Mozilla/5.0 (${navigator.platform}) AppleWebKit/537.36 (KHTML, 
 
 let whatsnew = `
 
- -- Removed the unstable AutoID. (vikenaitProductions, IsaacIo33)
- -- Fixed some bugs. (IsaacIo33)
- -- Now when you click urls in browsing history it adds the url again to show that you visited it again. (IsaacIo33)
- -- Now when you delete bookmarks it removes the line breaks above it. (IsaacIo33)
- -- Changed the color of the line below the address bar to be your theme color. (IsaacIo33)
- -- Changed the setup to be a Welcome Page. (IsaacIo33)
- -- Redesigned Tab Search Results. (IsaacIo33)
- -- Redesigned Record paragraphs. (IsaacIo33)
+ -- Fixed a bug where the last open tabs checkbox did not work. (IsaacIo33)
+ -- Fixed a bug where Local Page Bookmarks on the homepage didn't work. (IsaacIo33)
+ -- Fixed a bug where the control+w shortcut didn't work when the first tab is active. (IsaacIo33)
+ -- Cleaned up Code. (IsaacIo33)
+ -- Added border radius to notify popups. (IsaacIo33)
+ -- Fixed a small issue. (IsaacIo33)
+ -- Resized Title previews. (IsaacIo33)
+ -- Updated the Toggle Sidebar graphic. (IsaacIo33)
  `;
 
 let credits = `
@@ -63,7 +63,6 @@ let credits = `
 <li>IsaacIo33 - Creator/Maintainer - https://github.com/IsaacIo33/</li>
 <li>vikenaitProductions - Maintainer - https://github.com/vikenaitProductions/</li>
 </ul>
-
 `;
 
 
@@ -677,7 +676,7 @@ Match Case
 
 <div style="display:flex; align-items:center; justify-content:left; width:100%;">
 
-<img src="https://ioposts.farleyengineeredsolutions.com/drive/files/ioTest/2026_11_07_0qz_Kleki.png" id="toggleSidebarBtn" alt="Menu" height="50" width="45" draggable="false" onclick="document.querySelector('#sidebar').classList.toggle('sidebarHidden'); if (document.querySelector('#sidebar').classList.contains('sidebarHidden')){ document.documentElement.style.setProperty('--sidebarWidth', '0px'); clearSidebars(null) } else { document.documentElement.style.setProperty('--sidebarWidth', '45px'); }">
+<img src="https://isaacio33.github.io/icon.png" id="toggleSidebarBtn" alt="Menu" height="50" width="45" draggable="false" onclick="document.querySelector('#sidebar').classList.toggle('sidebarHidden'); if (document.querySelector('#sidebar').classList.contains('sidebarHidden')){ document.documentElement.style.setProperty('--sidebarWidth', '0px'); clearSidebars(null) } else { document.documentElement.style.setProperty('--sidebarWidth', '45px'); }">
 
 <div id="tabbar">
 <div id="tabContainer"></div>
@@ -750,26 +749,11 @@ if (!localStorage.getItem("sidebarPages")){
     }
 }
 
-if (!localStorage.getItem("tabs")){
-    localStorage.setItem("tabs", "");
-} else if (openLastOpenTabs) {
-    let urls = localStorage.getItem("tabs").split("%%%");
-    for (let i = 0; i < urls.length; i++) {
-        let element = urls[i];
-        setTimeout(() => {
-        if (element.split("^^^")[1] == "null" || element.split("^^^")[1] == "undefined"){
-        newTab(element.split("^^^")[0]);
-        } else {
-        newTab(element.split("^^^")[0], element.split("^^^")[1]);
-        }
-        }, 500);
-    }
-
-} else {
-setTimeout(() => {
-    newTab(homepage);
-}, 500);
+if (localStorage.getItem('openLastOpenTabs')){
+openLastOpenTabs = eval(localStorage.getItem('openLastOpenTabs'));
 }
+
+
 
 
 
@@ -826,6 +810,27 @@ for (let i = 0; i < document.querySelectorAll(".miniTabContentContainer").length
 
 
 
+if (!localStorage.getItem("tabs")){
+    localStorage.setItem("tabs", "");
+} else if (openLastOpenTabs) {
+    let urls = localStorage.getItem("tabs").split("%%%");
+    for (let i = 0; i < urls.length; i++) {
+        let element = urls[i];
+        setTimeout(() => {
+        if (element.split("^^^")[1] == "null" || element.split("^^^")[1] == "undefined"){
+        newTab(element.split("^^^")[0]);
+        } else {
+        newTab(element.split("^^^")[0], element.split("^^^")[1]);
+        }
+        }, 500);
+    }
+
+} else {
+setTimeout(() => {
+    newTab(homepage);
+}, 500);
+}
+
 
 }
 
@@ -881,13 +886,8 @@ tabs[i].active = false;
 
 function newTab(url, tabParent){
     deselectTabs();
-	let nid = 0;
     let inOrder = tabs.length + 1;
-	
-	for (let i = 0; i < tabs.length; i++){
-	let ce = tabs[i];
-	nid += ce.id;
-	}
+	let nid = inOrder - 1;
 	
 	let newTabObj = { // zuzu1
 	id: nid,
@@ -1019,7 +1019,7 @@ function newTab(url, tabParent){
                 newWebview.executeJavaScript(`
 
                     function newTab(url){
-                    window.open(url, "_blank");
+                    document.redirectAutoHome = url;
                     }
 
                     let newStyle = document.createElement("style");
@@ -1158,6 +1158,18 @@ function update(){
         document.getElementById("readOpenBtn").classList.remove("active");
     }
     }).catch(err => console.error(err));
+
+
+    
+    document.querySelector(".activeWebview").executeJavaScript(`document.redirectAutoHome`).then(result => {
+    if (result){
+        document.querySelector(".activeWebview").reload();
+        newTab(result);
+    }
+    }).catch(err => console.error(err));
+
+
+
 
     }
 
@@ -1426,6 +1438,7 @@ function notify(content, end, height, margintop, cursor){
     newPopup.style.width="99%";
     newPopup.style.marginLeft=".5%";
     newPopup.style.border="2px solid var(--theme)";
+    newPopup.style.borderRadius="10px";
     if (!cursor){
     newPopup.style.cursor="none";
     }
@@ -1533,21 +1546,13 @@ document.addEventListener("keydown", (event) => {
     } else if (event.key.toLowerCase() == "w" && event.ctrlKey){
         event.preventDefault();
     let currentTabIndex;
-    for (let i = 0; i < document.querySelectorAll(".tab").length; i++) {
-        let element = document.querySelectorAll(".tab")[i];
-        if (element == document.querySelector(".active")){
+    for (let i = 0; i < document.querySelectorAll(".webview").length; i++) {
+        let element = document.querySelectorAll(".webview")[i];
+        if (element == document.querySelector(".activeWebview")){
              currentTabIndex = i;
         }
     }
-    tabs.splice(currentTabIndex, 1);
-    if (!tabs[currentTabIndex - 1]){
-        tabs[0].active = true;
-    } else {
-        tabs[currentTabIndex - 1].active = true;
-    }
-
-    document.querySelector(".activeWebview").outerHTML='';
-    
+    closeThisTab(currentTabIndex);
 
     updateTabs();
     } else if (event.key == "f" && event.ctrlKey){
@@ -1609,6 +1614,27 @@ xhr.send();
 
 
 }
+
+
+    function closeThisTab(id){
+        deselectTabs();
+        let newWebview = document.querySelectorAll(".webview")[id];
+        lastClosedTab = newWebview.getURL();
+    newWebview.outerHTML="";
+	let thisIndex = id;
+	tabs.splice(id, 1);
+	setTimeout(() => {
+	deselectTabs();
+	if (tabs[thisIndex - 1]){
+    tabs[thisIndex - 1].active = true;
+	} else if (tabs[0]) {
+    tabs[0].active = true;
+	}
+	setTimeout(() => {
+		updateTabs();
+	}, 10);
+	}, 20);
+    }
 
 // To update tabs: 
 
@@ -1702,7 +1728,7 @@ let newWebview = document.querySelectorAll(".webview")[ce.id];
 	
     newTabEl.addEventListener("mousedown", (event) => {
         if (event.button === 1){
-            closeThisTab();
+            closeThisTab(ce.id);
         }
     deselectTabs();
     newWebview.classList.add("activeWebview");
@@ -1723,34 +1749,16 @@ let newWebview = document.querySelectorAll(".webview")[ce.id];
     newTabEl.appendChild(newCloseBtn);
     }
 
-    function closeThisTab(){
-        deselectTabs();
-        lastClosedTab = newWebview.getURL();
-    newWebview.outerHTML="";
-    newTabEl.outerHTML="";
-	let thisIndex = tabs.indexOf(ce);
-	tabs.splice(ce.id, 1);
-	setTimeout(() => {
-	deselectTabs();
-	if (tabs[thisIndex - 1]){
-    tabs[thisIndex - 1].active = true;
-	} else if (tabs[0]) {
-    tabs[0].active = true;
-	}
-	setTimeout(() => {
-		updateTabs();
-	}, 10);
-	}, 20);
-    }
+
 
 	    newCloseBtn.addEventListener("mousedown", () => {
-closeThisTab();
+closeThisTab(ce.id);
 
     });
 
     newTabEl.addEventListener("mouseover", () => {
         if (showBottomTitle){
-        notify(newWebview.getTitle(), 500, 30+"px", window.innerHeight - 30 + "px", true);
+        notify(newWebview.getTitle(), 500, 50+"px", window.innerHeight - 55 + "px", true);
         }
     });
 
