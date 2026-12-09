@@ -1,5 +1,5 @@
 :root {
-    --theme: #d3d3d3;
+    --theme: #74b7e3;
     --sidebarWidth: 45px;
 }
 
@@ -246,12 +246,13 @@ webview {
     margin-left: 60px;
 }
 
-#historyText p, .bookmark {
+#historyText p, .bookmark, .tabInSearch {
     background-color: white;
-    padding: 2px;
+    padding: 10px;
+    border-radius: 5px;
     /* border-radius: 5px; */
-    /* width: 80%; */
-    /* margin-left: 10%; */
+    width: 80%;
+    margin-left: 10%;
     overflow: auto;
     text-decoration: none;
     color: black;
@@ -342,7 +343,7 @@ margin:5px;
 #tabbarAndBar {
     height: 77px;
     width: 100vw;
-    border-bottom: 1px solid lightgray;
+    border-bottom: 1px solid var(--theme);
     display: flex;
     align-items: center;
     justify-content: center;
