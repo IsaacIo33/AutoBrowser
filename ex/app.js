@@ -52,7 +52,7 @@ let useragent = `Mozilla/5.0 (${navigator.platform}) AppleWebKit/537.36 (KHTML, 
 
 let whatsnew = `
 
- -- Now when you open bookmarks on the Homepage they opens on the same tab. (IsaacIo33)
+ -- Now when you open bookmarks on the Homepage they open on the same tab. (IsaacIo33)
  -- Redesigned bookmarks on the Home page. (IsaacIo33)
  -- Now Bookmarks have the favicon of the website. (IsaacIo33)
  -- Redesigned the Sidebar. (IsaacIo33)
