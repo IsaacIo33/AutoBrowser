@@ -117,7 +117,7 @@ body {
    height: calc(100% - 44px);
    margin-top: 44px;
    width: var(--sidebarWidth);
-    background-image: linear-gradient(80deg, rgba(194, 194, 194, 0.726), rgba(255, 254, 254, 0.624));
+    /* background-image: linear-gradient(80deg, rgba(194, 194, 194, 0.726), rgba(255, 254, 254, 0.624)); */
     /* backdrop-filter: blur(85px); */
     transition: 0.2s;
     background-color: var(--theme);
@@ -131,12 +131,13 @@ body {
     width: 90%;
     height: 42px;
     margin-left: 5%;
-    border-radius: 5px;
+    border-radius: 15px;
     display: flex;
     align-items: center;
     justify-content: center;
 	/* margin:0; */
     /* margin-left: 5px; */
+    background-color: rgba(255, 255, 255, 0.164);
 }
 
 #sidebar h1:hover {
@@ -144,7 +145,7 @@ body {
 }
 
 #sidebar .active {
-    background-color: rgba(165, 165, 165, 0.658);
+    background-color: rgba(255, 255, 255, 0.308);
     width: 95%;
     border-top-right-radius: 0px;
     border-bottom-right-radius: 0px;
@@ -278,7 +279,7 @@ webview {
 
 
 #bar {
-    width: calc(99% - var(--sidebarWidth));
+    width: calc(96% - var(--sidebarWidth));
     display: inline-block;
     height: 25px;
     margin-left: var(--sidebarWidth);
@@ -422,4 +423,62 @@ margin:5px;
 #toggleSidebarBtn {
     position:absolute;
     background-color: transparent;
+}
+
+.bookmark {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+.bookmark img {
+    height: 50px;
+}
+
+.pinned {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#menu {
+    height: 0px;
+    margin-top: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    border-bottom-left-radius: 15px;
+    position: fixed;
+    z-index: 19;
+    width:40%;
+    margin-left: 60%;
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    flex-direction: column;
+    transition: 0.4s;
+    overflow: hidden;
+    background-color: var(--theme);
+    background-image: linear-gradient(45deg, rgba(211, 211, 211, 0.185), rgba(165, 165, 165, 0.377));
+}
+
+.barBtn {
+    background-color: white;
+    border: none;
+    border-radius: 15px;
+    height:25px;
+    margin-left: 2px;
+}
+
+#menu button {
+    width: 98%;
+    background-color: rgba(156, 204, 212, 0.651);
+    border: none;
+    margin: 2px;
+    border-radius: 50px;
+    padding: 3px;
+}
+
+#menu button:hover {
+    background-color: rgba(125, 207, 200, 0.514);
 }
