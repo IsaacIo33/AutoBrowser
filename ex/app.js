@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://search.brave.com/search?q=";
-let version = "1.2.11.12.2";
+let version = "1.2.12.12.2";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -14,14 +14,20 @@ let workingFaviconUrls = [];
 let unWorkingFaviconUrls = [];
 let updateBookmarks = true;
 
+let menuHTML = `
+<button onclick="addNewBookmark()">Bookmark this page</button>
+<button onclick="readingMode()">Toggle Reading Mode</button>
+<button onclick="newTab(homepage)">New Tab</button>
+`;
+
 let bookmarks = `
-<br><br><a class="bookmark" onclick="newTab('https://google.com')">Google</a>
-<br><br><a class="bookmark" onclick="newTab('https://bing.com')">Bing</a>
-<br><br><a class="bookmark" onclick="newTab('https://farleyengineeredsolutions.org/')">FES</a>
-<br><br><a class="bookmark" onclick="newTab('https://gmail.com')">Gmail</a>
-<br><br><a class="bookmark" onclick="newTab('https://mail.yahoo.com')">Yahoo Mail</a>
-<br><br><a class="bookmark" onclick="newTab('https://outlook.live.com/mail/')">Outlook Mail</a>
-<br><br><a class="bookmark" onclick="newTab('https://amazon.com')">Amazon</a>
+<br><br><a class="bookmark" onclick="newTab('https://google.com')"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Google_Favicon_2025.svg/250px-Google_Favicon_2025.svg.png" alt=""> Google</a>
+<br><br><a class="bookmark" onclick="newTab('https://bing.com')"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Bing_Logo.svg/120px-Bing_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20220926222624" alt=""> Bing</a>
+<br><br><a class="bookmark" onclick="newTab('https://farleyengineeredsolutions.org/')"><img src="https://farleyengineeredsolutions.org/pyramid-sphinx-fes-logo-15-fes.jpg" alt=""> FES</a>
+<br><br><a class="bookmark" onclick="newTab('https://gmail.com')"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Gmail_icon_%282026%29.svg/120px-Gmail_icon_%282026%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" alt=""> Gmail</a>
+<br><br><a class="bookmark" onclick="newTab('https://mail.yahoo.com')"><img src="https://play-lh.googleusercontent.com/qWWpxNSBSTXvDgbnAMpBQEI8QmWXuE8lEhFSxoeBCEoKedY2g2K8-3b0mgxC5M0Xos_BYNfzZJefdlc9q1eZbw=w240-h480-rw" alt=""> Yahoo Mail</a>
+<br><br><a class="bookmark" onclick="newTab('https://outlook.live.com/mail/')"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Microsoft_Outlook_Icon_%282025%E2%80%93present%29.svg/250px-Microsoft_Outlook_Icon_%282025%E2%80%93present%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" alt=""> Outlook Mail</a>
+<br><br><a class="bookmark" onclick="newTab('https://amazon.com')"><img src="https://assets.aboutamazon.com/dims4/default/8bc99b1/2147483647/strip/true/crop/6110x2047+0+0/resize/645x216!/format/webp/quality/90/?url=https%3A%2F%2Fassets.aboutamazon.com%2F2e%2Fd7%2Fac71f1f344c39f8949f48fc89e71%2Famazon-logo-squid-ink-smile-orange.png" alt=""> Amazon</a>
 `;
 
 let welcomePageCode = `
@@ -38,6 +44,7 @@ let welcomePageCode = `
 </html>
 `;
 
+
 let openLastOpenTabs = true;
 let toUpdate = false;
 let useragent = `Mozilla/5.0 (${navigator.platform}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 AutoBrowser/${version} Safari/537.36`;
@@ -45,14 +52,13 @@ let useragent = `Mozilla/5.0 (${navigator.platform}) AppleWebKit/537.36 (KHTML, 
 
 let whatsnew = `
 
- -- Fixed a bug where the last open tabs checkbox did not work. (IsaacIo33)
- -- Fixed a bug where Local Page Bookmarks on the homepage didn't work. (IsaacIo33)
- -- Fixed a bug where the control+w shortcut didn't work when the first tab is active. (IsaacIo33)
- -- Cleaned up Code. (IsaacIo33)
- -- Added border radius to notify popups. (IsaacIo33)
+ -- Now when you open bookmarks on the Homepage they opens on the same tab. (IsaacIo33)
+ -- Redesigned bookmarks on the Home page. (IsaacIo33)
+ -- Now Bookmarks have the favicon of the website. (IsaacIo33)
+ -- Redesigned the Sidebar. (IsaacIo33)
+ -- Added a menu. (IsaacIo33)
  -- Fixed a small issue. (IsaacIo33)
- -- Resized Title previews. (IsaacIo33)
- -- Updated the Toggle Sidebar graphic. (IsaacIo33)
+ -- Fixed a bug where where the Incognito status between sessions would not show correctly. (IsaacIo33)
  `;
 
 let credits = `
@@ -170,7 +176,6 @@ newContainerEl.innerHTML=`
 <h1 onclick="toggleHistory()" id="historyOpenBtn"><i class="fa-solid fa-database"></i></h1>
 <h1 onclick="window.location.reload()" id="updateBtn" class="hidden"><i class="fa-solid fa-cloud-arrow-down"></i></h1>
 <h1 onclick="toggleNewTabGroup()" id="newTabGroupBtn"><i class="fa-solid fa-screwdriver-wrench"></i></h1>
-<h1 onclick='addNewBookmark()'><i class="fa-regular fa-star"></i></h1>
 <h1 onclick="newSidebarPage(document.querySelector('.activeWebview').getURL())"><i class="fa-regular fa-square-plus"></i></h1>
 </div>
 
@@ -686,8 +691,10 @@ Match Case
 </div>
 
 </div>
+<div style="display:flex; align-items:center; justify-content:center; width:100%;">
 <input id="bar" placeholder="Search the Web or Enter URL">
-
+<button onclick="toggleMenu()" class="barBtn" id="toggleMenuBtn"><i class="fa-solid fa-square-caret-down"></i></button>
+</div>
 
 </div>
 `;
@@ -737,7 +744,7 @@ if (!localStorage.getItem("data")){
     }
 }
 
-document.querySelector("input[type=checkbox]").checked = incognito;
+document.querySelector("#history input[type=checkbox]").checked = incognito;
 
 if (!localStorage.getItem("sidebarPages")){
     localStorage.setItem("sidebarPages", "");
@@ -1029,9 +1036,9 @@ function newTab(url, tabParent){
                     
                     #bookmarks {
                     display:grid;
-                    grid-template-columns:auto auto auto auto auto;
+                    grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
                     width:100%;
-                    min-height:50vh;
+                    height:fit-content;
                     }
 
 
@@ -1040,14 +1047,19 @@ function newTab(url, tabParent){
                     font-family:sans-serif;
                     display:block;
                     cursor:pointer;
-                    width:89%;
-                    height:89%;
+                    width:98%;
+                    height:120px;
+                    margin:5px;
                     display:flex;
                     align-items:center;
                     transition:0.2s;
-                    justify-content:center;
-                    border-radius:15px;
-                    box-shadow:2px 2px 5px #aabdaa88;
+                    justify-content:space-around;
+                    border-radius:25px;
+                    flex-direction:column;
+                    }
+
+                    div a img {
+                    height:50px;
                     }
 
                     div a:hover {
@@ -1163,8 +1175,7 @@ function update(){
     
     document.querySelector(".activeWebview").executeJavaScript(`document.redirectAutoHome`).then(result => {
     if (result){
-        document.querySelector(".activeWebview").reload();
-        newTab(result);
+        document.querySelector(".activeWebview").loadURL(result);
     }
     }).catch(err => console.error(err));
 
@@ -1276,6 +1287,7 @@ if (event.key.toLowerCase() == "enter"){
     }
 }
 });
+
 
 
 // To close other Sidebar Pages:
@@ -1641,7 +1653,6 @@ xhr.send();
 function updateTabs(){
 // zuzu2
 
-document.getElementById("tabContainer").innerHTML='';
 
 for (let i = 0; i < tabs.length; i++){
 let ce = tabs[i];
@@ -1651,6 +1662,9 @@ if (document.querySelectorAll(".webview")[i].getURL().startsWith("view-source:")
 }
 }
 
+
+
+document.getElementById("tabContainer").innerHTML='';
 for (let i = 0; i < tabs.length; i++){
 let ce = tabs[i];
 
@@ -1689,6 +1703,7 @@ let newWebview = document.querySelectorAll(".webview")[ce.id];
     if (newWebview == document.querySelector(".activeWebview")){
     document.getElementById("pinCurrentTabButton").innerText = "Unpin current Tab";
     }
+    newTabEl.classList.add("pinned");
     }
     newTabEl.classList.add("tab");
     newTabEl.classList.add("websiteTab");
@@ -1768,7 +1783,6 @@ closeThisTab(ce.id);
 
 
 
-
 	
 }
 
@@ -1805,9 +1819,28 @@ function setCurrentTabAsProtected(){
 // Bookmarks function:
 
 function addNewBookmark(){
-    bookmarks += `<br><br><a class="bookmark" onclick="newTab(\`${document.querySelector(".activeWebview").getURL()}\`)">${document.querySelector(".activeWebview").getTitle()}</a>`;
+    let faviconCode = "";
+    let index = 0;
+
+
+    for (let i = 0; i < document.querySelectorAll(".webview").length; i++) {
+        const element = document.querySelectorAll(".webview")[i];
+        if (element == document.querySelector(".activeWebview")){
+            index = i;
+        }
+    }
+
+    if (!unWorkingFaviconUrls.includes(tabs[index].favicon) && tabs[index].favicon !== null){
+
+        faviconCode = `<img src="${tabs[index].favicon}" alt="">`;
+
+    }
+
+
+    bookmarks += `<br><br><a class="bookmark" onclick="newTab(\`${document.querySelector(".activeWebview").getURL()}\`)">${faviconCode} ${document.querySelector(".activeWebview").getTitle()}</a>`;
     notify("The current webview was added to Bookmarks", 1100);
     localStorage.setItem("bookmarks", bookmarks);
+
 }
 
 
@@ -1873,3 +1906,23 @@ function addNewUrlToHistory(url){
 browsingHistory += "<p>"+url+"</p>";
 }
 
+function toggleMenu(){
+    if (!document.getElementById("menu")){
+    let newMenu = document.createElement("div");
+    newMenu.id="menu";
+    newMenu.innerHTML = menuHTML;
+    setTimeout(() => {
+        newMenu.style.height="calc(100% - 300px)";
+    }, 1);
+    document.body.prepend(newMenu);
+    document.getElementById("toggleMenuBtn").innerHTML='<i class="fa-solid fa-square-caret-up"></i>';
+    } else {
+        setTimeout(() => {
+        document.getElementById("menu").style.height="0px";
+        document.getElementById("toggleMenuBtn").innerHTML='<i class="fa-solid fa-square-caret-down"></i>';
+        setTimeout(() => {
+        document.getElementById("menu").outerHTML = '';
+        }, 400);
+        }, 1);
+    }
+}
