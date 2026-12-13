@@ -68,7 +68,14 @@ let welcomePageCode = `
 
 let openLastOpenTabs = true;
 let toUpdate = false;
-let useragent = `Mozilla/5.0 (${navigator.platform}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 AutoBrowser/${version} Safari/537.36`;
+
+let userAgentPlatform = navigator.platform;
+
+if (userAgentPlatform.includes("Win")){
+    userAgentPlatform = "Windows NT 10.0; Win64; x64";
+}
+
+let useragent = `Mozilla/5.0 (${userAgentPlatform}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 AutoBrowser/${version} Safari/537.36`;
 
 
 let whatsnew = `
@@ -88,9 +95,13 @@ let whatsnew = `
  -- Fixed a small issue with Toggling the Menu. (IsaacIo33)
  -- Moved the The current webview was added to Bookmarks popup. (IsaacIo33)
  -- Redesign the background of the home page. (IsaacIo33)
- -- Fixed a small issue with Mini Sidebar Browser. (IsaacIo33)
+ -- Fixed a small issue with Mini Sidebar Browsers. (IsaacIo33)
  -- Now the Welcome page lists as about:welcome. (IsaacIo33)
  -- Changed the font on the Home page. (IsaacIo33)
+ -- Fixed a Windows User Agent issue. (IsaacIo33)
+ -- Made Pinned Tabs appear at the beginning of the Tab bar. (IsaacIo33)
+ -- Changed how you use the Data Reset section in Settings. (IsaacIo33)
+ -- Fixed a bug with Mini Sidebar Browsers. (IsaacIo33)
  `;
 
 let menuInTransition = false;
@@ -149,6 +160,14 @@ function save(toSave){
     }
 
    }
+    } else if (toSave == "data-reset"){
+        for (let i = 0; i < document.querySelector("#dataResetCheckboxParent").querySelectorAll("input").length; i++) {
+            let element = document.querySelector("#dataResetCheckboxParent").querySelectorAll("input")[i];
+            if (element.checked){
+                localStorage.removeItem(element.name);
+            }
+        }
+        window.location.reload();
     }
 }
 
@@ -300,13 +319,17 @@ newContainerEl.innerHTML=`
 
 <fieldset>
 <legend><p>Data Reset</p></legend>
-<button onclick="localStorage.clear(); window.location.reload()">Reset ALL Data to default</button><br>
-<button onclick="localStorage.removeItem('data'); window.location.reload()">Reset Settings and History Data to default</button><br>
-<button onclick="localStorage.removeItem('sidebarPages'); window.location.reload()">Reset Mini Sidebar Browser Data to default</button><br>
-<button onclick="localStorage.removeItem('tabs'); window.location.reload()">Reset Tab Data to default</button><br>
-<button onclick="localStorage.removeItem('noteData'); window.location.reload()">Reset Note Data to Default</button><br>
-<button onclick="localStorage.removeItem('bookmarks'); window.location.reload()">Reset Bookmark Data to Default</button><br>
-<button onclick="localStorage.removeItem('openLastOpenTabs'); window.location.reload()">Reset Open Last Open Tabs checkbox Data to Default</button>
+
+<div style="text-align:left; width:60%; margin-left:20%;" id="dataResetCheckboxParent">
+<p>Select the options to reset:</p>
+<span><input type="checkbox" name="data" checked>Settings and History</span><br>
+<span><input type="checkbox" name="sidebarPages">Mini Sidebar Browser</span><br>
+<span><input type="checkbox" checked name="tabs">Tab Data</span><br>
+<span><input type="checkbox" name="tabs">Note Data</span><br>
+<span><input type="checkbox" name="bookmarks">Bookmarks</span><br>
+<span><input type="checkbox" checked name="openLastOpenTabs">Tab Startup Data</span><br>
+<button onclick="save('data-reset')">Reset</button>
+</div>
 </fieldset>
 
 
@@ -1406,20 +1429,28 @@ function newSidebarPage(url){
     newWebviewEl.classList.add("sidebarApp");
     newWebviewEl.classList.add("miniSidebarBrowserWebviewContainer");
     newWebviewEl.classList.add("hidden");
+    newWebviewEl.setAttribute("lastId", lastId);
     newWebviewEl.style.overflow="hidden";
     newWebviewEl.innerHTML=`
     <button onclick="this.parentElement.querySelector('webview').reload()" style="width:5%;"><i class="fa-solid fa-rotate-right"></i></button>
     <button onclick="this.parentElement.querySelector('webview').goBack()" style="width:5%;"><i class="fa-solid fa-chevron-left"></i></button>
     <button onclick="this.parentElement.querySelector('webview').goForward()" style="width:5%;"><i class="fa-solid fa-chevron-right"></i></button>
     <input placeholder="Enter URL..." style="width:58%; height:15px;">
-    <button onclick="document.querySelectorAll('.newSidebarPages')[${lastId-1}].click()" style="width:5%;"><i class="fa-solid fa-backward"></i></button>
-    <button onclick="document.querySelectorAll('.newSidebarPages')[${lastId+1}].click()" style="width:5%;"><i class="fa-solid fa-forward"></i></button>
+    <button onclick="document.querySelectorAll('.newSidebarPages')[Number(this.parentElement.getAttribute('lastId'))-1].click()" style="width:5%;"><i class="fa-solid fa-backward"></i></button>
+    <button onclick="document.querySelectorAll('.newSidebarPages')[Number(this.parentElement.getAttribute('lastId'))+1].click()" style="width:5%;"><i class="fa-solid fa-forward"></i></button>
     <button onclick="newTab(this.parentElement.querySelector('webview').getURL()); this.parentElement.classList.add('hidden')" style="width:5%;"><i class="fa-solid fa-file-export"></i></button>
     <webview src="${url}" style="height:calc(100% - 17px); width:100%; display:flex;" useragent="${useragent}"></webview>`;
     newSidebarPageEl.addEventListener("click", () => {
         clearSidebars(newWebviewEl, newSidebarPageEl);
         newWebviewEl.classList.toggle("hidden");
-        newSidebarPageEl.classList.toggle("active");
+        newSidebarPageEl.classList.toggle("active"); // newSidebarPageEl
+        for (let i = 0; i < document.querySelectorAll(".newSidebarPages").length; i++) {
+            let element = document.querySelectorAll(".newSidebarPages")[i];
+            if (element == newSidebarPageEl){
+                lastId = i;
+                newWebviewEl.setAttribute("lastId", i);
+            }
+        }
     });
     newWebviewEl.querySelector("webview").addEventListener("page-favicon-updated", (event) => {
         newSidebarPageEl.querySelector("img").src = event.favicons[0];
@@ -1807,7 +1838,11 @@ let newWebview = document.querySelectorAll(".webview")[ce.id];
 	newWebview.classList.add("activeWebview");
 	newWebview.style.display = "flex";
 	}
+    if (ce.pinned){
+    toAppendTo.prepend(newTabEl);
+    } else {
     toAppendTo.appendChild(newTabEl);
+    }
 	
     newTabEl.addEventListener("mousedown", (event) => {
         if (event.button === 1){
