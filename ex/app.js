@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://search.brave.com/search?q=";
-let version = "1.2.12.12.2";
+let version = "1.2.12.12.3";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -14,13 +14,32 @@ let workingFaviconUrls = [];
 let unWorkingFaviconUrls = [];
 let updateBookmarks = true;
 
+
+let inspectShortcut = "Control+J";
+
+if (navigator.platform.includes("Linux")){
+    inspectShortcut = "Control+Shift+I";
+}
+
+
 let menuHTML = `
+<button onclick="newTab(homepage)"><span>New Tab</span> <span>Control+T</span></button>
+<button onclick="newTab(lastClosedTab);"><span>Reopen closed tab</span> <span>Control+shift+T</span></button>
+<hr>
+<button onclick="toggleHistory(); document.getElementById('history').querySelector('.miniTab').click()">History</button>
+<button onclick="toggleHistory(); document.getElementById('history').querySelectorAll('.miniTab')[1].click()">Bookmarks</button>
+<hr>
 <button onclick="addNewBookmark()">Bookmark this page</button>
 <button onclick="readingMode()">Toggle Reading Mode</button>
-<button onclick="newTab(homepage)">New Tab</button>
+<hr>
+<button onclick="toggleSettings()"><span>Settings</span> <span>Control+comma</span></button>
+<hr>
+<button onclick="newTab('view-source:'+document.querySelector('.activeWebview').getURL())"><span>View Page Source</span> <span>Control+U</span></button>
+<button onclick="document.querySelector('.activeWebview').openDevTools()"><span>Inspect</span> <span>${inspectShortcut}</span></button>
 `;
 
-let bookmarks = `
+
+let defaultBookmarks = `
 <br><br><a class="bookmark" onclick="newTab('https://google.com')"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Google_Favicon_2025.svg/250px-Google_Favicon_2025.svg.png" alt=""> Google</a>
 <br><br><a class="bookmark" onclick="newTab('https://bing.com')"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Bing_Logo.svg/120px-Bing_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20220926222624" alt=""> Bing</a>
 <br><br><a class="bookmark" onclick="newTab('https://farleyengineeredsolutions.org/')"><img src="https://farleyengineeredsolutions.org/pyramid-sphinx-fes-logo-15-fes.jpg" alt=""> FES</a>
@@ -29,6 +48,8 @@ let bookmarks = `
 <br><br><a class="bookmark" onclick="newTab('https://outlook.live.com/mail/')"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Microsoft_Outlook_Icon_%282025%E2%80%93present%29.svg/250px-Microsoft_Outlook_Icon_%282025%E2%80%93present%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" alt=""> Outlook Mail</a>
 <br><br><a class="bookmark" onclick="newTab('https://amazon.com')"><img src="https://assets.aboutamazon.com/dims4/default/8bc99b1/2147483647/strip/true/crop/6110x2047+0+0/resize/645x216!/format/webp/quality/90/?url=https%3A%2F%2Fassets.aboutamazon.com%2F2e%2Fd7%2Fac71f1f344c39f8949f48fc89e71%2Famazon-logo-squid-ink-smile-orange.png" alt=""> Amazon</a>
 `;
+
+let bookmarks = defaultBookmarks;
 
 let welcomePageCode = `
 <!DOCTYPE html>
@@ -47,19 +68,43 @@ let welcomePageCode = `
 
 let openLastOpenTabs = true;
 let toUpdate = false;
-let useragent = `Mozilla/5.0 (${navigator.platform}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 AutoBrowser/${version} Safari/537.36`;
+
+let userAgentPlatform = navigator.platform;
+
+if (userAgentPlatform.includes("Win")){
+    userAgentPlatform = "Windows NT 10.0; Win64; x64";
+}
+
+let useragent = `Mozilla/5.0 (${userAgentPlatform}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 AutoBrowser/${version} Safari/537.36`;
 
 
 let whatsnew = `
 
- -- Now when you open bookmarks on the Homepage they open on the same tab. (IsaacIo33)
- -- Redesigned bookmarks on the Home page. (IsaacIo33)
- -- Now Bookmarks have the favicon of the website. (IsaacIo33)
- -- Redesigned the Sidebar. (IsaacIo33)
- -- Added a menu. (IsaacIo33)
- -- Fixed a small issue. (IsaacIo33)
- -- Fixed a bug where where the Incognito status between sessions would not show correctly. (IsaacIo33)
+ -- Redesigned active sidebar buttons. (IsaacIo33)
+ -- Added a Run button below the Multi-line JS Runner. (IsaacIo33)
+ -- Added an insert button below the Multi-line CSS inserter. (IsaacIo33)
+ -- Now you can't drag Bookmark images to give the App a more native UI feel. (IsaacIo33)
+ -- Now you can't select text on the Home page. (IsaacIo33)
+ -- Redesigned what the address bar looks like when it is focused. (IsaacIo33)
+ -- Fixed a small layout issue. (IsaacIo33)
+ -- Redesigned the menu. (IsaacIo33)
+ -- Added a reset button to Bookmarks in Records. (IsaacIo33)
+ -- Fixed a bug where Developer Tools would display Unknown Security on the Home page. (IsaacIo33)
+ -- Added new Content to the menu. (IsaacIo33)
+ -- Added a new Keyboard Shortcut to toggle Settings. (IsaacIo33)
+ -- Fixed a small issue with Toggling the Menu. (IsaacIo33)
+ -- Moved the The current webview was added to Bookmarks popup. (IsaacIo33)
+ -- Redesign the background of the home page. (IsaacIo33)
+ -- Fixed a small issue with Mini Sidebar Browsers. (IsaacIo33)
+ -- Now the Welcome page lists as about:welcome. (IsaacIo33)
+ -- Changed the font on the Home page. (IsaacIo33)
+ -- Fixed a Windows User Agent issue. (IsaacIo33)
+ -- Made Pinned Tabs appear at the beginning of the Tab bar. (IsaacIo33)
+ -- Changed how you use the Data Reset section in Settings. (IsaacIo33)
+ -- Fixed a bug with Mini Sidebar Browsers. (IsaacIo33)
  `;
+
+let menuInTransition = false;
 
 let credits = `
 
@@ -115,6 +160,14 @@ function save(toSave){
     }
 
    }
+    } else if (toSave == "data-reset"){
+        for (let i = 0; i < document.querySelector("#dataResetCheckboxParent").querySelectorAll("input").length; i++) {
+            let element = document.querySelector("#dataResetCheckboxParent").querySelectorAll("input")[i];
+            if (element.checked){
+                localStorage.removeItem(element.name);
+            }
+        }
+        window.location.reload();
     }
 }
 
@@ -266,13 +319,17 @@ newContainerEl.innerHTML=`
 
 <fieldset>
 <legend><p>Data Reset</p></legend>
-<button onclick="localStorage.clear(); window.location.reload()">Reset ALL Data to default</button><br>
-<button onclick="localStorage.removeItem('data'); window.location.reload()">Reset Settings and History Data to default</button><br>
-<button onclick="localStorage.removeItem('sidebarPages'); window.location.reload()">Reset Mini Sidebar Browser Data to default</button><br>
-<button onclick="localStorage.removeItem('tabs'); window.location.reload()">Reset Tab Data to default</button><br>
-<button onclick="localStorage.removeItem('noteData'); window.location.reload()">Reset Note Data to Default</button><br>
-<button onclick="localStorage.removeItem('bookmarks'); window.location.reload()">Reset Bookmark Data to Default</button><br>
-<button onclick="localStorage.removeItem('openLastOpenTabs'); window.location.reload()">Reset Open Last Open Tabs checkbox Data to Default</button>
+
+<div style="text-align:left; width:60%; margin-left:20%;" id="dataResetCheckboxParent">
+<p>Select the options to reset:</p>
+<span><input type="checkbox" name="data" checked>Settings and History</span><br>
+<span><input type="checkbox" name="sidebarPages">Mini Sidebar Browser</span><br>
+<span><input type="checkbox" checked name="tabs">Tab Data</span><br>
+<span><input type="checkbox" name="tabs">Note Data</span><br>
+<span><input type="checkbox" name="bookmarks">Bookmarks</span><br>
+<span><input type="checkbox" checked name="openLastOpenTabs">Tab Startup Data</span><br>
+<button onclick="save('data-reset')">Reset</button>
+</div>
 </fieldset>
 
 
@@ -431,12 +488,16 @@ Open last opened Tabs
 <br>
 
 <p>Multi-line JavaScript runner: (Runs on active webview)</p>
-<textarea onchange="document.querySelector('.activeWebview').executeJavaScript(this.value)" placeholder="Enter JavaScript code..." style="height:200px; width:300px;"></textarea>
+<textarea placeholder="Enter JavaScript code..." style="height:200px; width:300px;"></textarea>
+<br>
+<button onclick="document.querySelector('.activeWebview').executeJavaScript(this.parentElement.querySelector('textarea').value)">Run</button>
 
 <br>
 
 <p>Multi-line CSS inserter: (Runs on active webview)</p>
-<textarea onchange="document.querySelector('.activeWebview').executeJavaScript('if (!newStyle){ let newStyle = document.createElement(\`style\`); } else { newStyle = document.createElement(\`style\`); }  newStyle.textContent=\`'+this.value+'\`; document.body.appendChild(newStyle);')" placeholder="Enter CSS code..." style="height:200px; width:300px;"></textarea>
+<textarea placeholder="Enter CSS code..." style="height:200px; width:300px;"></textarea>
+<br>
+<button onclick="document.querySelector('.activeWebview').executeJavaScript('if (!newStyle){ let newStyle = document.createElement(\`style\`); } else { newStyle = document.createElement(\`style\`); }  newStyle.textContent=\`'+this.parentElement.querySelectorAll('textarea')[1].value+'\`; document.body.appendChild(newStyle);')">Insert</button>
 
 
 </div>
@@ -529,6 +590,7 @@ Open last opened Tabs
 
 
 <button onclick="bookmarks = ''; localStorage.setItem('bookmarks', bookmarks)">Clear Bookmarks</button>
+<button onclick="bookmarks = defaultBookmarks; localStorage.setItem('bookmarks', defaultBookmarks)">Reset</button>
 <p id="bookmarks"></p>
 
 
@@ -889,6 +951,126 @@ tabs[i].active = false;
 }
 }
 
+
+// runHomePageJS
+
+function runHomePageJS(webview){
+ let sName = searchURL.split("?")[0].split("/")[2];
+
+                if (sName == "search.brave.com"){
+                    sName = "Brave";
+                } else if (sName == "google.com"){
+                    if (searchURL.includes("?udm=14")){
+                    sName = "Google UDM14";
+                    } else {
+                        sName = "Google";
+                    }
+                } else if (sName == "search.yahoo.com"){
+                    sName = "Yahoo!";
+                } else if (sName == "bing.com"){
+                    sName = "Bing";
+                } else if (sName == "www.mojeek.com" || sName == "mojeek.com"){
+                    sName = "Mojeek";
+                } else if (sName == "start.duckduckgo.com"){
+                    sName = "DuckDuckGo";
+                } else if (sName == "noai.duckduckgo.com"){
+                    sName = "No-AI DuckDuckGo";
+                } else if (sName == "yandex.com"){
+                    sName = "Yandex";
+                }
+
+                webview.executeJavaScript(`
+
+                    function newTab(url){
+                    document.redirectAutoHome = url;
+                    }
+
+                    let newStyle = document.createElement("style");
+                    newStyle.textContent = \`
+
+
+                    body {
+                    user-select:none;
+                    background-image: radial-gradient(${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}, white);
+                    background-size:100vw 100vh;
+                    }
+
+                    
+                    
+                    #bookmarks {
+                    display:grid;
+                    grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+                    width:100%;
+                    height:fit-content;
+                    }
+
+
+                    div a {
+                    background-color:#ffffff88;
+                    font-family:system-ui, sans-serif;
+                    display:block;
+                    cursor:pointer;
+                    width:98%;
+                    height:120px;
+                    margin:5px;
+                    display:flex;
+                    align-items:center;
+                    transition:0.2s;
+                    justify-content:space-around;
+                    border-radius:25px;
+                    flex-direction:column;
+                    }
+
+                    div a img {
+                    height:50px;
+                    }
+
+                    div a:hover {
+                    transform: translateY(-4px);
+                    }
+                    
+
+                form input {
+                    border-radius:50px;
+                    box-shadow:2px 2px 3px lightgray;
+                    transition:0.2s;
+                    border:none;
+                }
+
+                form input:hover {
+                    transform: translateY(-2px);
+                }
+
+
+
+                    
+                    \`;
+                    document.body.appendChild(newStyle);
+
+
+                    document.body.querySelector('img').style.display='none';
+
+                    document.body.innerHTML+='<br><br>';
+                    let newHistory = document.createElement("div");
+                    newHistory.id="bookmarks";
+                    newHistory.innerHTML += \`${bookmarks.replaceAll('`', '\\`').replaceAll("<br>", "")}\`;
+                    document.body.appendChild(newHistory);
+
+                    document.querySelector("form").action="${searchURL.split("?")[0]}";
+                    document.querySelector("form").querySelectorAll("input")[1].placeholder="Search with ${sName}";
+                    if (!document.querySelector("form").querySelectorAll("input")[1].placeholder.endsWith("UDM14")){
+                    document.querySelector("form").querySelector("input").remove();
+                    }
+
+    document.addEventListener("dragstart", (event) => {
+    if (event.target.tagName.toLowerCase() == "img"){
+        event.preventDefault();
+    }
+});
+
+                `);
+}
+
 // newTab function:
 
 function newTab(url, tabParent){
@@ -999,108 +1181,7 @@ function newTab(url, tabParent){
         
             `);
             if (newWebview.getURL().toLowerCase().trim() == "https://isaacio33.github.io/auto-start-page/"){
-                let sName = searchURL.split("?")[0].split("/")[2];
-
-                if (sName == "search.brave.com"){
-                    sName = "Brave";
-                } else if (sName == "google.com"){
-                    if (searchURL.includes("?udm=14")){
-                    sName = "Google UDM14";
-                    } else {
-                        sName = "Google";
-                    }
-                } else if (sName == "search.yahoo.com"){
-                    sName = "Yahoo!";
-                } else if (sName == "bing.com"){
-                    sName = "Bing";
-                } else if (sName == "www.mojeek.com" || sName == "mojeek.com"){
-                    sName = "Mojeek";
-                } else if (sName == "start.duckduckgo.com"){
-                    sName = "DuckDuckGo";
-                } else if (sName == "noai.duckduckgo.com"){
-                    sName = "No-AI DuckDuckGo";
-                } else if (sName == "yandex.com"){
-                    sName = "Yandex";
-                }
-
-                newWebview.executeJavaScript(`
-
-                    function newTab(url){
-                    document.redirectAutoHome = url;
-                    }
-
-                    let newStyle = document.createElement("style");
-                    newStyle.textContent = \`
-
-                    
-                    
-                    #bookmarks {
-                    display:grid;
-                    grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
-                    width:100%;
-                    height:fit-content;
-                    }
-
-
-                    div a {
-                    background-color:#ffffff88;
-                    font-family:sans-serif;
-                    display:block;
-                    cursor:pointer;
-                    width:98%;
-                    height:120px;
-                    margin:5px;
-                    display:flex;
-                    align-items:center;
-                    transition:0.2s;
-                    justify-content:space-around;
-                    border-radius:25px;
-                    flex-direction:column;
-                    }
-
-                    div a img {
-                    height:50px;
-                    }
-
-                    div a:hover {
-                    transform: translateY(-4px);
-                    }
-                    
-
-                form input {
-                    border-radius:50px;
-                    box-shadow:2px 2px 3px lightgray;
-                    transition:0.2s;
-                    border:none;
-                }
-
-                form input:hover {
-                    transform: translateY(-2px);
-                }
-
-
-
-                    
-                    \`;
-                    document.body.appendChild(newStyle);
-
-                    document.body.style.backgroundColor='${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}';
-
-                    document.body.querySelector('img').style.display='none';
-
-                    document.body.innerHTML+='<br><br>';
-                    let newHistory = document.createElement("div");
-                    newHistory.id="bookmarks";
-                    newHistory.innerHTML += \`${bookmarks.replaceAll('`', '\\`').replaceAll("<br>", "")}\`;
-                    document.body.appendChild(newHistory);
-
-                    document.querySelector("form").action="${searchURL.split("?")[0]}";
-                    document.querySelector("form").querySelectorAll("input")[1].placeholder="Search with ${sName}";
-                    if (!document.querySelector("form").querySelectorAll("input")[1].placeholder.endsWith("UDM14")){
-                    document.querySelector("form").querySelector("input").remove();
-                    }
-
-                `);
+               runHomePageJS(newWebview);
 
             }
     });
@@ -1135,10 +1216,12 @@ function update(){
     // document.title = `${document.querySelector(".activeWebview").getTitle()} - AutoBrowser`;
 
     if (document.activeElement !== addressBarEl && updateAddress){
-        if (document.querySelector(".activeWebview").getURL() !== "https://isaacio33.github.io/auto-start-page/" && addressBarEl.value !== document.querySelector(".activeWebview").getURL()){
+        if (document.querySelector(".activeWebview").getURL() !== "https://isaacio33.github.io/auto-start-page/" && document.querySelector(".activeWebview").getURL() !== `data:text/html;base64,${btoa(welcomePageCode)}` && addressBarEl.value !== document.querySelector(".activeWebview").getURL()){
              addressBarEl.value = document.querySelector(".activeWebview").getURL();
         }  else if (document.querySelector(".activeWebview").getURL() == "https://isaacio33.github.io/auto-start-page/") {
             addressBarEl.value = "";
+        } else if (document.querySelector(".activeWebview").getURL() == `data:text/html;base64,${btoa(welcomePageCode)}`) {
+            addressBarEl.value = "about:welcome";
         }
     }
 
@@ -1209,9 +1292,9 @@ function update(){
     document.getElementById("bookmarks").innerHTML = bookmarksToText;
     }
 
-    if (addressBarEl.value.startsWith("http:")){
+    if (document.querySelector(".activeWebview").getURL().startsWith("http:")){
         document.getElementById("httpStatusDevToolParagraph").innerText = "Insecure HTTP";
-    } else if (addressBarEl.value.startsWith("https:")){
+    } else if (document.querySelector(".activeWebview").getURL().startsWith("https:")){
         document.getElementById("httpStatusDevToolParagraph").innerText = "Secure HTTPS";
     } else {
         document.getElementById("httpStatusDevToolParagraph").innerText = "Unknown Security";
@@ -1346,20 +1429,28 @@ function newSidebarPage(url){
     newWebviewEl.classList.add("sidebarApp");
     newWebviewEl.classList.add("miniSidebarBrowserWebviewContainer");
     newWebviewEl.classList.add("hidden");
+    newWebviewEl.setAttribute("lastId", lastId);
     newWebviewEl.style.overflow="hidden";
     newWebviewEl.innerHTML=`
     <button onclick="this.parentElement.querySelector('webview').reload()" style="width:5%;"><i class="fa-solid fa-rotate-right"></i></button>
     <button onclick="this.parentElement.querySelector('webview').goBack()" style="width:5%;"><i class="fa-solid fa-chevron-left"></i></button>
     <button onclick="this.parentElement.querySelector('webview').goForward()" style="width:5%;"><i class="fa-solid fa-chevron-right"></i></button>
     <input placeholder="Enter URL..." style="width:58%; height:15px;">
-    <button onclick="document.querySelectorAll('.newSidebarPages')[${lastId-1}].click()" style="width:5%;"><i class="fa-solid fa-backward"></i></button>
-    <button onclick="document.querySelectorAll('.newSidebarPages')[${lastId+1}].click()" style="width:5%;"><i class="fa-solid fa-forward"></i></button>
+    <button onclick="document.querySelectorAll('.newSidebarPages')[Number(this.parentElement.getAttribute('lastId'))-1].click()" style="width:5%;"><i class="fa-solid fa-backward"></i></button>
+    <button onclick="document.querySelectorAll('.newSidebarPages')[Number(this.parentElement.getAttribute('lastId'))+1].click()" style="width:5%;"><i class="fa-solid fa-forward"></i></button>
     <button onclick="newTab(this.parentElement.querySelector('webview').getURL()); this.parentElement.classList.add('hidden')" style="width:5%;"><i class="fa-solid fa-file-export"></i></button>
     <webview src="${url}" style="height:calc(100% - 17px); width:100%; display:flex;" useragent="${useragent}"></webview>`;
     newSidebarPageEl.addEventListener("click", () => {
         clearSidebars(newWebviewEl, newSidebarPageEl);
         newWebviewEl.classList.toggle("hidden");
-        newSidebarPageEl.classList.toggle("active");
+        newSidebarPageEl.classList.toggle("active"); // newSidebarPageEl
+        for (let i = 0; i < document.querySelectorAll(".newSidebarPages").length; i++) {
+            let element = document.querySelectorAll(".newSidebarPages")[i];
+            if (element == newSidebarPageEl){
+                lastId = i;
+                newWebviewEl.setAttribute("lastId", i);
+            }
+        }
     });
     newWebviewEl.querySelector("webview").addEventListener("page-favicon-updated", (event) => {
         newSidebarPageEl.querySelector("img").src = event.favicons[0];
@@ -1370,6 +1461,11 @@ function newSidebarPage(url){
     newWebviewEl.querySelector("webview").addEventListener("did-navigate", (event) => {
         if (newWebviewEl.querySelector("input") !== document.activeElement){
         newWebviewEl.querySelector("input").value = event.url;
+        }
+    });
+    newWebviewEl.querySelector("webview").addEventListener("dom-ready", (event) => {
+        if (newWebviewEl.querySelector("webview").getURL() == "https://isaacio33.github.io/auto-start-page/"){
+        runHomePageJS(newWebviewEl.querySelector("webview"));
         }
     });
     newWebviewEl.querySelector("input").addEventListener("keydown", (event) => {
@@ -1571,6 +1667,9 @@ document.addEventListener("keydown", (event) => {
         event.preventDefault();
         toggleNewTabGroup();
         document.querySelector("#newTabGroup").querySelectorAll(".miniTab")[1].click();
+    } else if (event.key == "," && event.ctrlKey){
+        event.preventDefault();
+        toggleSettings();
     }
 
 
@@ -1739,7 +1838,11 @@ let newWebview = document.querySelectorAll(".webview")[ce.id];
 	newWebview.classList.add("activeWebview");
 	newWebview.style.display = "flex";
 	}
+    if (ce.pinned){
+    toAppendTo.prepend(newTabEl);
+    } else {
     toAppendTo.appendChild(newTabEl);
+    }
 	
     newTabEl.addEventListener("mousedown", (event) => {
         if (event.button === 1){
@@ -1838,7 +1941,7 @@ function addNewBookmark(){
 
 
     bookmarks += `<br><br><a class="bookmark" onclick="newTab(\`${document.querySelector(".activeWebview").getURL()}\`)">${faviconCode} ${document.querySelector(".activeWebview").getTitle()}</a>`;
-    notify("The current webview was added to Bookmarks", 1100);
+    notify("The current webview was added to Bookmarks", 1100, '120px', `calc(100vh - 130px)`);
     localStorage.setItem("bookmarks", bookmarks);
 
 }
@@ -1907,22 +2010,36 @@ browsingHistory += "<p>"+url+"</p>";
 }
 
 function toggleMenu(){
+    if (!menuInTransition){
     if (!document.getElementById("menu")){
     let newMenu = document.createElement("div");
     newMenu.id="menu";
     newMenu.innerHTML = menuHTML;
     setTimeout(() => {
+        menuInTransition = true;
         newMenu.style.height="calc(100% - 300px)";
+        setTimeout(() => {
+            menuInTransition = false;
+        }, 1000);
     }, 1);
     document.body.prepend(newMenu);
     document.getElementById("toggleMenuBtn").innerHTML='<i class="fa-solid fa-square-caret-up"></i>';
     } else {
         setTimeout(() => {
+        menuInTransition = true;
         document.getElementById("menu").style.height="0px";
         document.getElementById("toggleMenuBtn").innerHTML='<i class="fa-solid fa-square-caret-down"></i>';
         setTimeout(() => {
         document.getElementById("menu").outerHTML = '';
-        }, 400);
+        menuInTransition = false;
+        }, 1000);
         }, 1);
     }
+    }
 }
+
+document.addEventListener("dragstart", (event) => {
+    if (event.target.tagName.toLowerCase() == "img"){
+        event.preventDefault();
+    }
+});
