@@ -123,6 +123,14 @@ body {
     background-color: var(--theme);
     overflow-x: hidden;
     overflow-y: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: column;
+}
+
+#sidebar div {
+    width: 100%;
 }
 
 #sidebar h1 {
@@ -297,9 +305,8 @@ transition: none;
 }
 
 #bar:focus {
-    border: 1px solid #0a7aff;
-    /* outline: 2px solid #d8eaff; */
-    height: 24px;
+    transition: 0.2s;
+    transform: scale(1.03);
 }
 
 #root_container {
@@ -423,6 +430,7 @@ margin:5px;
     color: gray;
 }
 
+
 #toggleSidebarBtn {
     position:absolute;
     background-color: transparent;
@@ -459,7 +467,7 @@ margin:5px;
     align-items: center;
     justify-content: left;
     flex-direction: column;
-    transition: 1s;
+    transition: 0.5s;
     overflow: hidden;
     background-image: linear-gradient(45deg, rgba(211, 211, 211, 0.185), rgba(165, 165, 165, 0.377));
     box-shadow: 2px 2px 2px lightgray;
@@ -477,10 +485,10 @@ margin:5px;
 
 #menu button {
     width: 98%;
-    background-color: rgba(156, 204, 212, 0.651);
+    background-color: rgba(242, 243, 244, 0.651);
     border: none;
     margin: 2px;
-    border-radius: 50px;
+    border-radius: 5px;
     padding: 3px;
     display: flex;
     align-items: center;
@@ -494,4 +502,10 @@ margin:5px;
 #menu hr {
     border: 1px outset gray;
     width: 100%;
+}
+
+#browserConsoleLog {
+    font-family: monospace;
+    word-wrap: break-word;
+    border: 2px outset gray;
 }
