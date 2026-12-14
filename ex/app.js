@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://search.brave.com/search?q=";
-let version = "1.2.12.12.3";
+let version = "1.2.12.12.4";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -80,28 +80,22 @@ let useragent = `Mozilla/5.0 (${userAgentPlatform}) AppleWebKit/537.36 (KHTML, l
 
 let whatsnew = `
 
- -- Redesigned active sidebar buttons. (IsaacIo33)
- -- Added a Run button below the Multi-line JS Runner. (IsaacIo33)
- -- Added an insert button below the Multi-line CSS inserter. (IsaacIo33)
- -- Now you can't drag Bookmark images to give the App a more native UI feel. (IsaacIo33)
- -- Now you can't select text on the Home page. (IsaacIo33)
- -- Redesigned what the address bar looks like when it is focused. (IsaacIo33)
- -- Fixed a small layout issue. (IsaacIo33)
- -- Redesigned the menu. (IsaacIo33)
- -- Added a reset button to Bookmarks in Records. (IsaacIo33)
- -- Fixed a bug where Developer Tools would display Unknown Security on the Home page. (IsaacIo33)
- -- Added new Content to the menu. (IsaacIo33)
- -- Added a new Keyboard Shortcut to toggle Settings. (IsaacIo33)
- -- Fixed a small issue with Toggling the Menu. (IsaacIo33)
- -- Moved the The current webview was added to Bookmarks popup. (IsaacIo33)
- -- Redesign the background of the home page. (IsaacIo33)
- -- Fixed a small issue with Mini Sidebar Browsers. (IsaacIo33)
- -- Now the Welcome page lists as about:welcome. (IsaacIo33)
- -- Changed the font on the Home page. (IsaacIo33)
- -- Fixed a Windows User Agent issue. (IsaacIo33)
- -- Made Pinned Tabs appear at the beginning of the Tab bar. (IsaacIo33)
- -- Changed how you use the Data Reset section in Settings. (IsaacIo33)
- -- Fixed a bug with Mini Sidebar Browsers. (IsaacIo33)
+ -- Now Mini Sidebar Browsers appear above the New Mini Sidebar Browser button. (IsaacIo33)
+ -- Updated the layout of content in Data Reset Settings. (IsaacIo33)
+ -- Fixed a bug where when you select to reset Note Data it resets Tab data instead. (IsaacIo33)
+ -- Changed the layout of the Sidebar. (IsaacIo33)
+ -- The Reading Mode button in the Sidebar is now hidden by default. (IsaacIo33)
+ -- The status of the Reading Mode button being visible is now saved between sessions. (IsaacIo33)
+ -- Fixed a small Issue. (IsaacIo33)
+ -- Added Select All and Deselect all buttons to Data Reset settings. (IsaacIo33)
+ -- Changed the color of menu buttons. (IsaacIo33)
+ -- Updated the Address bar focus style. (IsaacIo33)
+ -- Redesigned the Browser Session Console log. (IsaacIo33)
+ -- Fixed another small issue. (IsaacIo33)
+ -- You can now click Data URLs in Browsing History to open them. (IsaacIo33)
+ -- The Address Bar now has a transition when you focus it. (IsaacIo33)
+ -- Made the Menu transition quicker. (IsaacIo33)
+ -- Redesigned the webview scroll bar. (IsaacIo33)
  `;
 
 let menuInTransition = false;
@@ -218,18 +212,23 @@ newContainerEl.innerHTML=`
 
 
 <div id="sidebar">
+<div style="max-height:calc(100% - 50px); overflow:auto;">
 <h1 onclick="document.querySelector('.activeWebview').reload()" id="reloadBtn"><i class="fa-solid fa-rotate-right"></i></h1>
 <h1 onclick="document.querySelector('.activeWebview').loadURL(homepage)" class="hidden" id="homeBtn"><i class="fa-regular fa-house"></i></h1>
 <h1 onclick="document.querySelector('.activeWebview').goBack()" id="goBack" class="hidden"><i class="fa-solid fa-angle-left"></i></h1>
 <h1 onclick="document.querySelector('.activeWebview').goForward()" id="goForward" class="hidden"><i class="fa-solid fa-angle-right"></i></h1>
-<h1 onclick="toggleSettings();" id="settingsBtn"><i class="fa-solid fa-gear"></i></h1>
 <h1 onclick="document.querySelector('.activeWebview').print()" id="printOpenBtn" class="hidden"><i class="fa-solid fa-print"></i></h1>
-<h1 onclick="readingMode()" id="readOpenBtn"><i class="fa-solid fa-book-open"></i></h1>
+<h1 onclick="readingMode()" id="readOpenBtn" class="hidden"><i class="fa-solid fa-book-open"></i></h1>
 <h1 onclick="toggleDevTools()" id="devToolsOpenBtn"><i class="fa-solid fa-code"></i></h1>
 <h1 onclick="toggleHistory()" id="historyOpenBtn"><i class="fa-solid fa-database"></i></h1>
-<h1 onclick="window.location.reload()" id="updateBtn" class="hidden"><i class="fa-solid fa-cloud-arrow-down"></i></h1>
 <h1 onclick="toggleNewTabGroup()" id="newTabGroupBtn"><i class="fa-solid fa-screwdriver-wrench"></i></h1>
+<div id="miniSidebarBrowserBtnContainer"></div>
 <h1 onclick="newSidebarPage(document.querySelector('.activeWebview').getURL())"><i class="fa-regular fa-square-plus"></i></h1>
+</div>
+<div>
+<h1 onclick="window.location.reload()" id="updateBtn" class="hidden"><i class="fa-solid fa-cloud-arrow-down"></i></h1>
+<h1 onclick="toggleSettings();" id="settingsBtn"><i class="fa-solid fa-gear"></i></h1>
+</div>
 </div>
 
 
@@ -320,14 +319,20 @@ newContainerEl.innerHTML=`
 <fieldset>
 <legend><p>Data Reset</p></legend>
 
-<div style="text-align:left; width:60%; margin-left:20%;" id="dataResetCheckboxParent">
+<div id="dataResetCheckboxParent">
 <p>Select the options to reset:</p>
+<button onclick="for (let i = 0; i < this.parentElement.querySelectorAll('input').length; i++){ this.parentElement.querySelectorAll('input')[i].checked = true; }">Select All</button>
+<button onclick="for (let i = 0; i < this.parentElement.querySelectorAll('input').length; i++){ this.parentElement.querySelectorAll('input')[i].checked = false }">Deselect All</button>
+
+<div style="text-align:left; width:60%; margin-left:20%;">
 <span><input type="checkbox" name="data" checked>Settings and History</span><br>
 <span><input type="checkbox" name="sidebarPages">Mini Sidebar Browser</span><br>
 <span><input type="checkbox" checked name="tabs">Tab Data</span><br>
-<span><input type="checkbox" name="tabs">Note Data</span><br>
+<span><input type="checkbox" name="noteData">Note Data</span><br>
 <span><input type="checkbox" name="bookmarks">Bookmarks</span><br>
 <span><input type="checkbox" checked name="openLastOpenTabs">Tab Startup Data</span><br>
+<span><input type="checkbox" name="readOpenBtn">Reading Mode Button Data</span><br>
+</div>
 <button onclick="save('data-reset')">Reset</button>
 </div>
 </fieldset>
@@ -363,9 +368,9 @@ Open last opened Tabs
 <button onclick="showBottomTitle = !showBottomTitle">Toggle Title Previews</button><br>
 <hr>
 <button onclick="document.getElementById('historyOpenBtn').classList.toggle('hidden')">Toggle History Button</button><br>
-<button onclick="document.getElementById('readOpenBtn').classList.toggle('hidden')">Toggle Reading Mode Button</button><br>
 <button onclick="document.getElementById('printOpenBtn').classList.toggle('hidden')">Toggle Print Button</button><br>
 <button onclick="document.getElementById('devToolsOpenBtn').classList.toggle('hidden')">Toggle Developer Tools Button</button><br>
+<button onclick="document.getElementById('readOpenBtn').classList.toggle('hidden'); localStorage.setItem('readOpenBtn', !document.getElementById('readOpenBtn').classList.contains('hidden'))">Toggle Reading Mode Button</button><br>
 <hr>
 <button onclick="document.querySelector('.activeWebview').print()">Print current Page</button><br>
 <button onclick="setCurrentTabAsProtected()">Change current Tab to be Protected</button><br>
@@ -844,6 +849,9 @@ if (openLastOpenTabs){
     document.getElementById("openLastOpenTabsCheckBox").checked = true;
 }
 
+if (localStorage.getItem("readOpenBtn") == "true"){
+    document.getElementById("readOpenBtn").classList.remove("hidden");
+}
 
 
       const picker = document.querySelector('hex-color-picker');
@@ -1178,6 +1186,39 @@ function newTab(url, tabParent){
             }
         });
 
+let newNewStyle = document.createElement("style");
+newNewStyle.textContent = \`
+
+*::-webkit-scrollbar {
+    width: 10px;
+    border-radius: 0;
+    background-color: gray;
+    cursor: default;
+}
+
+*::-webkit-scrollbar-thumb {
+    background-color: lightgray;
+    border-radius: 5px;
+    cursor: default;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    cursor: grab;
+}
+
+*::-webkit-scrollbar-thumb:active {
+    cursor: grabbing;
+}
+
+*::-webkit-scrollbar-button {
+    background-color: lightgray;
+    color: gray;
+}
+
+\`;
+document.body.appendChild(newNewStyle);
+
+
         
             `);
             if (newWebview.getURL().toLowerCase().trim() == "https://isaacio33.github.io/auto-start-page/"){
@@ -1262,6 +1303,22 @@ function update(){
     }
     }).catch(err => console.error(err));
 
+    if (document.querySelector(".activeWebview").getURL().startsWith("http:")){
+        document.getElementById("httpStatusDevToolParagraph").innerText = "Insecure HTTP";
+    } else if (document.querySelector(".activeWebview").getURL().startsWith("https:")){
+        document.getElementById("httpStatusDevToolParagraph").innerText = "Secure HTTPS";
+    } else {
+        document.getElementById("httpStatusDevToolParagraph").innerText = "Unknown Security";
+    }
+
+	
+
+
+        if (toUpdate && document.querySelectorAll(".webview").length > 0 && document.querySelector(".activeWebview").getURL().startsWith("https://isaacio33.github.io/auto-start-page/addons.html?downloadUrl")){
+        let result = document.querySelector(".activeWebview").getURL().split("?downloadUrl=")[1];
+        document.querySelector(".activeWebview").loadURL(document.querySelector(".activeWebview").getURL().split("?downloadUrl=")[0]);
+        newSidebarPage(result);
+        }
 
 
 
@@ -1292,22 +1349,6 @@ function update(){
     document.getElementById("bookmarks").innerHTML = bookmarksToText;
     }
 
-    if (document.querySelector(".activeWebview").getURL().startsWith("http:")){
-        document.getElementById("httpStatusDevToolParagraph").innerText = "Insecure HTTP";
-    } else if (document.querySelector(".activeWebview").getURL().startsWith("https:")){
-        document.getElementById("httpStatusDevToolParagraph").innerText = "Secure HTTPS";
-    } else {
-        document.getElementById("httpStatusDevToolParagraph").innerText = "Unknown Security";
-    }
-
-	
-
-
-        if (toUpdate && document.querySelectorAll(".webview").length > 0 && document.querySelector(".activeWebview").getURL().startsWith("https://isaacio33.github.io/auto-start-page/addons.html?downloadUrl")){
-        let result = document.querySelector(".activeWebview").getURL().split("?downloadUrl=")[1];
-        document.querySelector(".activeWebview").loadURL(document.querySelector(".activeWebview").getURL().split("?downloadUrl=")[0]);
-        newSidebarPage(result);
-        }
 
 
 
@@ -1477,7 +1518,7 @@ function newSidebarPage(url){
         newSidebarPageEl.outerHTML = '';
         newWebviewEl.outerHTML = '';
     });
-    document.getElementById("sidebar").appendChild(newSidebarPageEl);
+    document.getElementById("miniSidebarBrowserBtnContainer").appendChild(newSidebarPageEl);
     document.getElementById("root_container").prepend(newWebviewEl);
 }
 
@@ -1614,9 +1655,7 @@ document.getElementById("historyText").addEventListener("contextmenu", (event) =
 
 document.getElementById("historyText").addEventListener("click", (event) => {
     if (event.target.tagName.toLowerCase() == "p" && event.target.id !== "historyText"){
-        if (event.target.innerText.startsWith("http")){
-            newTab(event.target.innerText);
-        } else if (event.target.innerText.startsWith("file://")){
+        if (event.target.innerText.startsWith("http") || event.target.innerText.startsWith("file://") || event.target.innerText.startsWith("data:")){
             newTab(event.target.innerText);
         } else if (!event.target.innerText.includes(" ") && event.target.innerText.split(".")[1] && event.target.innerText.split(".")[1] !== ''){
             newTab("http://"+event.target.innerText);
@@ -2020,7 +2059,7 @@ function toggleMenu(){
         newMenu.style.height="calc(100% - 300px)";
         setTimeout(() => {
             menuInTransition = false;
-        }, 1000);
+        }, 500);
     }, 1);
     document.body.prepend(newMenu);
     document.getElementById("toggleMenuBtn").innerHTML='<i class="fa-solid fa-square-caret-up"></i>';
@@ -2032,7 +2071,7 @@ function toggleMenu(){
         setTimeout(() => {
         document.getElementById("menu").outerHTML = '';
         menuInTransition = false;
-        }, 1000);
+        }, 500);
         }, 1);
     }
     }
