@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://search.brave.com/search?q=";
-let version = "1.2.12.12.4";
+let version = "1.2.12.13.4";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -80,22 +80,14 @@ let useragent = `Mozilla/5.0 (${userAgentPlatform}) AppleWebKit/537.36 (KHTML, l
 
 let whatsnew = `
 
- -- Now Mini Sidebar Browsers appear above the New Mini Sidebar Browser button. (IsaacIo33)
- -- Updated the layout of content in Data Reset Settings. (IsaacIo33)
- -- Fixed a bug where when you select to reset Note Data it resets Tab data instead. (IsaacIo33)
- -- Changed the layout of the Sidebar. (IsaacIo33)
- -- The Reading Mode button in the Sidebar is now hidden by default. (IsaacIo33)
- -- The status of the Reading Mode button being visible is now saved between sessions. (IsaacIo33)
- -- Fixed a small Issue. (IsaacIo33)
- -- Added Select All and Deselect all buttons to Data Reset settings. (IsaacIo33)
- -- Changed the color of menu buttons. (IsaacIo33)
- -- Updated the Address bar focus style. (IsaacIo33)
- -- Redesigned the Browser Session Console log. (IsaacIo33)
- -- Fixed another small issue. (IsaacIo33)
- -- You can now click Data URLs in Browsing History to open them. (IsaacIo33)
- -- The Address Bar now has a transition when you focus it. (IsaacIo33)
- -- Made the Menu transition quicker. (IsaacIo33)
- -- Redesigned the webview scroll bar. (IsaacIo33)
+ -- Renamed the "Toggle History Button" to "Toggle Records Button". (IsaacIo33)
+ -- Fixed a bug where you couldn't set 1 tab to be protected. (IsaacIo33)
+ -- Added more formatting options to Notes. (IsaacIo33)
+ -- Added LangTools which is a group of many built-in tools for language studying. (IsaacIo33)
+ -- Added a border on the left and right of Mini Tabs. (Tabs in Sidebar pages) (IsaacIo33)
+ -- Added a new option to Data Reset Settings. (IsaacIo33)
+ -- Changed the icon in the New tab button. (IsaacIo33)
+ -- Fixed a potential Speed issue. (IsaacIo33)
  `;
 
 let menuInTransition = false;
@@ -332,6 +324,7 @@ newContainerEl.innerHTML=`
 <span><input type="checkbox" name="bookmarks">Bookmarks</span><br>
 <span><input type="checkbox" checked name="openLastOpenTabs">Tab Startup Data</span><br>
 <span><input type="checkbox" name="readOpenBtn">Reading Mode Button Data</span><br>
+<span><input type="checkbox" name="soundChangeProcess">Sound Changes Data</span><br>
 </div>
 <button onclick="save('data-reset')">Reset</button>
 </div>
@@ -367,7 +360,7 @@ Open last opened Tabs
 <button onclick="document.getElementById('homeBtn').classList.toggle('hidden')">Toggle Home Button</button><br>
 <button onclick="showBottomTitle = !showBottomTitle">Toggle Title Previews</button><br>
 <hr>
-<button onclick="document.getElementById('historyOpenBtn').classList.toggle('hidden')">Toggle History Button</button><br>
+<button onclick="document.getElementById('historyOpenBtn').classList.toggle('hidden')">Toggle Records Button</button><br>
 <button onclick="document.getElementById('printOpenBtn').classList.toggle('hidden')">Toggle Print Button</button><br>
 <button onclick="document.getElementById('devToolsOpenBtn').classList.toggle('hidden')">Toggle Developer Tools Button</button><br>
 <button onclick="document.getElementById('readOpenBtn').classList.toggle('hidden'); localStorage.setItem('readOpenBtn', !document.getElementById('readOpenBtn').classList.contains('hidden'))">Toggle Reading Mode Button</button><br>
@@ -611,6 +604,10 @@ Open last opened Tabs
 <h1>Records</h1>
 
 <h3>Notes:</h3>
+<button onclick="document.execCommand('formatBlock', false, 'h1')">H1</button>
+<button onclick="document.execCommand('formatBlock', false, 'h2')">H2</button>
+<button onclick="document.execCommand('formatBlock', false, 'h3')">H3</button>
+<button onclick="document.execCommand('formatBlock', false, 'p')">P</button>
 <button onclick="document.execCommand('bold')"><i class="fa-solid fa-bold"></i></button>
 <button onclick="document.execCommand('italic')"><i class="fa-solid fa-italic"></i></button>
 <button onclick="document.execCommand('strikethrough')"><i class="fa-solid fa-strikethrough"></i></button>
@@ -673,6 +670,7 @@ Open last opened Tabs
 <div class="miniTab">New Tab in Group</div>
 <div class="miniTab">Find in Page</div>
 <div class="miniTab">Control</div>
+<div class="miniTab">LangTools</div>
 </div>
 
 
@@ -732,6 +730,111 @@ Match Case
 
 
 
+<div class="miniContent">
+
+<h3>LangTools:</h3>
+
+
+<fieldset>
+
+<legend>Swadesh List Finder</legend>
+
+<input placeholder="Enter Language name..." style="width:60%;">
+
+<button onclick="newTab('https://en.wiktionary.org/w/index.php?search=Appendix%3A'+this.parentElement.querySelector('input').value+'+Swadesh+list&title=Special:Search&ns0=1', 'LangTools')">Search</button>
+
+</fieldset>
+
+<br><br>
+
+<fieldset>
+
+<legend>Wikitionary Search</legend>
+
+<input placeholder="Enter Search terms..." style="width:60%;">
+
+<button onclick="newTab('https://en.wiktionary.org/w/index.php?search=%20'+this.parentElement.querySelector('input').value+'+&title=Special:Search&ns0=1', 'LangTools')">Search</button>
+
+</fieldset>
+
+<br><br>
+
+<fieldset>
+
+<legend>Sound Change(s) Applier:</legend>
+<input placeholder="Enter word"><br>
+<textarea placeholder="Enter Sound Changes (e.g. r > u or for r at the beginning it is *r > u or only the end: r* > u)" style="height:300px;" id="soundChangeProcess" oninput="localStorage.setItem('soundChangeProcess', this.value)"></textarea>
+<br>
+<button onclick="this.parentElement.querySelector('pre').innerText+=soundChangeProcess(this.parentElement.querySelector('input').value, this.parentElement.querySelector('textarea').value)+'\\n'">Apply</button>
+<br>
+<pre></pre>
+<button onclick="this.parentElement.querySelector('pre').innerText=''">Clear</button>
+
+</fieldset>
+
+<br><br>
+
+<fieldset>
+
+<legend>Google Translate redirect:</legend>
+<select>
+<option value="en">English</option>
+<option value="vi">Vietnamese</option>
+<option value="ka">Georgian</option>
+<option value="de">German</option>
+<option value="nl">Dutch</option>
+<option value="sr">Serbian</option>
+<option value="fr">French</option>
+<option value="hy">Armenian</option>
+<option value="el">Greek</option>
+<option value="sk">Slovak</option>
+<option value="ja">Japanese</option>
+<option value="ne">Nepali</option>
+<option value="cnh">Hakha Chin</option>
+<option value="zh-TW">Chinese (Traditional)</option>
+<option value="zh-CN">Chinese (Simple)</option>
+<option value="hi">Hindi</option>
+<option value="hu">Hungarian</option>
+<option value="ru">Russian</option>
+<option value="es">Spanish</option>
+<option value="bn">Bengali</option>
+<option value="mn">Mongolian</option>
+<option value="ar">Arabic</option>
+<option value="crh-Latn">Crimean Tatar (Latin)</option>
+</select>
+ -> 
+<select>
+<option value="vi">Vietnamese</option>
+<option value="ka">Georgian</option>
+<option value="de">German</option>
+<option value="nl">Dutch</option>
+<option value="en">English</option>
+<option value="sr">Serbian</option>
+<option value="fr">French</option>
+<option value="hy">Armenian</option>
+<option value="el">Greek</option>
+<option value="sk">Slovak</option>
+<option value="ja">Japanese</option>
+<option value="ne">Nepali</option>
+<option value="cnh">Hakha Chin</option>
+<option value="zh-TW">Chinese (Traditional)</option>
+<option value="zh-CN">Chinese (Simple)</option>
+<option value="hi">Hindi</option>
+<option value="hu">Hungarian</option>
+<option value="ru">Russian</option>
+<option value="es">Spanish</option>
+<option value="bn">Bengali</option>
+<option value="mn">Mongolian</option>
+<option value="ar">Arabic</option>
+<option value="crh-Latn">Crimean Tatar (Latin)</option>
+</select>
+<br>
+<button onclick="newTab('https://translate.google.com/?sl='+this.parentElement.querySelector('select').value+'&tl='+this.parentElement.querySelectorAll('select')[1].value+'&op=translate', 'LangTools')">Go!</button>
+
+</fieldset>
+
+</div>
+
 </div>
 
 
@@ -752,7 +855,7 @@ Match Case
 
 <div id="tabbar">
 <div id="tabContainer"></div>
-<div class="tab" style="font-size:1.4rem; width:40px; height:35px; margin-top:15px; margin-left:5px;" id="newTabBtn" onclick="newTab(homepage)"><p>+</p></div>
+<div class="tab" style="font-size:1.4rem; width:40px; height:35px; margin-top:15px; margin-left:5px;" id="newTabBtn" onclick="newTab(homepage)"><p><i class="fa-regular fa-square-plus"></i></p></div>
 
 <!-- <div style="width:24%;" id="extraTabMargin"></div> -->
 </div>
@@ -908,6 +1011,10 @@ setTimeout(() => {
 }, 500);
 }
 
+
+if (localStorage.getItem("soundChangeProcess")){
+    document.getElementById("soundChangeProcess").value = localStorage.getItem("soundChangeProcess");
+}
 
 }
 
@@ -1256,15 +1363,7 @@ function update(){
     // document.querySelector(".active span").innerHTML = document.querySelector(".activeWebview").getTitle().replaceAll(" ", "&nbsp;");
     // document.title = `${document.querySelector(".activeWebview").getTitle()} - AutoBrowser`;
 
-    if (document.activeElement !== addressBarEl && updateAddress){
-        if (document.querySelector(".activeWebview").getURL() !== "https://isaacio33.github.io/auto-start-page/" && document.querySelector(".activeWebview").getURL() !== `data:text/html;base64,${btoa(welcomePageCode)}` && addressBarEl.value !== document.querySelector(".activeWebview").getURL()){
-             addressBarEl.value = document.querySelector(".activeWebview").getURL();
-        }  else if (document.querySelector(".activeWebview").getURL() == "https://isaacio33.github.io/auto-start-page/") {
-            addressBarEl.value = "";
-        } else if (document.querySelector(".activeWebview").getURL() == `data:text/html;base64,${btoa(welcomePageCode)}`) {
-            addressBarEl.value = "about:welcome";
-        }
-    }
+
 
     
 
@@ -1933,6 +2032,16 @@ save('tabs');
 
 // signup(null, user.un, user.pw, false);
 
+    if (document.activeElement !== addressBarEl && updateAddress){
+        if (document.querySelector(".activeWebview").getURL() !== "https://isaacio33.github.io/auto-start-page/" && document.querySelector(".activeWebview").getURL() !== `data:text/html;base64,${btoa(welcomePageCode)}` && addressBarEl.value !== document.querySelector(".activeWebview").getURL()){
+             addressBarEl.value = document.querySelector(".activeWebview").getURL();
+        }  else if (document.querySelector(".activeWebview").getURL() == "https://isaacio33.github.io/auto-start-page/") {
+            addressBarEl.value = "";
+        } else if (document.querySelector(".activeWebview").getURL() == `data:text/html;base64,${btoa(welcomePageCode)}`) {
+            addressBarEl.value = "about:welcome";
+        }
+    }
+
 }
 
 
@@ -1950,7 +2059,7 @@ function setCurrentTabAsProtected(){
     let currentTabIndex;
     for (let i = 0; i < document.querySelectorAll(".tab").length; i++) {
         let element = document.querySelectorAll(".tab")[i];
-        if (element == document.querySelector(".active")){
+        if (element == document.querySelector(".active.tab")){
              currentTabIndex = i;
         }
     }
@@ -2082,3 +2191,18 @@ document.addEventListener("dragstart", (event) => {
         event.preventDefault();
     }
 });
+
+function soundChangeProcess(word, systemOfChanges){
+    systemOfChanges = systemOfChanges.replaceAll(" ", "");
+    word = `*${word}*`;
+    let lines = systemOfChanges.split("\n");
+    for (let i = 0; i < lines.length; i++) {
+        let element = lines[i];
+        if (element == ""){ continue; }
+            word = word.replaceAll(element.split(">")[0], element.split(">")[1]);
+
+    }
+    // word = newWord.join("");
+    word = word.replaceAll("*", "");
+    return word;
+}
