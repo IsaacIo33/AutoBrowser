@@ -419,8 +419,8 @@ Sound Changes Data=Musinjano Kankinjano Iakars;
 Custom RGB/HEX Color=Fåb TNA/HEX miu;
 Match Case=Maksi Vinja;
 Choose Language for AutoBrowser:=Zèlk Krod̦o ko Švieše Auto:;
-Paste Site content to Notes=Paste Site content to Notes;
-Language Data=Language Data;
+Paste Site content to Notes=Saksa Feizon Meta Myse ko Keponèn;
+Language Data=Krod̦ono Iakars;
 `,
 ];
 
