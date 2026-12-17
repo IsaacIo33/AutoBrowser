@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://search.brave.com/search?q=";
-let version = "1.2.12.13.4";
+let version = "1.2.12.13.5";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -30,6 +30,7 @@ let menuHTML = `
 <button onclick="toggleHistory(); document.getElementById('history').querySelectorAll('.miniTab')[1].click()">Bookmarks</button>
 <hr>
 <button onclick="addNewBookmark()">Bookmark this page</button>
+<button onclick="document.querySelector('.activeWebview').print()"><span>Print this page</span> <span>Control+P</span></button>
 <button onclick="readingMode()">Toggle Reading Mode</button>
 <hr>
 <button onclick="toggleSettings()"><span>Settings</span> <span>Control+comma</span></button>
@@ -78,16 +79,21 @@ if (userAgentPlatform.includes("Win")){
 let useragent = `Mozilla/5.0 (${userAgentPlatform}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 AutoBrowser/${version} Safari/537.36`;
 
 
+
 let whatsnew = `
 
- -- Renamed the "Toggle History Button" to "Toggle Records Button". (IsaacIo33)
- -- Fixed a bug where you couldn't set 1 tab to be protected. (IsaacIo33)
- -- Added more formatting options to Notes. (IsaacIo33)
- -- Added LangTools which is a group of many built-in tools for language studying. (IsaacIo33)
- -- Added a border on the left and right of Mini Tabs. (Tabs in Sidebar pages) (IsaacIo33)
- -- Added a new option to Data Reset Settings. (IsaacIo33)
- -- Changed the icon in the New tab button. (IsaacIo33)
- -- Fixed a potential Speed issue. (IsaacIo33)
+ -- Sound Changes applier now supports special characters. (IsaacIo33)
+ -- Cleaned up Code. (IsaacIo33)
+ -- Fixed some bugs with the Windows Version. (IsaacIo33)
+ -- Fixed a Speed issue. (IsaacIo33)
+ -- Sidebar Buttons now have transitions. (IsaacIo33)
+ -- Redesigned active sidebar pages. (IsaacIo33)
+ -- Added a Print button to the menu. (IsaacIo33)
+ -- Added Multi-language support for English and Vietnamese. (IsaacIo33)
+ -- Added support for the Dellan language. (Vikenait Productions)
+ -- Added a Control+P shortcut for printing the active webview. (IsaacIo33)
+ -- Fixed a Speed issue on Devices with less then 8 GB of RAM. (IsaacIo33)
+ -- Added a paste website content to notes Feature. (IsaacIo33)
  `;
 
 let menuInTransition = false;
@@ -122,9 +128,6 @@ function save(toSave){
 
    }
     } else if (toSave == "data"){
-            let cookie = localStorage.getItem("data");
-    let sCookie = cookie.split("%%%");
-
     if (localStorage.getItem("data") !== `${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}%%%${homepage}%%%${searchURL}%%%${lastClosedTab}%%%${browsingHistory}%%%${incognito}%%%${showBottomTitle}`){
     localStorage.setItem("data", `${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}%%%${homepage}%%%${searchURL}%%%${lastClosedTab}%%%${browsingHistory}%%%${incognito}%%%${showBottomTitle}`);
     }
@@ -156,6 +159,289 @@ function save(toSave){
         window.location.reload();
     }
 }
+
+
+let languages = [
+`
+
+`,
+`
+Customize=Tùy chỉnh;
+Config=cấu hình;
+Data=Dữ liệu;
+Startup=Bắt đầu;
+Tabs/Sidebar=bật/tắt;
+Help=giúp đỡ;
+Theme Color:=Màu chủ đề;
+Website Customize Settings:=Tùy chỉnh cài đặt trang web;
+Reset=sắp chữ lại;
+Grayscale=thang độ xám;
+Mobile Mode=Chế độ di động;
+Search Engine:=Công cụ tìm kiếm;
+Homepage: (Include https://)=Trang chủ (bao gồm https://);
+Custom Search Engine: (Include https://)=Công cụ tìm kiếm tùy chỉnh: (Bao gồm https://);
+Select the options to reset:=Chọn các tùy chọn để đặt lại;
+Select All=Chọn tất cả;
+Deselect All=Đặt tất cả thành chưa chọn;
+Settings and History=Cài đặt và Lịch sử;
+Mini Sidebar Browser=Trình duyệt thanh bên thu nhỏ;
+Tab Data=Dữ liệu tab;
+Note Data=ghi chú Dữ liệu;
+Bookmarks=Dấu trang;
+On Startup=Khi Khởi động;
+Tabs and Sidebar:=Các Tab và Thanh bên:;
+Restore last closed tab=Khôi phục tab đã đóng gần nhất;
+Toggle Home Button=Bật/Tắt nút Trang chủ;
+Toggle Title Previews=Bật/Tắt xem trước tiêu đề;
+Toggle Records Button=Bật/Tắt nút Bản ghi;
+Toggle Print Button=Bật/Tắt nút In;
+Toggle Developer Tools Button=Bật/Tắt nút Công cụ dành cho nhà phát triển;
+Toggle Reading Mode Button=Nút chuyển đổi chế độ đọc;
+Print current tab=In tab hiện tại;
+Change current Tab to be Protected=Thay đổi tab hiện tại thành tab được bảo vệ;
+Change all Tabs to be Protected=Thay đổi tất cả các tab thành tab được bảo vệ;
+Pin current Tab=Ghim tab hiện tại;
+Unpin current Tab=Bỏ ghim tab hiện tại;
+Close all Tabs=Đóng tất cả các tab;
+Print current Page=In trang hiện tại;
+About:=Về;
+Releases=Phát hành;
+Website=Trang web;
+Whats New=Có gì mới?;
+Credits=Lời cảm ơn;
+Repo=Mã nguồn;
+Addons=các tính năng bổ sung;
+Check for Updates=Kiểm tra cập nhật;
+Support:=Ủng hộ:;
+Wiki=Wiki;
+Announcements=Thông báo;
+Developer Tools=Công cụ dành cho nhà phát triển;
+Standard=Tiêu chuẩn;
+Console=Bảng điều khiển;
+Code=Mã;
+Security=Bảo mật;
+Full Browser Session Console log:=Nhật ký phiên duyệt web đầy đủ:;
+Clear=Xóa;
+Standard Chrome Developer tools=Công cụ dành cho nhà phát triển Chrome tiêu chuẩn;
+View Page Source Code=Xem mã nguồn trang;
+Reload ignoring Cache=Tải lại bỏ qua bộ nhớ cache;
+Multi-line JavaScript runner: (Runs on active webview)=Trình chạy JavaScript nhiều dòng: (Chạy trên webview đang hoạt động);
+Multi-line CSS inserter: (Runs on active webview)=Trình chèn CSS nhiều dòng: (Chạy trên webview đang hoạt động);
+Run=Chạy;
+Insert=Chèn;
+Set User Agent to Default=Đặt User Agent về Mặc định;
+Set User Agent to Rendering Engine version=Đặt User Agent thành phiên bản Render Engine;
+Set User Agent to Firefox=Đặt User Agent thành Firefox;
+Set User Agent to IE=Đặt User Agent thành IE;
+Set User Agent to Netscape=Đặt User Agent thành Netscape;
+Set User Agent to Netscape 4.79=Đặt User Agent thành Netscape 4.79;
+Custom User Agent:=User Agent tùy chỉnh:;
+Set User Agent to Default=Đặt User Agent về Mặc định;
+Website Security Status=Trạng thái bảo mật trang web;
+Secure=Chắc chắn;
+Data Reset=Khôi phục dữ liệu;
+Records=Bản ghi;
+History:=Lịch sử:;
+Clear History=Xóa lịch sử;
+Bookmarks:=Dấu trang:;
+Clear Bookmarks=Xóa dấu trang;
+Notes:=Ghi chú:;
+Tabs:=Tab:;
+New Tab in Tab Group:=Mở tab mới trong nhóm tab:;
+Recently used Tab Group Names:=Tên nhóm tab đã dùng gần đây:;
+Find in Page:=Tìm trong trang:;
+Add=Thêm;
+Find=Tìm;
+Stop=Dừng;
+Control:=Điều khiển:;
+Volume Control:=Điều khiển âm lượng:;
+Zoom Control:=Điều khiển thu phóng:;
+Swadesh List Finder=Công cụ tìm kiếm danh sách Swadesh;
+Search=Tìm kiếm;
+Wikitionary Search=Tìm kiếm Wikitionary;
+Apply=Áp dụng;
+Sound Change(s) Applier:=Bộ áp dụng thay đổi âm thanh;
+Google Translate redirect:=Chuyển hướng Google Translate:;
+Go!=Đi!;
+New Tab in Group=Tab mới trong nhóm;
+Find in Page=Tìm trong Trang;
+Control=Điều khiển;
+Enter JavaScript code...=Nhập mã JavaScript...;
+Enter CSS code...=Nhập mã CSS...;
+Enter User Agent=Nhập thông tin tác nhân người dùng (User Agent);
+Website Security Status=Trạng thái bảo mật trang web;
+Insecure=Không an toàn;
+Unknown Security=Bảo mật không xác định;
+Incognito=Chế độ ẩn danh;
+Search Tabs...=Tìm kiếm trên các tab...;
+Enter Tab Group name=Nhập tên nhóm tab;
+Search in page=Tìm kiếm trên trang;
+Enter Language name...=Nhập tên ngôn ngữ...;
+Enter Search terms...=Nhập từ khóa tìm kiếm...;
+Enter word=Nhập từ;
+Incognito Status updated=Trạng thái ẩn danh đã được cập nhật;
+History=Lịch sử;
+Notes=Ghi chú;
+Tabs=Tab;
+Open last opened Tabs=Mở các tab đã mở gần đây nhất;
+Tab Startup Data=Dữ liệu khởi động tab;
+Reading Mode Button Data=Dữ liệu nút Chế độ đọc;
+Sound Changes Data=Dữ liệu thay đổi âm thanh;
+Custom RGB/HEX Color=Màu RGB/HEX tùy chỉnh;
+Match Case=Hộp diêm;
+Choose Language for AutoBrowser:=Chọn ngôn ngữ cho AutoBrowser:;
+Paste Site content to Notes=Dán nội dung trang web vào Ghi chú;
+Language Data=Dữ liệu ngôn ngữ;
+`,
+`
+
+Customize=Kustomizi;
+Config=Kankar;
+Data=Iakars;
+Startup=Èks zin;
+Tabs/Sidebar=Tabèn/Ilibar;
+Help=Dani;
+Theme Color:=Fåb Melks;
+Website Customize Settings:=Kanksen Kustomizi Vebsit;
+Reset=Qazins;
+Grayscale=Megek-Šacni;
+Mobile Mode=Zèks Mobil;
+Search Engine:=Verkek Fìntie Meta;
+Homepage: (Include https://)=Vebsit Makax: (Maks https://);
+Custom Search Engine: (Include https://)=Verkek Fìntie Meta: (Maks https://);
+Select the options to reset:=Zèlk rakalanèn ko qazins o;
+Select All=Zèlk Atse;
+Deselect All=Ku Zèlk Atse;
+Settings and History=Kanksen ma Hakug;
+Mini Sidebar Browser=Ilibaron Šviešika;
+Tab Data=Tabènon Iakars;
+Note Data=Derkènon Iakars;
+Bookmarks=Datkono Tabèn;
+On Startup=Èks Zin;
+Tabs and Sidebar:=Tabèn ma Ilibar:;
+Restore last closed tab=Qazarit et farsi kniès o tab;
+Toggle Home Button=Soklo Makano Sfer;
+Toggle Title Previews=Soklo Xainjano Pgiviunja;
+Toggle Records Button=Soklo Sfer Keponèn;
+Toggle Print Button=Soklo Sfer Rå Tiksi;
+Toggle Developer Tools Button=Soklo Sfer Ruson Qaritie Meta Kulonja;
+Toggle Reading Mode Button=Soklo Sfer Zèks Busk;
+Print current tab=Rå tiksi tab min;
+Change current Tab to be Protected=Kanks Spuluq Tab Min;
+Change all Tabs to be Protected=Kanks Spuluq Attab;
+Pin current Tab=Kepo Tab Min;
+Unpin current Tab=Ku Kepo Tab Min;
+Close all Tabs=Farsi Attab;
+Print current Page=Prints Feiz Meta Min;
+About:=Nos O;
+Releases=Et Sever Senja;
+Website=Vebsit;
+Whats New=Ra Navi;
+Credits=Dakèn;
+Repo=Reposoteri;
+Addons=Amsienja;
+Check for Updates=Fork Senja Navi;
+Support:=Kevsvi:;
+Wiki=Viki;
+Announcements=Skålăianja;
+Developer Tools=Kulonja Rus Qaritie Meta;
+Standard=Simaluqo;
+Console=Keponoba;
+Code=Hatmi;
+Security=D̦eftina;
+Full Browser Session Console log:=Keponoba Als Šviešeno Rakis:;
+Clear=Fiut;
+Standard Chrome Developer tools=Šviešeno Chrome Ruson Qaritie Meta Kulonja Simaluqo;
+View Page Source Code=Ceg Feizon Meta Hatmi Oki;
+Reload ignoring Cache=Qazins ka Eklisi Keaš;
+Multi-line JavaScript runner: (Runs on active webview)=Se Anisie JavaScript i ams ala zin Mil: (Ek Anis s̑ŏ Vebviu Min);
+Multi-line CSS inserter: (Runs on active webview)=Se Platie mi CSS i ams ala zin Mil: (Ek Anis s̑ŏ Vebviu Min);
+Run=Anis;
+Insert=Plat ko mi;
+Set User Agent to Default=Syf Simaluqo Ruson Zènie Useragent;
+Set User Agent to Rendering Engine version=Đặt User Agent thành phiên bản Render Engine;
+Set User Agent to Firefox=Syf Verkekon Skri Meta Ruson Zènie Useragent;
+Set User Agent to IE=Syf IE Ruson Zènie Useragent;
+Set User Agent to Netscape=Syf Netscape Ruson Zènie Useragent;
+Set User Agent to Netscape 4.79=Syf Netscape 4.79 Ruson Zènie Useragent;
+Custom User Agent:=Useragent Miu:;
+Set User Agent to Default=Syf Simaluqo Ruson Zènie Useragent;
+Website Security Status=Vebsiton Zekis D̦eftina;
+Secure=Spuluq;
+Data Reset=Qazins Iakars;
+Records=Keponèn;
+History:=Hakug:;
+Clear History=Fiut Hakug;
+Bookmarks:=Datkono Tabèn:;
+Clear Bookmarks=Fiut Datkono Tabèn;
+Notes:=Keponèn:;
+Tabs:=Tabèn:;
+New Tab in Tab Group:=Tab Navi ko mi Tabon Xaxvi:;
+Recently used Tab Group Names:=Tabènon Xaxvinjano Èksxè Xainja:;
+Find in Page:=Zux mi Feiz Meta:;
+Add=Amsit;
+Find=Zux;
+Stop=Ton;
+Control:=Kau:;
+Volume Control:=Musinano Kauia:;
+Zoom Control:=Zuminano Kauia:;
+Swadesh List Finder=Se Zuxie Corvo Swadesh;
+Search=Fìnt;
+Wikitionary Search=Fìnt s̑ŏ Wiktionary.;
+Apply=Plots;
+Sound Change(s) Applier:=Se Plotsie Kanki Musina:;
+Google Translate redirect:=Sas ko verkek Transletie Google Meta:;
+Go!=Kè!;
+New Tab in Group=Tab Navi ko mi Xaxvi;
+Find in Page=Zux mi Feiz Meta;
+Control=Kau;
+Enter JavaScript code...=Kèb Hatmi JavaScript...;
+Enter CSS code...=Kèb Hatmi CSS...;
+Enter User Agent=Kèb Useragent;
+Website Security Status=Vebsiton Zekis D̦eftina;
+Insecure=Spuluq kai;
+Unknown Security=Mìntu D̦eftina;
+Incognito=Fins;
+Search Tabs...=Fìnt tabèn...;
+Enter Tab Group name=Kèb Tabènon Xaxvino Xai;
+Search in page=Fìnt s̑ŏ Feiz Meta;
+Enter Language name...=Kèb Krod̦ono Xai...;
+Enter Search terms...=Kèn Zuxaiano Sovèn...;
+Enter word=Kèb sov;
+Incognito Status updated=Et Amsit Naviienja ko Finsinano Zekis;
+History=Hakug;
+Notes=Keponèn;
+Tabs=Tabèn;
+Open last opened Tabs=Fona et Fona Kniès Tabèn;
+Tab Startup Data=Tabon Iakars Èks Zin;
+Reading Mode Button Data=Sferon Zèks Busk Iakars;
+Sound Changes Data=Musinjano Kankinjano Iakars;
+Custom RGB/HEX Color=Fåb TNA/HEX miu;
+Match Case=Maksi Vinja;
+Choose Language for AutoBrowser:=Zèlk Krod̦o ko Švieše Auto:;
+Paste Site content to Notes=Saksa Feizon Meta Myse ko Keponèn;
+Language Data=Krod̦ono Iakars;
+`,
+];
+
+let currentLanguage = 0;
+
+if (localStorage.getItem("currentLanguage")){
+	if (localStorage.getItem("currentLanguage") !== "0"){
+	currentLanguage = Number(localStorage.getItem("currentLanguage"));
+	} else {
+	currentLanguage = 0;
+	}
+}
+
+function getLanguageContent(text){
+if (currentLanguage == 0){ return text; }
+if (languages[currentLanguage].split("\n"+text+"=") && languages[currentLanguage].split("\n"+text+"=")[1]){
+	return languages[currentLanguage].split("\n"+text+"=")[1].split(";")[0];
+}
+}
+
+
 
 
 
@@ -248,7 +534,7 @@ newContainerEl.innerHTML=`
 <button onclick="document.querySelector('hex-color-picker').color='#74b7e3'; document.documentElement.style.setProperty('--theme', '#74b7e3')">Reset</button>
 
 <br>
-<span>Custom RGB/HEX Color: </span><input onchange="document.documentElement.style.setProperty('--theme', this.value);" type="color">
+<span>${getLanguageContent("Custom RGB/HEX Color")}: </span><input onchange="document.documentElement.style.setProperty('--theme', this.value);" type="color">
 
 </fieldset>
 
@@ -325,6 +611,7 @@ newContainerEl.innerHTML=`
 <span><input type="checkbox" checked name="openLastOpenTabs">Tab Startup Data</span><br>
 <span><input type="checkbox" name="readOpenBtn">Reading Mode Button Data</span><br>
 <span><input type="checkbox" name="soundChangeProcess">Sound Changes Data</span><br>
+<span><input type="checkbox" name="currentLanguage">Language Data</span><br>
 </div>
 <button onclick="save('data-reset')">Reset</button>
 </div>
@@ -341,7 +628,7 @@ newContainerEl.innerHTML=`
 <legend><p>On Startup</p></legend>
 <span>
 <input type="checkbox" onclick="openLastOpenTabs = this.checked; localStorage.setItem('openLastOpenTabs', this.checked)" id="openLastOpenTabsCheckBox">
-Open last opened Tabs
+${getLanguageContent("Open last opened Tabs")}
 </span>
 </fieldset>
 
@@ -535,7 +822,7 @@ Open last opened Tabs
 <br>
 
 
-<p>Website Security Status: <span id="httpStatusDevToolParagraph"></span></p>
+<p>${getLanguageContent("Website Security Status")}: <span id="httpStatusDevToolParagraph"></span></p>
 
 
 
@@ -571,7 +858,7 @@ Open last opened Tabs
 
 
 <h2>History:</h2>
-<input type="checkbox" onchange="incognito = this.checked; notify('Incognito Status updated: '+incognito, 500, false, false, true)"><span>Incognito</span><br>
+<input type="checkbox" onchange="incognito = this.checked; notify(getLanguageContent('Incognito Status updated')+': '+incognito, 500, false, false, true)"><span>Incognito</span><br>
 <button onclick="browsingHistory = ''">Clear History</button>
 <p id="historyText"></p>
 
@@ -618,7 +905,7 @@ Open last opened Tabs
 <button onclick="document.execCommand('unlink')"><i class="fa-solid fa-link-slash"></i></button>
 <button onclick="document.execCommand('removeFormat')"><i class="fa-solid fa-text-slash"></i></button>
 <div contenteditable="true" oninput="localStorage.setItem('noteData', this.innerHTML)" style="resize:vertical;" id="noteDiv">${localStorage.getItem("noteData")}</div>
-
+<button onclick="snapSiteToNotes()">Paste Site content to Notes</button>
 
 
 </div>
@@ -697,7 +984,7 @@ Open last opened Tabs
 <button onclick="document.querySelector('.activeWebview').stopFindInPage('clearSelection')">Stop</button>
 <br>
 <input type="checkbox">
-Match Case
+${getLanguageContent("Match Case")}
 </div>
 
 </div>
@@ -765,10 +1052,10 @@ Match Case
 <input placeholder="Enter word"><br>
 <textarea placeholder="Enter Sound Changes (e.g. r > u or for r at the beginning it is *r > u or only the end: r* > u)" style="height:300px;" id="soundChangeProcess" oninput="localStorage.setItem('soundChangeProcess', this.value)"></textarea>
 <br>
-<button onclick="this.parentElement.querySelector('pre').innerText+=soundChangeProcess(this.parentElement.querySelector('input').value, this.parentElement.querySelector('textarea').value)+'\\n'">Apply</button>
+<button onclick="this.parentElement.querySelector('pre').innerHTML+=soundChangeProcess(this.parentElement.querySelector('input').value, this.parentElement.querySelector('textarea').value)+'\\n'">Apply</button>
 <br>
 <pre></pre>
-<button onclick="this.parentElement.querySelector('pre').innerText=''">Clear</button>
+<button onclick="this.parentElement.querySelector('pre').innerHTML=''">Clear</button>
 
 </fieldset>
 
@@ -833,6 +1120,17 @@ Match Case
 
 </fieldset>
 
+
+<br><br>
+<fieldset>
+<legend>Choose Language for AutoBrowser:</legend>
+<select onchange="localStorage.setItem('currentLanguage', this.value); window.location.reload()" id="languageSelector">
+<option value="0">English</option>
+<option value="1">Tiếng Việt</option>
+<option value="2">Кродо Бахмут</option>
+</select>
+</fieldset>
+
 </div>
 
 </div>
@@ -868,9 +1166,19 @@ Match Case
 
 </div>
 `;
+
+if (currentLanguage > 0){
+for (let i = 0; i < languages[currentLanguage].split("\n").length; i++){
+	let element = languages[currentLanguage].split("\n")[i];
+	if (!element.split("=")[1]){ continue; }
+	newContainerEl.innerHTML = newContainerEl.innerHTML.replaceAll(">"+element.split("=")[0]+"<", ">"+element.split("=")[1].split(";")[0]+"<").replaceAll("'"+element.split("=")[0]+"'", "'"+element.split("=")[1].split(";")[0]+"'").replaceAll("\""+element.split("=")[0]+"\"", "\""+element.split("=")[1].split(";")[0]+"\"");
+}
+}
+
 newContainerEl.id = "root_container";
 document.body.appendChild(newContainerEl);
 // newSidebarPage("https://wikipedia.org/");
+
 
 
 
@@ -922,7 +1230,9 @@ if (!localStorage.getItem("sidebarPages")){
     let urls = localStorage.getItem("sidebarPages").split("%%%");
     for (let i = 0; i < urls.length; i++) {
         let element = urls[i];
+		setTimeout(() => {
         newSidebarPage(element);
+		}, 500);
     }
 }
 
@@ -940,6 +1250,7 @@ startup();
 
 function postStartup(){
 
+document.getElementById("languageSelector").value = currentLanguage;
 
 // if (user.un && user.pw){
 //     closeAllTabs(true);
@@ -1469,10 +1780,9 @@ setInterval(update, updateTime);
 
 function often(){
     save('data');
-    save('miniSidebarBrowsers');
 }
 
-setInterval(often, 1200);
+setInterval(often, 1000+updateTime);
 
 
 
@@ -1597,28 +1907,34 @@ function newSidebarPage(url){
         newSidebarPageEl.querySelector("img").addEventListener("error", () => {
             newSidebarPageEl.querySelector("img").src='https://cdn.pixabay.com/photo/2013/04/01/08/26/browser-98386_1280.png'
         });
+		save('miniSidebarBrowsers');
     });
     newWebviewEl.querySelector("webview").addEventListener("did-navigate", (event) => {
         if (newWebviewEl.querySelector("input") !== document.activeElement){
         newWebviewEl.querySelector("input").value = event.url;
+		save('miniSidebarBrowsers');
         }
     });
     newWebviewEl.querySelector("webview").addEventListener("dom-ready", (event) => {
         if (newWebviewEl.querySelector("webview").getURL() == "https://isaacio33.github.io/auto-start-page/"){
         runHomePageJS(newWebviewEl.querySelector("webview"));
+		save('miniSidebarBrowsers');
         }
     });
     newWebviewEl.querySelector("input").addEventListener("keydown", (event) => {
         if (event.key == "Enter"){
             newWebviewEl.querySelector("webview").loadURL(newWebviewEl.querySelector("input").value);
+			save('miniSidebarBrowsers');
         }
     });
     newSidebarPageEl.addEventListener("contextmenu", () => {
         newSidebarPageEl.outerHTML = '';
         newWebviewEl.outerHTML = '';
+		save('miniSidebarBrowsers');
     });
     document.getElementById("miniSidebarBrowserBtnContainer").appendChild(newSidebarPageEl);
     document.getElementById("root_container").prepend(newWebviewEl);
+	save('miniSidebarBrowsers');
 }
 
 
@@ -1808,6 +2124,9 @@ document.addEventListener("keydown", (event) => {
     } else if (event.key == "," && event.ctrlKey){
         event.preventDefault();
         toggleSettings();
+    } else if (event.key == "p" && event.ctrlKey){
+        event.preventDefault();
+        document.querySelector(".activeWebview").print();
     }
 
 
@@ -1829,24 +2148,27 @@ xhr.onload = function() {
   if (xhr.status >= 200 && xhr.status < 300) {
     // Parse the string response into JSON
     const data = xhr.responseText;
+    let alertMessage;
 let versionOnline = data.split('version = "')[1].split('"')[0];
 let localVersion = Number(version.replaceAll(".", ""));
 let parsedOnlineVersion = Number(versionOnline.replaceAll(".", ""));;
 if (localVersion < parsedOnlineVersion){
 document.getElementById("updateBtn").classList.remove("hidden");
-if (!doNotShow){
-alert("Your version is out of date click the cloud arrow down button to update!");
-}
+
+alertMessage = "Your version is out of date click the cloud arrow down button to update!";
 } else if (localVersion > parsedOnlineVersion){
 document.getElementById("updateBtn").classList.remove("hidden");
-if (!doNotShow){
-alert("Your version is unreleased or modified click the cloud arrow down button to refresh!");
-}
+alertMessage = "Your version is unreleased or modified click the cloud arrow down button to refresh!";
 } else {
-if (!doNotShow){ 
-alert("The version you are using is the latest version.");
+
+alertMessage = "The version you are using is the latest version.";
+
 }
+
+if (!doNotShow){
+alert(alertMessage);
 }
+
   } else {
     console.error('Server returned an error:', xhr.status);
   }
@@ -1933,12 +2255,12 @@ let newWebview = document.querySelectorAll(".webview")[ce.id];
     if (!ce.pinned){
     newTabAlignmentContainerEl.innerHTML=`<span>${ce.title}</span>`;
     if (newWebview == document.querySelector(".activeWebview")){
-    document.getElementById("pinCurrentTabButton").innerText = "Pin current Tab";
+    document.getElementById("pinCurrentTabButton").innerText = getLanguageContent("Pin current Tab");
     }
     } else {
         newTabEl.style.width="40px";
     if (newWebview == document.querySelector(".activeWebview")){
-    document.getElementById("pinCurrentTabButton").innerText = "Unpin current Tab";
+    document.getElementById("pinCurrentTabButton").innerText = getLanguageContent("Unpin current Tab");
     }
     newTabEl.classList.add("pinned");
     }
@@ -2205,4 +2527,14 @@ function soundChangeProcess(word, systemOfChanges){
     // word = newWord.join("");
     word = word.replaceAll("*", "");
     return word;
+}
+
+
+function snapSiteToNotes(){
+    document.querySelector(".activeWebview").executeJavaScript(`document.body.innerHTML`).then(result => {
+        if (result){
+			document.getElementById("noteDiv").innerHTML+=`${result}`;
+			localStorage.setItem("noteData", document.getElementById("noteDiv").innerHTML);
+        }
+    }).catch(err => console.error(err));
 }
