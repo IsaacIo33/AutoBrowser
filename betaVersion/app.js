@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://search.brave.com/search?q=";
-let version = "1.2.12.13.5";
+let version = "1.2.12.14.5";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -38,6 +38,8 @@ let menuHTML = `
 <button onclick="newTab('view-source:'+document.querySelector('.activeWebview').getURL())"><span>View Page Source</span> <span>Control+U</span></button>
 <button onclick="document.querySelector('.activeWebview').openDevTools()"><span>Inspect</span> <span>${inspectShortcut}</span></button>
 `;
+
+
 
 
 let defaultBookmarks = `
@@ -82,18 +84,11 @@ let useragent = `Mozilla/5.0 (${userAgentPlatform}) AppleWebKit/537.36 (KHTML, l
 
 let whatsnew = `
 
- -- Sound Changes applier now supports special characters. (IsaacIo33)
- -- Cleaned up Code. (IsaacIo33)
- -- Fixed some bugs with the Windows Version. (IsaacIo33)
- -- Fixed a Speed issue. (IsaacIo33)
- -- Sidebar Buttons now have transitions. (IsaacIo33)
- -- Redesigned active sidebar pages. (IsaacIo33)
- -- Added a Print button to the menu. (IsaacIo33)
- -- Added Multi-language support for English and Vietnamese. (IsaacIo33)
- -- Added support for the Dellan language. (Vikenait Productions)
- -- Added a Control+P shortcut for printing the active webview. (IsaacIo33)
- -- Fixed a Speed issue on Devices with less then 8 GB of RAM. (IsaacIo33)
- -- Added a paste website content to notes Feature. (IsaacIo33)
+ -- Translated popups to more languages. (IsaacIo33)
+ -- Translated the menu to more languages. (IsaacIo33)
+ -- Fixed a small Issue. (IsaacIo33)
+ -- Fixed a speed Issue. (IsaacIo33)
+ -- Added Local File support in  Website Security Status. (IsaacIo33)
  `;
 
 let menuInTransition = false;
@@ -107,6 +102,7 @@ let credits = `
 <li>vikenaitProductions - Maintainer - https://github.com/vikenaitProductions/</li>
 </ul>
 `;
+
 
 
 function save(toSave){
@@ -292,6 +288,17 @@ Match Case=Hộp diêm;
 Choose Language for AutoBrowser:=Chọn ngôn ngữ cho AutoBrowser:;
 Paste Site content to Notes=Dán nội dung trang web vào Ghi chú;
 Language Data=Dữ liệu ngôn ngữ;
+The current webview was added to Bookmarks=Trang web hiện tại đã được thêm vào mục Dấu trang.;
+New Tab=Mở tab mới;
+Reopen closed tab=Mở lại tab đã đóng;
+History=Lịch sử;
+Bookmarks=Dấu trang;
+Bookmark this page=Đánh dấu trang này;
+Print this page=In trang này;
+Toggle Reading Mode=Bật/Tắt chế độ đọc;
+Settings=Cài đặt;
+View Page Source=Xem mã nguồn trang;
+Inspect=Kiểm tra;
 `,
 `
 
@@ -421,10 +428,25 @@ Match Case=Maksi Vinja;
 Choose Language for AutoBrowser:=Zèlk Krod̦o ko Švieše Auto:;
 Paste Site content to Notes=Saksa Feizon Meta Myse ko Keponèn;
 Language Data=Krod̦ono Iakars;
+The current webview was added to Bookmarks=Et amsit vebviu min ko Datkono feizèn.;
+New Tab=Tab Navi;
+Reopen closed tab=Qafona et Farsi Tab;
+History=Hakug;
+Bookmarks=Datkono Feizèn;
+Bookmark this page=Amsit Kafeiz ko Datkono Feizèn;
+Print this page=Prints Feiz Meta Min;
+Toggle Reading Mode=Soklo Zèks Busk;
+Settings=Kanksen;
+View Page Source=Ceg Feizon Meta Hatmi;
+Inspect=Fints;
 `,
 ];
 
 let currentLanguage = 0;
+
+
+
+
 
 if (localStorage.getItem("currentLanguage")){
 	if (localStorage.getItem("currentLanguage") !== "0"){
@@ -450,6 +472,14 @@ if (languages[currentLanguage].split("\n"+text+"=") && languages[currentLanguage
 
 
 function startup(){
+	
+if (currentLanguage > 0){
+for (let i = 0; i < languages[currentLanguage].split("\n").length; i++){
+	let element = languages[currentLanguage].split("\n")[i];
+	if (!element.split("=")[1]){ continue; }
+	menuHTML = menuHTML.replaceAll(">"+element.split("=")[0]+"<", ">"+element.split("=")[1].split(";")[0]+"<").replaceAll("'"+element.split("=")[0]+"'", "'"+element.split("=")[1].split(";")[0]+"'").replaceAll("\""+element.split("=")[0]+"\"", "\""+element.split("=")[1].split(";")[0]+"\"");
+}
+}
 
     if (localStorage.getItem("data")){
 
@@ -531,10 +561,10 @@ newContainerEl.innerHTML=`
 
 
 <hex-color-picker color="${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}" style="margin-left:32%;"></hex-color-picker>
-<button onclick="document.querySelector('hex-color-picker').color='#74b7e3'; document.documentElement.style.setProperty('--theme', '#74b7e3')">Reset</button>
+<button onclick="document.querySelector('hex-color-picker').color='#74b7e3'; document.documentElement.style.setProperty('--theme', '#74b7e3'); save('data')">Reset</button>
 
 <br>
-<span>${getLanguageContent("Custom RGB/HEX Color")}: </span><input onchange="document.documentElement.style.setProperty('--theme', this.value);" type="color">
+<span>${getLanguageContent("Custom RGB/HEX Color")}: </span><input onchange="document.documentElement.style.setProperty('--theme', this.value); save('data')" type="color">
 
 </fieldset>
 
@@ -560,15 +590,15 @@ newContainerEl.innerHTML=`
 <fieldset>
 
 <legend><p>Homepage: (Include https://)</p></legend>
-<input onchange="homepage = this.value" type="text" value="${homepage}" style="width:80%;" id="homepageInput"><br>
-<button onclick="this.parentElement.querySelector('input').value = 'https://isaacio33.github.io/auto-start-page'; homepage = 'https://isaacio33.github.io/auto-start-page'">Reset</button>
+<input onchange="homepage = this.value; save('data')" type="text" value="${homepage}" style="width:80%;" id="homepageInput"><br>
+<button onclick="this.parentElement.querySelector('input').value = 'https://isaacio33.github.io/auto-start-page'; homepage = 'https://isaacio33.github.io/auto-start-page'; save('data')">Reset</button>
 </fieldset>
 
 <br>
 
 <fieldset>
 <legend><p>Search Engine:</p></legend>
-<select onchange="searchURL = this.value">
+<select onchange="searchURL = this.value; save('data')">
 <option value="https://search.brave.com/search?q=">Brave</option>
 <option value="https://google.com/search?udm=14&q=">Google No-AI</option>
 <option value="https://google.com/search?q=">Google</option>
@@ -580,7 +610,7 @@ newContainerEl.innerHTML=`
 </select>
 
 <p>Custom Search Engine: (Include https://)</p>
-<input onchange="searchURL = this.value" type="text" placeholder="Enter Search URL with query at end" style="width:80%;" id="customSearchEngineInput">
+<input onchange="searchURL = this.value; save('data')" type="text" placeholder="Enter Search URL with query at end" style="width:80%;" id="customSearchEngineInput">
 
 
 
@@ -627,7 +657,7 @@ newContainerEl.innerHTML=`
 <fieldset>
 <legend><p>On Startup</p></legend>
 <span>
-<input type="checkbox" onclick="openLastOpenTabs = this.checked; localStorage.setItem('openLastOpenTabs', this.checked)" id="openLastOpenTabsCheckBox">
+<input type="checkbox" onclick="openLastOpenTabs = this.checked; localStorage.setItem('openLastOpenTabs', this.checked); save('data')" id="openLastOpenTabsCheckBox">
 ${getLanguageContent("Open last opened Tabs")}
 </span>
 </fieldset>
@@ -650,7 +680,7 @@ ${getLanguageContent("Open last opened Tabs")}
 <button onclick="document.getElementById('historyOpenBtn').classList.toggle('hidden')">Toggle Records Button</button><br>
 <button onclick="document.getElementById('printOpenBtn').classList.toggle('hidden')">Toggle Print Button</button><br>
 <button onclick="document.getElementById('devToolsOpenBtn').classList.toggle('hidden')">Toggle Developer Tools Button</button><br>
-<button onclick="document.getElementById('readOpenBtn').classList.toggle('hidden'); localStorage.setItem('readOpenBtn', !document.getElementById('readOpenBtn').classList.contains('hidden'))">Toggle Reading Mode Button</button><br>
+<button onclick="document.getElementById('readOpenBtn').classList.toggle('hidden'); localStorage.setItem('readOpenBtn', !document.getElementById('readOpenBtn').classList.contains('hidden')); save('data')">Toggle Reading Mode Button</button><br>
 <hr>
 <button onclick="document.querySelector('.activeWebview').print()">Print current Page</button><br>
 <button onclick="setCurrentTabAsProtected()">Change current Tab to be Protected</button><br>
@@ -859,7 +889,7 @@ ${getLanguageContent("Open last opened Tabs")}
 
 <h2>History:</h2>
 <input type="checkbox" onchange="incognito = this.checked; notify(getLanguageContent('Incognito Status updated')+': '+incognito, 500, false, false, true)"><span>Incognito</span><br>
-<button onclick="browsingHistory = ''">Clear History</button>
+<button onclick="browsingHistory = ''; save('data')">Clear History</button>
 <p id="historyText"></p>
 
 
@@ -1273,6 +1303,7 @@ if (localStorage.getItem("readOpenBtn") == "true"){
     // get updated color value
     const newColor = event.detail.value;
     document.documentElement.style.setProperty('--theme', newColor);
+	save('data');
   });
 
   
@@ -1717,6 +1748,8 @@ function update(){
         document.getElementById("httpStatusDevToolParagraph").innerText = "Insecure HTTP";
     } else if (document.querySelector(".activeWebview").getURL().startsWith("https:")){
         document.getElementById("httpStatusDevToolParagraph").innerText = "Secure HTTPS";
+    } else if (document.querySelector(".activeWebview").getURL().startsWith("file:")){
+        document.getElementById("httpStatusDevToolParagraph").innerText = "Local File";
     } else {
         document.getElementById("httpStatusDevToolParagraph").innerText = "Unknown Security";
     }
@@ -1777,12 +1810,6 @@ setInterval(update, updateTime);
 
 
 
-
-function often(){
-    save('data');
-}
-
-setInterval(often, 1000+updateTime);
 
 
 
@@ -2007,7 +2034,7 @@ function notify(content, end, height, margintop, cursor){
     newPopup.style.cursor="none";
     }
     newPopup.style.zIndex="9";
-    newPopup.innerHTML=`<pre style="font-family:'Saira', system-ui, -apple-system, sans-serif;">${content}</pre>`;
+    newPopup.innerHTML=`<pre style="font-family:'Saira', system-ui, -apple-system, sans-serif;">${getLanguageContent(content)}</pre>`;
     document.body.prepend(newPopup);
     setTimeout(() => {
         newPopup.outerHTML='';
@@ -2354,7 +2381,7 @@ save('tabs');
 
 // signup(null, user.un, user.pw, false);
 
-    if (document.activeElement !== addressBarEl && updateAddress){
+    if (document.activeElement !== addressBarEl && updateAddress && document.querySelector(".activeWebview")){
         if (document.querySelector(".activeWebview").getURL() !== "https://isaacio33.github.io/auto-start-page/" && document.querySelector(".activeWebview").getURL() !== `data:text/html;base64,${btoa(welcomePageCode)}` && addressBarEl.value !== document.querySelector(".activeWebview").getURL()){
              addressBarEl.value = document.querySelector(".activeWebview").getURL();
         }  else if (document.querySelector(".activeWebview").getURL() == "https://isaacio33.github.io/auto-start-page/") {
@@ -2477,6 +2504,7 @@ function togglePinCurrentTab(){
 
 function addNewUrlToHistory(url){
 browsingHistory += "<p>"+url+"</p>";
+save('data');
 }
 
 function toggleMenu(){
