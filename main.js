@@ -1,7 +1,9 @@
 const { app, BrowserWindow, ipcMain } = require('electron');
+const fs = require('fs/promises');
 const path = require('path');
 
 function createWindow() {
+	
   const mainWindow = new BrowserWindow({
     width: 1200,
     height: 800,
@@ -51,7 +53,60 @@ app.on('web-contents-created', (event, contents) => {
 
 });
 
-app.whenReady().then(createWindow);
+
+
+async function updateAppFiles() {
+  const baseUrl = 'https://raw.githubusercontent.com/IsaacIo33/AutoBrowser/refs/heads/main';
+  
+  // Define the relative paths of the files you want to update
+  const filesToUpdate = [
+    'index.html',
+	'ex/style.css',
+	'ex/app.js',
+	'preload.js',
+	'main.js',
+	'package.json',
+	'test.html',
+	'images/icon.png'
+  ];
+
+  // Where the files live locally (app.getAppPath() points to your app's root folder)
+  const appDir = app.getAppPath(); 
+
+  for (const file of filesToUpdate) {
+    const fileUrl = `${baseUrl}/${file}`;
+    const localFilePath = path.join(appDir, file);
+
+    try {
+      const response = await fetch(fileUrl);
+      
+      if (!response.ok) {
+        throw new Error(`HTTP error! Status: ${response.status} for ${file}`);
+      }
+
+      const content = await response.text();
+      
+      // Ensure the destination directory exists before writing
+      await fs.mkdir(path.dirname(localFilePath), { recursive: true });
+      await fs.writeFile(localFilePath, content, 'utf8');
+      
+      console.log(`Successfully updated: ${file}`);
+    } catch (error) {
+      console.error(`Failed to update ${file}:`, error);
+    }
+  }
+}
+
+
+app.whenReady().then(async () => {
+	
+	await updateAppFiles(); // Comment this out when forking...
+	
+	
+	createWindow();
+	
+	
+	});
 
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
