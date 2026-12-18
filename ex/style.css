@@ -44,8 +44,12 @@ body {
     background-repeat: no-repeat;
     background-position: 3% 50%;
     margin-right: 4px;
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
+	border:1px solid var(--theme);
+	border-image: linear-gradient(45deg, var(--theme), rgba(255, 255, 255, 0.67)) 1;
+}
+
+.incognitoTab {
+	border-image: linear-gradient(45deg, gray, black) 1;
 }
 
 .websiteTab {
@@ -466,7 +470,7 @@ margin:5px;
     flex-direction: column;
     border-bottom-left-radius: 15px;
     position: fixed;
-    z-index: 19;
+    z-index: 11;
     width:40%;
     margin-left: 60%;
     display: flex;
