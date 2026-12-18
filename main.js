@@ -69,6 +69,8 @@ async function updateAppFiles() {
 	'test.html',
 	'images/icon.png'
   ];
+  
+  
 
   // Where the files live locally (app.getAppPath() points to your app's root folder)
   const appDir = app.getAppPath(); 
@@ -76,7 +78,7 @@ async function updateAppFiles() {
   for (const file of filesToUpdate) {
     const fileUrl = `${baseUrl}/${file}`;
     const localFilePath = path.join(appDir, file);
-
+  delete require.cache[localFilePath];
     try {
       const response = await fetch(fileUrl);
       
@@ -100,7 +102,7 @@ async function updateAppFiles() {
 
 app.whenReady().then(async () => {
 	
-	await updateAppFiles(); // Comment this out when forking...
+	await updateAppFiles();
 	
 	
 	createWindow();
