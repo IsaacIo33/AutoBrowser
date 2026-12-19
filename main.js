@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain } = require('electron');
+const { app, BrowserWindow, ipcMain, session } = require('electron');
 const fs = require('fs/promises');
 const path = require('path');
 
@@ -11,6 +11,7 @@ function createWindow() {
     autoHideMenuBar: true,
     icon: path.join(__dirname, 'images/icon.png'),
     frame: false,
+	transparent: true,
     webPreferences: {
       webviewTag: true, // Required for <webview>
       nodeIntegration: false,
@@ -38,6 +39,21 @@ mainWindow.webContents.on('did-attach-webview', (event, webContents) => {
 
 }
 
+
+ipcMain.on('relaunch', () => {
+	app.relaunch();
+	app.exit(0);
+});
+
+
+
+ipcMain.on('maximize', () => {
+	BrowserWindow.getAllWindows()[0].maximize();
+});
+
+ipcMain.on('restore', () => {
+	BrowserWindow.getAllWindows()[0].restore();
+});
 
 app.on('web-contents-created', (event, contents) => {
   
@@ -73,7 +89,14 @@ async function updateAppFiles() {
 	'main.js',
 	'package.json',
 	'test.html',
-	'images/icon.png'
+	'images/icon.png',
+	'ex/langtools.js',
+	'ex/startup.js',
+	'ex/prestartup.js',
+	'ex/tabs.js',
+	'ex/events.js',
+	'ex/toggles.js',
+	'ex/misc.js'
   ];
 
   // Where the files live locally (app.getAppPath() points to your app's root folder)
@@ -106,7 +129,7 @@ async function updateAppFiles() {
 
 app.whenReady().then(async () => {
 	
-	await updateAppFiles();
+	// await updateAppFiles();
 	
 	createWindow();
 	
@@ -120,3 +143,4 @@ app.on('window-all-closed', () => {
 ipcMain.on('close-app', () => {
   app.quit();
 });
+
