@@ -24,7 +24,10 @@ body {
     display: flex;
     align-items: center;
     justify-content: left;
+	 -webkit-app-region: drag;
 }
+
+
 
 .tab {
     height: 40px;
@@ -44,8 +47,13 @@ body {
     background-repeat: no-repeat;
     background-position: 3% 50%;
     margin-right: 4px;
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
+	border:1px solid var(--theme);
+	border-image: linear-gradient(45deg, var(--theme), rgba(255, 255, 255, 0.67)) 1;
+	 -webkit-app-region: no-drag;
+}
+
+.incognitoTab {
+	border-image: linear-gradient(45deg, gray, black) 1;
 }
 
 .websiteTab {
@@ -114,8 +122,8 @@ body {
 
 #sidebar {
    position: fixed;
-   height: calc(100% - 44px);
-   margin-top: 44px;
+   height: calc(100% - 50px);
+   margin-top: 50px;
    width: var(--sidebarWidth);
     /* background-image: linear-gradient(80deg, rgba(194, 194, 194, 0.726), rgba(255, 254, 254, 0.624)); */
     /* backdrop-filter: blur(85px); */
@@ -173,8 +181,9 @@ body {
 
 .sidebarApp {
     position: fixed;
-    height: 100%;
-    margin-left: var(--sidebarWidth);
+    height: calc(100% - 65px);
+	margin-top:60px;
+    margin-left: calc(var(--sidebarWidth) + 5px);
     background-color: var(--theme);
     background-image: linear-gradient(rgb(201, 201, 201, 0.66), rgba(139, 139, 139, 0.66));
     width: 45%;
@@ -182,6 +191,7 @@ body {
     backdrop-filter: blur(2px);
     overflow-y: auto;
     overflow-x: hidden;
+	border-radius:5px;
 }
 
 .hidden {
@@ -258,7 +268,7 @@ webview {
     width: fit-content;
     max-width:calc(100% - 200px);
     overflow: auto;
-    margin-left: 60px;
+    margin-left: 20px;
 }
 
 #historyText p, .bookmark, .tabInSearch {
@@ -442,6 +452,7 @@ margin:5px;
     background-color: transparent;
 }
 
+
 .bookmark {
     display: flex;
     align-items: center;
@@ -466,7 +477,7 @@ margin:5px;
     flex-direction: column;
     border-bottom-left-radius: 15px;
     position: fixed;
-    z-index: 19;
+    z-index: 11;
     width:40%;
     margin-left: 60%;
     display: flex;
@@ -514,4 +525,12 @@ margin:5px;
     font-family: monospace;
     word-wrap: break-word;
     border: 2px outset gray;
+}
+
+
+.actionBtn {
+	height:50px;
+	width:50px;
+	border:none;
+	background-color:var(--theme);
 }
