@@ -7,9 +7,10 @@ function createWindow() {
   const mainWindow = new BrowserWindow({
     width: 1200,
     height: 800,
+	show: false,
     autoHideMenuBar: true,
     icon: path.join(__dirname, 'images/icon.png'),
-    // titleBarStyle: "hidden",
+    frame: false,
     webPreferences: {
       webviewTag: true, // Required for <webview>
       nodeIntegration: false,
@@ -20,6 +21,11 @@ function createWindow() {
 
   mainWindow.loadFile('index.html');
 
+
+
+mainWindow.once('ready-to-show', () => {
+	mainWindow.show();
+});
 
 
 mainWindow.webContents.on('did-attach-webview', (event, webContents) => {
@@ -69,8 +75,6 @@ async function updateAppFiles() {
 	'test.html',
 	'images/icon.png'
   ];
-  
-  
 
   // Where the files live locally (app.getAppPath() points to your app's root folder)
   const appDir = app.getAppPath(); 
@@ -78,7 +82,7 @@ async function updateAppFiles() {
   for (const file of filesToUpdate) {
     const fileUrl = `${baseUrl}/${file}`;
     const localFilePath = path.join(appDir, file);
-  delete require.cache[localFilePath];
+
     try {
       const response = await fetch(fileUrl);
       
@@ -103,7 +107,6 @@ async function updateAppFiles() {
 app.whenReady().then(async () => {
 	
 	await updateAppFiles();
-	
 	
 	createWindow();
 	
