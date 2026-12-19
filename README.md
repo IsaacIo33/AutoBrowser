@@ -3,7 +3,7 @@ AutoBrowser is a Fast Web Browser created by IsaacIo33. You can download it at h
 
 ## Building from the source code
 
-The main code files are in ex/ but for the whole source code you need to download the whole Repo of code.
+The main code files are in ex/ but for the whole source code you need to download the whole Repo of code. Make sure you get the the Branch named main.
 
 AutoBrowser is an electron application.
 
@@ -14,4 +14,4 @@ To create your own browser from the source you can download AutoBrowser and remo
 You can fork AutoBrowser to create your own <b>Web Browser</b>.
 
 You can open Pull Requests which: <b>may</b> or <b>may not</b> be accepted.
-
+View Contributing.md for more information (required).
