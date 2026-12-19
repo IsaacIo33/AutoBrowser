@@ -129,7 +129,7 @@ async function updateAppFiles() {
 
 app.whenReady().then(async () => {
 	
-	// await updateAppFiles();
+	await updateAppFiles();
 	
 	createWindow();
 	
