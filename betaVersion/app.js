@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://search.brave.com/search?q=";
-let version = "1.2.12.14.5";
+let version = "1.3.12.14.6";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -79,16 +79,17 @@ if (userAgentPlatform.includes("Win")){
 }
 
 let useragent = `Mozilla/5.0 (${userAgentPlatform}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 AutoBrowser/${version} Safari/537.36`;
-
+let updateTabsAlreadyRunning = false;
 
 
 let whatsnew = `
 
- -- Translated popups to more languages. (IsaacIo33)
- -- Translated the menu to more languages. (IsaacIo33)
- -- Fixed a small Issue. (IsaacIo33)
- -- Fixed a speed Issue. (IsaacIo33)
- -- Added Local File support in  Website Security Status. (IsaacIo33)
+ -- Fixed a bug where the Update button didn't work. (IsaacIo33)
+ -- You can now open localhost URLs via the Address Bar. (IsaacIo33)
+ -- Redesigned the window bar to be on the same row as tabs. (IsaacIo33)
+ -- Moved and redesigned the Toggle Sidebar Browser. (IsaacIo33)
+ -- Redesigned Sidebar Pages. (IsaacIo33)
+ -- Now AutoBrowser doesn't display a blank page when starting up. (IsaacIo33)
  `;
 
 let menuInTransition = false;
@@ -106,7 +107,7 @@ let credits = `
 
 
 function save(toSave){
-    if (toSave == "tabs"){
+    if (toSave == "tabs" && toUpdate){
            if (localStorage.getItem("tabs") || localStorage.getItem("tabs") == ""){
     let urls = [];
 
@@ -534,7 +535,7 @@ newContainerEl.innerHTML=`
 <h1 onclick="newSidebarPage(document.querySelector('.activeWebview').getURL())"><i class="fa-regular fa-square-plus"></i></h1>
 </div>
 <div>
-<h1 onclick="window.location.reload()" id="updateBtn" class="hidden"><i class="fa-solid fa-cloud-arrow-down"></i></h1>
+<h1 onclick="notify('Re-open AutoBrowser (It will close) for the Updated version'); setTimeout(() => { window.close() }, 1800)" id="updateBtn" class="hidden"><i class="fa-solid fa-cloud-arrow-down"></i></h1>
 <h1 onclick="toggleSettings();" id="settingsBtn"><i class="fa-solid fa-gear"></i></h1>
 </div>
 </div>
@@ -675,7 +676,7 @@ ${getLanguageContent("Open last opened Tabs")}
 <legend><p>Tabs and Sidebar:</p></legend>
 <button onclick="if (lastClosedTab !== 'unset'){ newTab(lastClosedTab); }">Restore last closed tab</button><br>
 <button onclick="document.getElementById('homeBtn').classList.toggle('hidden')">Toggle Home Button</button><br>
-<button onclick="showBottomTitle = !showBottomTitle">Toggle Title Previews</button><br>
+<!-- <button onclick="showBottomTitle = !showBottomTitle">Toggle Title Previews</button><br> -->
 <hr>
 <button onclick="document.getElementById('historyOpenBtn').classList.toggle('hidden')">Toggle Records Button</button><br>
 <button onclick="document.getElementById('printOpenBtn').classList.toggle('hidden')">Toggle Print Button</button><br>
@@ -705,13 +706,13 @@ ${getLanguageContent("Open last opened Tabs")}
 
 <legend><p>About:</p></legend>
 <div style="display:flex; align-items:center: text-align:center; justify-content:space-around;">
-<img src="images/icon.png" alt="A" height="50">
+<img src="https://raw.githubusercontent.com/IsaacIo33/AutoBrowser/refs/heads/main/images/icon.png" alt="A" height="50">
 <p>AutoBrowser ${version}</p>
 </div>
 <button onclick="newTab('http://ioposts.farleyengineeredsolutions.com/auto/releases.html')">Releases</button>
 <button onclick="newTab('http://ioposts.farleyengineeredsolutions.com/auto/')">Website</button>
-<button onclick="notify(whatsnew, 3000, 'calc(100vh - 305px)', '300px', true)">Whats New</button>
-<button onclick="notify(credits, 5000, '400px', null, true)">Credits</button>
+<button onclick="notify(whatsnew, 3000, null, null)">Whats New</button>
+<button onclick="notify(credits, 5000, null, null)">Credits</button>
 <button onclick="newTab('https://github.com/IsaacIo33/AutoBrowser/')">Repo</button>
 <button onclick="newTab('https://isaacio33.github.io/auto-start-page/addons.html')">Addons</button>
 <button onclick="checkForUpdates()">Check for Updates</button>
@@ -777,7 +778,14 @@ ${getLanguageContent("Open last opened Tabs")}
 <button onclick="document.querySelector('.activeWebview').openDevTools()">Standard Chrome Developer tools</button><br>
 <button onclick="newTab('view-source:'+document.querySelector('.activeWebview').getURL())">View Page Source Code</button><br>
 <button onclick="document.querySelector('.activeWebview').reloadIgnoringCache()">Reload ignoring Cache</button><br><br>
-
+<br>
+<p>Open Local File:</p>
+<input type="file" onchange="  let fileInput = this;
+  const file = fileInput.files[0];
+  const path = window.electronAPI.getFilePath(file);
+  if (file){
+  newTab(path);
+  }">
 
 </div>
 
@@ -832,7 +840,7 @@ ${getLanguageContent("Open last opened Tabs")}
 <button onclick="document.querySelector('.activeWebview').setUserAgent('Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0'); document.querySelector('.activeWebview').reload()">Set User Agent to Firefox</button><br><br>
 <button onclick="document.querySelector('.activeWebview').setUserAgent('Mozilla/5.0 (Windows NT 10.0; Trident/7.0; rv:11.0) like Gecko'); document.querySelector('.activeWebview').reload()">Set User Agent to IE</button><br><br>
 <button onclick="document.querySelector('.activeWebview').setUserAgent('Mozilla/5.0 (Windows; U; Windows NT 6.0; en-US; rv:1.7.5) Gecko/20070321 Netscape/8.1.3'); document.querySelector('.activeWebview').reload()">Set User Agent to Netscape</button>
-<button onclick="document.querySelector('.activeWebview').setUserAgent('Mozilla/4.79 (Win98; I)'); document.querySelector('.activeWebview').reload(); notify('Please note: This User Agent is of a Very old version of Netscape most websites will not work', 1000, false, null, true)">Set User Agent to Netscape 4.79</button>
+<button onclick="document.querySelector('.activeWebview').setUserAgent('Mozilla/4.79 (Win98; I)'); document.querySelector('.activeWebview').reload(); notify('Please note: This User Agent is of a Very old version of Netscape most websites will not work', 1000, false, null)">Set User Agent to Netscape 4.79</button>
 <br>
 <p>Custom User Agent:</p>
 <textarea onchange="document.querySelector('.activeWebview').setUserAgent(this.value); document.querySelector('.activeWebview').reload()" placeholder="Enter User Agent"></textarea>
@@ -888,7 +896,7 @@ ${getLanguageContent("Open last opened Tabs")}
 
 
 <h2>History:</h2>
-<input type="checkbox" onchange="incognito = this.checked; notify(getLanguageContent('Incognito Status updated')+': '+incognito, 500, false, false, true)"><span>Incognito</span><br>
+<input type="checkbox" onchange="incognito = this.checked; notify(getLanguageContent('Incognito Status updated')+': '+incognito, 500, false, false, true); save('data')"><span>Incognito</span><br>
 <button onclick="browsingHistory = ''; save('data')">Clear History</button>
 <p id="historyText"></p>
 
@@ -1178,20 +1186,24 @@ ${getLanguageContent("Match Case")}
 
 
 <div style="display:flex; align-items:center; justify-content:left; width:100%;">
-
-<img src="https://isaacio33.github.io/icon.png" id="toggleSidebarBtn" alt="Menu" height="50" width="45" draggable="false" onclick="document.querySelector('#sidebar').classList.toggle('sidebarHidden'); if (document.querySelector('#sidebar').classList.contains('sidebarHidden')){ document.documentElement.style.setProperty('--sidebarWidth', '0px'); clearSidebars(null) } else { document.documentElement.style.setProperty('--sidebarWidth', '45px'); }">
-
+<!--
+<img src="https://isaacio33.github.io/icon.png" id="toggleSidebarBtn" alt="Menu" height="50" width="45" draggable="false" onclick="document.querySelector('#sidebar').classList.toggle('sidebarHidden'); if (document.querySelector('#sidebar').classList.contains('sidebarHidden')){ document.documentElement.style.setProperty('--sidebarWidth', '0px'); clearSidebars(null) } else { document.documentElement.style.setProperty('--sidebarWidth', '45px'); }" style="-webkit-app-region: no-drag !important;">
+-->
 <div id="tabbar">
 <div id="tabContainer"></div>
 <div class="tab" style="font-size:1.4rem; width:40px; height:35px; margin-top:15px; margin-left:5px;" id="newTabBtn" onclick="newTab(homepage)"><p><i class="fa-regular fa-square-plus"></i></p></div>
 
 <!-- <div style="width:24%;" id="extraTabMargin"></div> -->
 </div>
-
+<button onclick="window.close()" class="actionBtn"><i class="fa-regular fa-square-minus"></i></button>
 </div>
 <div style="display:flex; align-items:center; justify-content:center; width:100%;">
 <input id="bar" placeholder="Search the Web or Enter URL">
 <button onclick="toggleMenu()" class="barBtn" id="toggleMenuBtn"><i class="fa-solid fa-square-caret-down"></i></button>
+<button onclick="document.querySelector('#sidebar').classList.toggle('sidebarHidden'); if (document.querySelector('#sidebar').classList.contains('sidebarHidden')){ document.documentElement.style.setProperty('--sidebarWidth', '0px'); clearSidebars(null) } else { document.documentElement.style.setProperty('--sidebarWidth', '45px'); }" class="barBtn"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-layout-sidebar-inset" viewBox="0 0 16 16">
+  <path d="M14 2a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM2 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2z"/>
+  <path d="M3 4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
+</svg></button>
 </div>
 
 </div>
@@ -1795,8 +1807,6 @@ function update(){
 
 
 
-
-
 }
 
 let updateTime = 200;
@@ -1829,7 +1839,7 @@ setTimeout(() => {
 
 addressBarEl.addEventListener("keydown", (event) => {
 if (event.key.toLowerCase() == "enter"){
-    if (!addressBarEl.value.startsWith("file:") && addressBarEl.value.includes(" ") || !addressBarEl.value.split(".")[1] || addressBarEl.value.split(".")[1] == ''){
+    if (!addressBarEl.value.includes("://localhost") && !addressBarEl.value.startsWith("file:") && (addressBarEl.value.includes(" ") || !addressBarEl.value.split(".")[1] || addressBarEl.value.split(".")[1] == '')){
     document.querySelector(".activeWebview").loadURL(searchURL+addressBarEl.value);
     document.querySelector(".activeWebview").focus();
     } else if (addressBarEl.value.startsWith("file:")){
@@ -2008,18 +2018,20 @@ function readingMode(){
 
 // Notify function for "whats new popup" etc.
 
-function notify(content, end, height, margintop, cursor){
+function notify(content, end, height, margintop){
     let newPopup = document.createElement("div");
     newPopup.style.position="fixed";
-    newPopup.style.width="100%";
+    newPopup.style.width="77%";
     if (!height){ 
-    newPopup.style.height="50px";
+    newPopup.style.height="70%";
     } else {
     newPopup.style.height=height;
     }
     if (margintop){
     newPopup.style.marginTop=margintop;
-    }
+    } else {
+    newPopup.style.marginTop="13%";
+	}
     newPopup.style.backgroundColor="white";
     newPopup.style.color="black";
     newPopup.style.display="flex";
@@ -2030,15 +2042,9 @@ function notify(content, end, height, margintop, cursor){
     newPopup.style.marginLeft=".5%";
     newPopup.style.border="2px solid var(--theme)";
     newPopup.style.borderRadius="10px";
-    if (!cursor){
-    newPopup.style.cursor="none";
-    }
-    newPopup.style.zIndex="9";
-    newPopup.innerHTML=`<pre style="font-family:'Saira', system-ui, -apple-system, sans-serif;">${getLanguageContent(content)}</pre>`;
+    newPopup.style.zIndex="12";
+    newPopup.innerHTML=`<pre style="font-family:system-ui, -apple-system, sans-serif;">${getLanguageContent(content)}<br><br><button onclick="this.parentElement.parentElement.outerHTML=''" style='padding:15px; width:200px; border:none; background-color:var(--theme); border-radius:20px; color:white;'>OK</button></pre>`;
     document.body.prepend(newPopup);
-    setTimeout(() => {
-        newPopup.outerHTML='';
-    }, end);
 }
 
 
@@ -2193,7 +2199,7 @@ alertMessage = "The version you are using is the latest version.";
 }
 
 if (!doNotShow){
-alert(alertMessage);
+notify(alertMessage);
 }
 
   } else {
@@ -2243,11 +2249,18 @@ function updateTabs(){
 for (let i = 0; i < tabs.length; i++){
 let ce = tabs[i];
 tabs[i].id = i;
-if (document.querySelectorAll(".webview")[i].getURL().startsWith("view-source:")){
+if (toUpdate && document.querySelectorAll(".webview")[i].getURL().startsWith("view-source:")){
     tabs[i].title = "Source code";
 }
 }
 
+
+
+if (updateTabsAlreadyRunning){
+	return;
+}
+
+updateTabsAlreadyRunning = true;
 
 
 document.getElementById("tabContainer").innerHTML='';
@@ -2279,6 +2292,9 @@ let newWebview = document.querySelectorAll(".webview")[ce.id];
     newTabAlignmentContainerEl.style.alignItems = "center";
     newTabAlignmentContainerEl.style.justifyContent = "space-evenly";
     newTabEl.appendChild(newTabAlignmentContainerEl);
+	if (newWebview.getAttribute("partition") == "guest"){
+		newTabEl.classList.add("incognitoTab");
+	}
     if (!ce.pinned){
     newTabAlignmentContainerEl.innerHTML=`<span>${ce.title}</span>`;
     if (newWebview == document.querySelector(".activeWebview")){
@@ -2361,11 +2377,6 @@ closeThisTab(ce.id);
 
     });
 
-    newTabEl.addEventListener("mouseover", () => {
-        if (showBottomTitle){
-        notify(newWebview.getTitle(), 500, 50+"px", window.innerHeight - 55 + "px", true);
-        }
-    });
 
 
 
@@ -2381,7 +2392,7 @@ save('tabs');
 
 // signup(null, user.un, user.pw, false);
 
-    if (document.activeElement !== addressBarEl && updateAddress && document.querySelector(".activeWebview")){
+    if (toUpdate && document.activeElement !== addressBarEl && updateAddress && document.querySelector(".activeWebview")){
         if (document.querySelector(".activeWebview").getURL() !== "https://isaacio33.github.io/auto-start-page/" && document.querySelector(".activeWebview").getURL() !== `data:text/html;base64,${btoa(welcomePageCode)}` && addressBarEl.value !== document.querySelector(".activeWebview").getURL()){
              addressBarEl.value = document.querySelector(".activeWebview").getURL();
         }  else if (document.querySelector(".activeWebview").getURL() == "https://isaacio33.github.io/auto-start-page/") {
@@ -2390,6 +2401,8 @@ save('tabs');
             addressBarEl.value = "about:welcome";
         }
     }
+	
+	updateTabsAlreadyRunning = false;
 
 }
 
@@ -2438,7 +2451,7 @@ function addNewBookmark(){
 
 
     bookmarks += `<br><br><a class="bookmark" onclick="newTab(\`${document.querySelector(".activeWebview").getURL()}\`)">${faviconCode} ${document.querySelector(".activeWebview").getTitle()}</a>`;
-    notify("The current webview was added to Bookmarks", 1100, '120px', `calc(100vh - 130px)`);
+    notify("The current webview was added to Bookmarks", 1100);
     localStorage.setItem("bookmarks", bookmarks);
 
 }
