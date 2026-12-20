@@ -122,6 +122,7 @@ h3 {
  -- Added a new tool to LangTools. (IsaacIo33)
  -- Now the Home button toggle status saves between sessions. (IsaacIo33)
  -- Now Whats new opens in a tab. (IsaacIo33)
+ -- You can now Right-click tabs to toggle pin them. (IsaacIo33)
  </pre>
 </body>
 </html>

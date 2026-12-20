@@ -101,6 +101,7 @@ function readingMode(){
 
 // To update tabs: 
 
+
 function updateTabs(){
 // zuzu2
 
@@ -258,10 +259,14 @@ let newWebview = document.querySelectorAll(".webview")[ce.id];
     toAppendTo.appendChild(newTabEl);
     }
 	
+	
     newTabEl.addEventListener("mousedown", (event) => {
         if (event.button === 1){
             closeThisTab(ce.id);
-        }
+        } else if (event.button === 2){
+			tabs[i].pinned = !tabs[i].pinned;
+			updateTabs();
+		}
     deselectTabs();
     newWebview.classList.add("activeWebview");
     newWebview.style.display='flex';
@@ -275,6 +280,8 @@ let newWebview = document.querySelectorAll(".webview")[ce.id];
 		updateTabs();
 	}, 10);
     });
+	
+	
     let newCloseBtn = document.createElement("button");
     newCloseBtn.innerHTML='<i class="fa-solid fa-xmark"></i>';
     if (!ce.protected && !ce.pinned){
