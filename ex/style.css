@@ -7,18 +7,24 @@
 body {
     margin: 0;
     user-select: none;
-    font-family: system-ui, -apple-system, sans-serif;
     text-align: center;
     overflow:hidden;
+	backdrop-filter:blur(5px);
+}
+
+* {
+    font-family: system-ui, -apple-system, sans-serif;
 }
 
 #root_container {
-    background-color: var(--theme);
     transition: 0.8s;
+	background-image:linear-gradient(45deg, var(--theme), rgba(208, 248, 255, 0.34));
 }
 
 #tabbar {
     width: 100%;
+	overflow-x:auto;
+	overflow-y:hidden;
     background-image: linear-gradient(80deg, rgba(255, 254, 254, 0.624), rgba(255, 254, 254, 0.193));
     height: 50px;
     display: flex;
@@ -35,7 +41,7 @@ body {
     background-color: rgba(255, 255, 255, 0.172);
     /* border-top-left-radius: 2px; */
     /* border-top-right-radius: 2px; */
-    margin-top: 10px; 
+    margin-top: 5px; 
     display: flex;
     align-items: center;
     justify-content: space-around;
@@ -48,8 +54,14 @@ body {
     background-position: 3% 50%;
     margin-right: 4px;
 	border:1px solid var(--theme);
+	transform:scale(0.9);
 	border-image: linear-gradient(45deg, var(--theme), rgba(255, 255, 255, 0.67)) 1;
 	 -webkit-app-region: no-drag;
+	 transition:0.2s;
+}
+
+.tab:hover {
+	transform:scale(1);
 }
 
 .incognitoTab {
@@ -128,7 +140,8 @@ body {
     /* background-image: linear-gradient(80deg, rgba(194, 194, 194, 0.726), rgba(255, 254, 254, 0.624)); */
     /* backdrop-filter: blur(85px); */
     transition: 0.2s;
-    background-color: var(--theme);
+	background-color:transparent;
+   /* background-color: var(--theme); */
     overflow-x: hidden;
     overflow-y: auto;
     display: flex;
@@ -181,11 +194,11 @@ body {
 
 .sidebarApp {
     position: fixed;
-    height: calc(100% - 65px);
-	margin-top:60px;
+    height: calc(100% - 85px);
+	margin-top:80px;
     margin-left: calc(var(--sidebarWidth) + 5px);
     background-color: var(--theme);
-    background-image: linear-gradient(rgb(201, 201, 201, 0.66), rgba(139, 139, 139, 0.66));
+    background-image: linear-gradient(rgb(201, 201, 201, 0.66), rgba(139, 139, 139, 0.66)); 
     width: 45%;
     z-index: 8;
     backdrop-filter: blur(2px);

@@ -1,0 +1,315 @@
+function deselectTabs(){
+    let allTabs = document.querySelectorAll(".tab");
+    for (let i = 0; i < allTabs.length; i++) {
+        let element = allTabs[i];
+        element.classList.remove("active");
+    }
+    let allWebviews = document.querySelectorAll(".webview");
+    for (let i = 0; i < allWebviews.length; i++) {
+        let element = allWebviews[i];
+        element.classList.remove("activeWebview");
+        element.style.display="none";
+    }
+	
+for (let i = 0; i < tabs.length; i++){
+tabs[i].active = false;
+}
+}
+
+
+// runHomePageJS
+
+function runHomePageJS(webview){
+ let sName = searchURL.split("?")[0].split("/")[2];
+
+                if (sName == "search.brave.com"){
+                    sName = "Brave";
+                } else if (sName == "google.com"){
+                    if (searchURL.includes("?udm=14")){
+                    sName = "Google UDM14";
+                    } else {
+                        sName = "Google";
+                    }
+                } else if (sName == "search.yahoo.com"){
+                    sName = "Yahoo!";
+                } else if (sName == "bing.com"){
+                    sName = "Bing";
+                } else if (sName == "www.mojeek.com" || sName == "mojeek.com"){
+                    sName = "Mojeek";
+                } else if (sName == "start.duckduckgo.com"){
+                    sName = "DuckDuckGo";
+                } else if (sName == "noai.duckduckgo.com"){
+                    sName = "No-AI DuckDuckGo";
+                } else if (sName == "yandex.com"){
+                    sName = "Yandex";
+                }
+
+                webview.executeJavaScript(`
+
+                    function newTab(url){
+                    document.redirectAutoHome = url;
+                    }
+
+                    let newStyle = document.createElement("style");
+                    newStyle.textContent = \`
+
+
+                    body {
+                    user-select:none;
+                    background-image: radial-gradient(${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}, white);
+                    background-size:100vw 100vh;
+                    }
+					
+					* {
+						font-family: system-ui, -apple-system, sans-serif;
+					}
+
+                    
+                    
+                    #bookmarks {
+                    display:grid;
+                    grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+                    width:100%;
+                    height:fit-content;
+                    }
+
+
+                    div a {
+                    background-color:#ffffff88;
+                    font-family:system-ui, sans-serif;
+                    display:block;
+                    cursor:pointer;
+                    width:98%;
+                    height:120px;
+                    margin:5px;
+                    display:flex;
+                    align-items:center;
+                    transition:0.2s;
+                    justify-content:space-around;
+                    border-radius:25px;
+                    flex-direction:column;
+                    }
+
+                    div a img {
+                    height:50px;
+                    }
+
+                    div a:hover {
+                    transform: translateY(-4px);
+                    }
+                    
+
+                form input {
+                    border-radius:50px;
+                    box-shadow:2px 2px 3px lightgray;
+                    transition:0.2s;
+                    border:none;
+                }
+
+                form input:hover {
+                    transform: translateY(-2px);
+                }
+
+
+
+                    
+                    \`;
+                    document.body.appendChild(newStyle);
+
+
+                    document.body.querySelector('img').style.display='none';
+
+                    document.body.innerHTML+='<br><br>';
+                    let newHistory = document.createElement("div");
+                    newHistory.id="bookmarks";
+                    newHistory.innerHTML += \`${bookmarks.replaceAll('`', '\\`').replaceAll("<br>", "")}\`;
+                    document.body.appendChild(newHistory);
+
+                    document.querySelector("form").action="${searchURL.split("?")[0]}";
+                    document.querySelector("form").querySelectorAll("input")[1].placeholder="Search with ${sName}";
+                    if (!document.querySelector("form").querySelectorAll("input")[1].placeholder.endsWith("UDM14")){
+                    document.querySelector("form").querySelector("input").remove();
+                    }
+
+    document.addEventListener("dragstart", (event) => {
+    if (event.target.tagName.toLowerCase() == "img"){
+        event.preventDefault();
+    }
+});
+
+                `);
+}
+
+// newTab function:
+
+function newTab(url, tabParent){
+    deselectTabs();
+    let inOrder = tabs.length + 1;
+	let nid = inOrder - 1;
+	
+	let newTabObj = { // zuzu1
+	id: nid,
+	favicon: null,
+	title: `Tab ${inOrder}`,
+	active: true,
+	root: tabParent
+	};
+	
+	tabs.push(newTabObj);
+
+    if (url !== homepage){
+        addNewUrlToHistory(url);
+    }
+
+
+
+    let newWebview = document.createElement("webview");
+    newWebview.src = url;
+    newWebview.setAttribute("allowpopups", "true");
+    newWebview.classList.add("webview");
+    newWebview.classList.add("activeWebview");
+    newWebview.setAttribute("useragent", useragent);
+    if (incognito){
+        newWebview.setAttribute("partition", "guest");
+    }
+    newContainerEl.appendChild(newWebview);
+
+
+    newWebview.addEventListener("update-target-url", (event) => {
+        if (event.url && document.activeElement !== addressBarEl){
+            // updateAddress = false;
+            if (document.querySelector(".urlPreview")){
+                document.querySelector(".urlPreview").value = event.url;
+            } else {
+            let newInput = document.createElement("input");
+            newInput.readOnly = true;
+            newInput.value = event.url;
+            newInput.style.width="100vw";
+            newInput.style.position="absolute";
+            newInput.style.marginLeft="0vw";
+            newInput.style.left="0";
+            newInput.style.height="20px";
+            newInput.style.marginTop="0";
+            newInput.style.zIndex="10";
+            newInput.classList.add("urlPreview");
+            document.getElementById("root_container").prepend(newInput);
+            }
+        } else if (document.querySelector(".urlPreview")) {
+            // updateAddress = true;
+            // addressBarEl.removeAttribute("style");
+            document.querySelector(".urlPreview").outerHTML='';
+        }
+    });
+
+    newWebview.addEventListener("console-message", (event) => {
+        browserConsoleLog += `\n [Level ${event.level} on Line ${event.line}] ${event.message}`;
+		document.getElementById("browserConsoleLog").innerText = browserConsoleLog;
+    });
+
+    newWebview.addEventListener("will-navigate", (event) => {
+        let url = event.url;
+          if (!incognito){
+            addNewUrlToHistory(url);
+        }
+    });
+
+    newWebview.addEventListener("page-favicon-updated", (event) => {
+        newTabObj.favicon=`${event.favicons[0]}`;
+        updateTabs();
+    });
+
+    toUpdate = false;
+
+    newWebview.addEventListener("dom-ready", () => {
+        toUpdate = true;
+    });
+
+
+
+    newWebview.addEventListener("page-title-updated", (event) => {
+        event.title = event.title.slice(0, 14);
+        newTabObj.title=event.title.replaceAll(" ", "&nbsp;");
+        updateTabs();
+    });
+
+    newWebview.addEventListener("dom-ready", () => {
+        newWebview.executeJavaScript(`
+        document.addEventListener("click", (event) => {
+            if (event.target.tagName.toLowerCase() == "img" && event.ctrlKey && !event.shiftKey){
+                event.preventDefault();
+                window.open(event.target.src, "_blank");
+            } else if (event.target.tagName.toLowerCase() == "img" && event.ctrlKey && event.shiftKey){
+                event.preventDefault();
+                let newLink = document.createElement("a");
+                newLink.href = event.target.src;
+                newLink.setAttribute("download", event.target.src);
+                document.body.appendChild(newLink);
+                newLink.click();
+            }
+        });
+
+let newNewStyle = document.createElement("style");
+newNewStyle.textContent = \`
+
+*::-webkit-scrollbar {
+    width: 10px;
+    border-radius: 0;
+    background-color: gray;
+    cursor: default;
+}
+
+*::-webkit-scrollbar-thumb {
+    background-color: lightgray;
+    border-radius: 5px;
+    cursor: default;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    cursor: grab;
+}
+
+*::-webkit-scrollbar-thumb:active {
+    cursor: grabbing;
+}
+
+*::-webkit-scrollbar-button {
+    background-color: lightgray;
+    color: gray;
+}
+
+\`;
+document.body.appendChild(newNewStyle);
+
+let allInsTags = document.querySelectorAll("ins");
+
+for (let i = 0; i < allInsTags.length; i++){
+	allInsTags[i].outerHTML='';
+}
+
+
+        
+            `);
+            if (newWebview.getURL().toLowerCase().trim() == "https://isaacio33.github.io/auto-start-page/"){
+               runHomePageJS(newWebview);
+
+            }
+    });
+
+	// newWebview.addEventListener("did-fail-load", (event) => {
+		// if (event.errorCode.startsWith(4) || event.errorCode.startsWith(5)){
+		// newWebview.loadURL("data:text/html,<h1 style='font-family:sans-serif;'>404 Page not found...</h1>");
+		// }
+	// });
+
+
+
+
+    // browsingHistory += "<p> -- Opened a new Tab -- </p>";
+
+
+setTimeout(() => {
+updateTabs();
+}, 20);
+
+}
+
