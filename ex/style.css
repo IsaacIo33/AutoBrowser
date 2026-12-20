@@ -318,7 +318,7 @@ webview {
 #bar {
     width: calc(96% - var(--sidebarWidth));
     display: inline-block;
-    height: 25px;
+    height: 23px;
     margin-left: var(--sidebarWidth);
     outline: none;
     border: none;
@@ -542,8 +542,10 @@ margin:5px;
 
 
 .actionBtn {
-	height:50px;
-	width:50px;
-	border:none;
+	height:48px;
+	width:48px;
+	border-radius:5px;
 	background-color:var(--theme);
+	border:none;
+	margin:2px;
 }

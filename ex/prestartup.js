@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://search.brave.com/search?q=";
-let version = "1.3.13.14.6";
+let version = "1.3.13.21";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -105,28 +105,31 @@ h3 {
 </style>
 </head>
 <body>
-<h1>Whats new in AutoBrowser?</h1>
+<h1>Whats new in AutoBrowser v${version}?</h1>
 <div style="display:flex; align-items:center; justify-content:space-around;">
-<h3>Performane issues faced by vikenaitProductions were fixed</h3>
-<h3>A great new Redesign</h3>
+<h3>Check for Updates function fixed</h3>
+<h3>Redesigned Action buttons</h3>
 <h3>Cleaned up code and bug fixes... (Like always)</h3>
 </div>
 <pre>
- -- Fixed Performane issues faced by vikenaitProductions. (IsaacIo33)
- -- Now the Update Button relaunchs AutoBrowser instead of just closing AutoBrowser. (IsaacIo33)
- -- Made Sidebar Pages slightly smaller in height. (IsaacIo33)
+ -- Fixed a bug where the Check for updates button didn't work. (IsaacIo33)
+ -- Now when you click the update button it doesn't open an extra notify popup. (IsaacIo33)
+ -- Now action buttons have a Border. (IsaacIo33)
+ -- Redesigned the Addons page. (IsaacIo33)
+ -- Fixed a bug reported by vikenaitProductions. (IsaacIo33)
+ -- Fixed a bug where the address bar would display an outdated URL. (IsaacIo33)
+ -- Slightly changed the size of the address bar. (IsaacIo33)
  -- Translated more content. (IsaacIo33)
- -- Redesigned AutoBrowser. (IsaacIo33)
- -- Fixed some bugs. (IsaacIo33)
- -- Cleaned up code. (IsaacIo33)
- -- Added a new tool to LangTools. (IsaacIo33)
- -- Now the Home button toggle status saves between sessions. (IsaacIo33)
- -- Now Whats new opens in a tab. (IsaacIo33)
- -- You can now Right-click tabs to toggle pin them. (IsaacIo33)
  </pre>
 </body>
 </html>
  `;
+
+let settingsCode = `
+
+`;
+
+// newDivTab("auto:settings", "Settings", settingsCode, null, "https://cdn.pixabay.com/photo/2016/03/31/18/43/gear-1294576_640.png");
 
 let menuInTransition = false;
 

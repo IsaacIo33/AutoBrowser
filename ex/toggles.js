@@ -110,7 +110,7 @@ for (let i = 0; i < tabs.length; i++){
 let ce = tabs[i];
 tabs[i].id = i;
 if (toUpdate && document.querySelectorAll(".webview")[i].getURL().startsWith("view-source:")){
-    tabs[i].title = "Source code";
+    tabs[i].title = getLanguageContent("Source code");
 }
 }
 
