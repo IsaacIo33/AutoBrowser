@@ -5,5 +5,6 @@ contextBridge.exposeInMainWorld('electronAPI', {
   getFilePath: (file) => webUtils.getPathForFile(file),
   relaunch: () => ipcRenderer.send('relaunch'),
   maximize: () => ipcRenderer.send('maximize'),
-  restore: () => ipcRenderer.send('restore')
+  restore: () => ipcRenderer.send('restore'),
+  update: () => ipcRenderer.send('update')
 });
