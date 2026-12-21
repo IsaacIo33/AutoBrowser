@@ -353,3 +353,104 @@ save('data');
     document.getElementById("historyText").innerHTML = browsingHistory;
     }
 }
+
+
+function login(username, pw){
+
+
+async function sendPostData() {
+  const url = 'https://ioposts.farleyengineeredsolutions.com/auto/data/'+username;
+
+  // Prepare the data to send
+  const formData = new URLSearchParams();
+  formData.append('file', username);
+  
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      body: formData 
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    }
+
+    const resultString = await response.text();
+	if (resultString.split("%%%MASTERSEPERATE%%%")[0] === pw){
+		if (resultString.split("%%%MASTERSEPERATE%%%")[1]){
+		localStorage.setItem("data", resultString.split("%%%MASTERSEPERATE%%%")[1]);
+		}
+		if (resultString.split("%%%MASTERSEPERATE%%%")[2]){
+		localStorage.setItem("bookmarks", resultString.split("%%%MASTERSEPERATE%%%")[2]);
+		}
+		
+		if (resultString.split("%%%MASTERSEPERATE%%%")[3]){
+		localStorage.setItem("homeBtn", resultString.split("%%%MASTERSEPERATE%%%")[3]);
+		}
+		if (resultString.split("%%%MASTERSEPERATE%%%")[3]){
+		localStorage.setItem("homeBtn", resultString.split("%%%MASTERSEPERATE%%%")[3]);
+		}
+		if (resultString.split("%%%MASTERSEPERATE%%%")[4]){
+		localStorage.setItem("noteData", resultString.split("%%%MASTERSEPERATE%%%")[4]);
+		}
+		if (resultString.split("%%%MASTERSEPERATE%%%")[5]){
+		localStorage.setItem("sidebarPages", resultString.split("%%%MASTERSEPERATE%%%")[5]);
+		}
+		if (resultString.split("%%%MASTERSEPERATE%%%")[6]){
+		localStorage.setItem("tabs", resultString.split("%%%MASTERSEPERATE%%%")[6]);
+		}
+localStorage.setItem('username', username);
+localStorage.setItem('pw', pw);
+		window.electronAPI.relaunch();
+	}
+
+  } catch (error) {
+    console.error('Fetch failed:', error);
+  }
+}
+
+sendPostData();
+
+
+}
+
+
+
+function signup(username, pw){
+
+async function run(){
+	  const url = 'https://ioposts.farleyengineeredsolutions.com/auto/data/post.php';
+
+  // Prepare the data to send
+  const formData = new URLSearchParams();
+  formData.append('filename', username);
+  formData.append('wData', `${pw}%%%MASTERSEPERATE%%%${localStorage.getItem('data')}%%%MASTERSEPERATE%%%${localStorage.getItem('bookmarks')}%%%MASTERSEPERATE%%%${localStorage.getItem('homeBtn')}%%%MASTERSEPERATE%%%${localStorage.getItem('noteData')}%%%MASTERSEPERATE%%%${localStorage.getItem('sidebarPages')}%%%MASTERSEPERATE%%%${localStorage.getItem('tabs')}`);
+  
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      body: formData 
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    }
+
+let resultString = await response.text();
+console.log(resultString);
+
+localStorage.setItem('username', username);
+localStorage.setItem('pw', pw);
+
+setTimeout(() => {
+	window.electronAPI.relaunch();
+}, 500);
+
+  } catch (error) {
+    console.error('Fetch failed:', error);
+  }
+
+}
+run();
+
+}

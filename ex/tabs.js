@@ -375,6 +375,7 @@ function newDivTab(url, title, content, tabParent, favicon){
 
     let newWebview = document.createElement("div");
 	newWebview.innerHTML=content;
+	newWebview.classList.add("divWebview");
     newWebview.classList.add("webview");
     newWebview.classList.add("activeWebview");
     newContainerEl.appendChild(newWebview);

@@ -56,7 +56,7 @@ newContainerEl.innerHTML=`
 <h1 onclick="newSidebarPage(document.querySelector('.activeWebview').getURL())"><i class="fa-regular fa-square-plus"></i></h1>
 </div>
 <div>
-<h1 onclick="window.electronAPI.relaunch()" id="updateBtn" class="hidden"><i class="fa-solid fa-cloud-arrow-down"></i></h1>
+<h1 onclick="window.electronAPI.update()" id="updateBtn" class="hidden"><i class="fa-solid fa-cloud-arrow-down"></i></h1>
 <h1 onclick='toggleSettings();' id="settingsBtn"><i class="fa-solid fa-gear"></i></h1>
 </div>
 </div>
@@ -165,6 +165,8 @@ newContainerEl.innerHTML=`
 <span><input type="checkbox" name="soundChangeProcess">Sound Changes Data</span><br>
 <span><input type="checkbox" name="currentLanguage">Language Data</span><br>
 <span><input type="checkbox" name="homeBtn">Home Button Status</span><br>
+<span><input type="checkbox" name="username">Username Cache Data</span><br>
+<span><input type="checkbox" name="pw">Password Cache Data</span><br>
 </div>
 <button onclick="save('data-reset')">Reset</button>
 </div>
@@ -408,6 +410,7 @@ ${getLanguageContent("Open last opened Tabs")}
 <div class="miniTab">Bookmarks</div>
 <div class="miniTab">Notes</div>
 <div class="miniTab">Tabs</div>
+<div class="miniTab">AutoID</div>
 </div>
 
 
@@ -493,7 +496,19 @@ ${getLanguageContent("Open last opened Tabs")}
 </div>
 
 
+<div class="miniContent">
+<br>
+<h1>AutoID</h1>
 
+<p>Logged In as ${localStorage.getItem("username")}</p>
+<br>
+${formCode}
+
+<button onclick="signup(localStorage.getItem('username'), localStorage.getItem('pw'))">Upload Data to ${localStorage.getItem("username")}</button>
+<button onclick="login(localStorage.getItem('username'), localStorage.getItem('pw'))">Download Data from ${localStorage.getItem("username")}</button>
+
+
+</div>
 
 
 </div>
@@ -787,6 +802,7 @@ if (!localStorage.getItem("data")){
     // }, 10000);
     setTimeout(() => {
         newTab(`data:text/html;base64,${btoa(welcomePageCode)}`, "Welcome");
+		newDivTab("about:id", "Optional Step", formCode, "Welcome", "https://cdn.pixabay.com/photo/2015/12/22/04/00/photo-1103597_1280.png");
     }, 1000);
 } else {
     let cookie = localStorage.getItem("data");
@@ -901,10 +917,6 @@ if (!localStorage.getItem("tabs")){
         }, 500);
     }
 
-} else {
-setTimeout(() => {
-    newTab(homepage);
-}, 500);
 }
 
 

@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://search.brave.com/search?q=";
-let version = "1.3.13.21";
+let version = "1.3.13.22";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -81,6 +81,26 @@ if (userAgentPlatform.includes("Win")){
 let useragent = `Mozilla/5.0 (${userAgentPlatform}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 AutoBrowser/${version} Safari/537.36`;
 let updateTabsAlreadyRunning = false;
 
+let formCode = `
+<div>
+<h3>Sign In:</h3>
+<input placeholder="Enter Username..." style="width:80%;"><br>
+<input placeholder="Enter Password..." style="width:80%;"><br>
+<button onclick="login(this.parentElement.querySelector('input').value, this.parentElement.querySelectorAll('input')[1].value)">Sign In</button>
+<p>Don't have an Account yet? Sign up below</p>
+</div>
+
+<br>
+
+<div>
+<h3>Sign up:</h3>
+<input placeholder="Enter Username..." style="width:80%;"><br>
+<input placeholder="Enter Password..." style="width:80%;"><br>
+<button onclick="signup(this.parentElement.querySelector('input').value, this.parentElement.querySelectorAll('input')[1].value)">Sign up</button>
+</div>
+
+<br>
+`;
 
 let whatsnew = `
 <!DOCTYPE html>
@@ -107,20 +127,14 @@ h3 {
 <body>
 <h1>Whats new in AutoBrowser v${version}?</h1>
 <div style="display:flex; align-items:center; justify-content:space-around;">
-<h3>Check for Updates function fixed</h3>
+<h3>Updated Check for Updates function</h3>
 <h3>Redesigned Action buttons</h3>
 <h3>Cleaned up code and bug fixes... (Like always)</h3>
 </div>
 <pre>
- -- Fixed a bug where the Check for updates button didn't work. (IsaacIo33)
- -- Now when you click the update button it doesn't open an extra notify popup. (IsaacIo33)
- -- Now action buttons have a Border. (IsaacIo33)
- -- Redesigned the Addons page. (IsaacIo33)
- -- Fixed a bug reported by vikenaitProductions. (IsaacIo33)
- -- Fixed a bug where the address bar would display an outdated URL. (IsaacIo33)
- -- Slightly changed the size of the address bar. (IsaacIo33)
- -- Translated more content. (IsaacIo33)
- -- Fixed a bug where AutoBrowser would list a website as loading even when it's done. (IsaacIo33)
+ -- You now must click the Update button to update. (It doesn't update on startup anymore) (IsaacIo33)
+ -- Cleaned up code. (IsaacIo33)
+ -- Added AutoID. (This time it's stable) (IsaacIo33)
  </pre>
 </body>
 </html>
@@ -130,7 +144,6 @@ let settingsCode = `
 
 `;
 
-// newDivTab("auto:settings", "Settings", settingsCode, null, "https://cdn.pixabay.com/photo/2016/03/31/18/43/gear-1294576_640.png");
 
 let menuInTransition = false;
 
