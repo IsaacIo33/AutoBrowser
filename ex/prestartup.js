@@ -120,6 +120,7 @@ h3 {
  -- Fixed a bug where the address bar would display an outdated URL. (IsaacIo33)
  -- Slightly changed the size of the address bar. (IsaacIo33)
  -- Translated more content. (IsaacIo33)
+ -- Fixed a bug where AutoBrowser would list a website as loading even when it's done. (IsaacIo33)
  </pre>
 </body>
 </html>
