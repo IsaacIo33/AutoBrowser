@@ -56,8 +56,8 @@ newContainerEl.innerHTML=`
 <h1 onclick="newSidebarPage(document.querySelector('.activeWebview').getURL())"><i class="fa-regular fa-square-plus"></i></h1>
 </div>
 <div>
-<h1 onclick="notify('AutoBrowser will relaunch to update'); setTimeout(() => { window.electronAPI.relaunch() }, 1800)" id="updateBtn" class="hidden"><i class="fa-solid fa-cloud-arrow-down"></i></h1>
-<h1 onclick="toggleSettings();" id="settingsBtn"><i class="fa-solid fa-gear"></i></h1>
+<h1 onclick="window.electronAPI.relaunch()" id="updateBtn" class="hidden"><i class="fa-solid fa-cloud-arrow-down"></i></h1>
+<h1 onclick='toggleSettings();' id="settingsBtn"><i class="fa-solid fa-gear"></i></h1>
 </div>
 </div>
 
@@ -921,3 +921,4 @@ if (localStorage.getItem("homeBtn") === "true"){
 
 startup();
 postStartup();
+

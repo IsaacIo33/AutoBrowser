@@ -120,6 +120,7 @@ function runHomePageJS(webview){
                     document.body.querySelector('img').style.display='none';
 
                     document.body.innerHTML+='<br><br>';
+					
                     let newHistory = document.createElement("div");
                     newHistory.id="bookmarks";
                     newHistory.innerHTML += \`${bookmarks.replaceAll('`', '\\`').replaceAll("<br>", "")}\`;
@@ -222,6 +223,9 @@ function newTab(url, tabParent){
 
     newWebview.addEventListener("dom-ready", () => {
         toUpdate = true;
+		setTimeout(() => {
+		updateTabs();
+		}, 50);
     });
 
 
@@ -280,11 +284,6 @@ newNewStyle.textContent = \`
 \`;
 document.body.appendChild(newNewStyle);
 
-let allInsTags = document.querySelectorAll("ins");
-
-for (let i = 0; i < allInsTags.length; i++){
-	allInsTags[i].outerHTML='';
-}
 
 
         
@@ -292,7 +291,47 @@ for (let i = 0; i < allInsTags.length; i++){
             if (newWebview.getURL().toLowerCase().trim() == "https://isaacio33.github.io/auto-start-page/"){
                runHomePageJS(newWebview);
 
-            }
+            } else if (newWebview.getURL().toLowerCase().trim().startsWith("https://isaacio33.github.io/auto-start-page/addons")){
+				newWebview.insertCSS(`
+				     body {
+                    user-select:none;
+                    background-image: radial-gradient(${window.getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()}, white);
+                    background-size:100vw 100vh;
+                    }
+					
+					* {
+						font-family: system-ui, -apple-system, sans-serif;
+					}
+
+                    
+                    
+ 
+
+
+                    .addon {
+                    background-color:#ffffff88 !important;
+                    font-family:system-ui, sans-serif;
+                    display:block;
+                    cursor:pointer;
+                    width:400px !important;
+                    height:180px !important;
+                    margin:5px;
+                    display:flex;
+                    align-items:center;
+                    transition:0.2s;
+                    justify-content:space-around;
+                    border-radius:25px;
+                    flex-direction:column;
+                    }
+					
+					.addon img {
+						width:50px !important;
+					}
+				`);
+			}
+			
+			
+			
     });
 
 	// newWebview.addEventListener("did-fail-load", (event) => {
@@ -313,3 +352,57 @@ updateTabs();
 
 }
 
+function newDivTab(url, title, content, tabParent, favicon){
+    deselectTabs();
+    let inOrder = tabs.length + 1;
+	let nid = inOrder - 1;
+	
+	let newTabObj = { // zuzu1
+	id: nid,
+	favicon: favicon,
+	title: title,
+	active: true,
+	root: tabParent
+	};
+	
+	tabs.push(newTabObj);
+
+    if (url !== homepage){
+        addNewUrlToHistory(url);
+    }
+
+
+
+    let newWebview = document.createElement("div");
+	newWebview.innerHTML=content;
+    newWebview.classList.add("webview");
+    newWebview.classList.add("activeWebview");
+    newContainerEl.appendChild(newWebview);
+	
+	newWebview.getURL = function (){
+		return url;
+	}
+	
+
+	newWebview.getTitle = function (){
+		return title;
+	}
+	
+	newWebview.canGoBack = function (){
+		return false;
+	}
+	
+	newWebview.canGoForward = function (){
+		return false;
+	}
+
+	newWebview.isLoading = function (){
+		return false;
+	}
+
+
+setTimeout(() => {
+updateTabs();
+}, 20);
+
+}

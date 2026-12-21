@@ -385,6 +385,7 @@ Random Swadesh List Word:=Từ danh sách Swadesh ngẫu nhiên:;
 Randomize 100 swadesh word=Chọn ngẫu nhiên 100 từ swadesh;
 Randomize 207 swadesh word=Chọn ngẫu nhiên 207 từ swadesh;
 Home Button Status=Trạng thái nút Trang chủ;
+Source Code=Mã nguồn;
 `,
 `
 
@@ -533,6 +534,7 @@ Random Swadesh List Word:=Corvono Swadesh Sov D̦umar;
 Randomize 100 swadesh word=D̦umars Sov Corvo Swadesh 100;
 Randomize 207 swadesh word=D̦umars Sov Corvo Swadesh 207;
 Home Button Status=Makano Sferon Zekvi;
+Source Code=Okyno Hatmi;
 `,
 ];
 

@@ -30,6 +30,11 @@ function update(){ // Around 28 lines of code ONLY!!
     if (document.getElementById("bookmarks").innerHTML !== bookmarksToText && updateBookmarks){
     document.getElementById("bookmarks").innerHTML = bookmarksToText;
     }
+	
+	document.getElementById("browserConsoleLog").innerText = browserConsoleLog;
+	
+	
+	
 }
 
 let updateTime = 200;
@@ -210,7 +215,7 @@ function setVolume(value){
 
 function checkForUpdates(doNotShow){
 
-let url = "https://raw.githubusercontent.com/IsaacIo33/AutoBrowser/refs/heads/main/ex/app.js"
+let url = "https://raw.githubusercontent.com/IsaacIo33/AutoBrowser/refs/heads/main/ex/prestartup.js"
 // 1. Create the request object
 const xhr = new XMLHttpRequest();
 
@@ -259,6 +264,8 @@ xhr.send();
 
 
 }
+
+checkForUpdates(true);
 
 
 
