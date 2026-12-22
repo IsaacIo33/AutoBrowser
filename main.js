@@ -45,6 +45,13 @@ ipcMain.on('relaunch', () => {
 	app.exit(0);
 });
 
+ipcMain.on('update', async () => {
+	await updateAppFiles();
+	app.relaunch();
+	app.exit(0);
+	
+});
+
 
 
 ipcMain.on('maximize', () => {
@@ -129,10 +136,9 @@ async function updateAppFiles() {
 
 app.whenReady().then(async () => {
 	
-	await updateAppFiles();
+
 	
 	createWindow();
-	
 	
 	});
 

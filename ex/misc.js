@@ -106,7 +106,7 @@ function newSidebarPage(url){
     <input placeholder="Enter URL..." style="width:58%; height:15px;">
     <button onclick="document.querySelectorAll('.newSidebarPages')[Number(this.parentElement.getAttribute('lastId'))-1].click()" style="width:5%;"><i class="fa-solid fa-backward"></i></button>
     <button onclick="document.querySelectorAll('.newSidebarPages')[Number(this.parentElement.getAttribute('lastId'))+1].click()" style="width:5%;"><i class="fa-solid fa-forward"></i></button>
-    <button onclick="newTab(this.parentElement.querySelector('webview').getURL()); this.parentElement.classList.add('hidden')" style="width:5%;"><i class="fa-solid fa-file-export"></i></button>
+    <button onclick="clearSidebars(); newTab(this.parentElement.querySelector('webview').getURL()); this.parentElement.classList.add('hidden')" style="width:5%;"><i class="fa-solid fa-file-export"></i></button>
     <webview src="${url}" style="height:calc(100% - 17px); width:100%; display:flex;" useragent="${useragent}"></webview>`;
     newSidebarPageEl.addEventListener("click", () => {
         clearSidebars(newWebviewEl, newSidebarPageEl);
@@ -352,4 +352,111 @@ save('data');
         lastUpdatedHistory = browsingHistory;
     document.getElementById("historyText").innerHTML = browsingHistory;
     }
+}
+
+
+function login(username, pw){
+
+
+async function sendPostData() {
+  const url = 'https://ioposts.farleyengineeredsolutions.com/auto/data/testgg.php';
+
+  // Prepare the data to send
+  const formData = new URLSearchParams();
+  formData.append('file', username);
+  formData.append('pw', pw);
+  
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      body: formData 
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    }
+
+    const resultString = await response.text();
+	if (resultString.split("%%%MASTERSEPERATE%%%")[0] === pw){
+		if (resultString.split("%%%MASTERSEPERATE%%%")[1]){
+		localStorage.setItem("data", resultString.split("%%%MASTERSEPERATE%%%")[1]);
+		}
+		if (resultString.split("%%%MASTERSEPERATE%%%")[2]){
+		localStorage.setItem("bookmarks", resultString.split("%%%MASTERSEPERATE%%%")[2]);
+		}
+		
+		if (resultString.split("%%%MASTERSEPERATE%%%")[3]){
+		localStorage.setItem("homeBtn", resultString.split("%%%MASTERSEPERATE%%%")[3]);
+		}
+		if (resultString.split("%%%MASTERSEPERATE%%%")[3]){
+		localStorage.setItem("homeBtn", resultString.split("%%%MASTERSEPERATE%%%")[3]);
+		}
+		if (resultString.split("%%%MASTERSEPERATE%%%")[4]){
+		localStorage.setItem("noteData", resultString.split("%%%MASTERSEPERATE%%%")[4]);
+		}
+		if (resultString.split("%%%MASTERSEPERATE%%%")[5]){
+		localStorage.setItem("sidebarPages", resultString.split("%%%MASTERSEPERATE%%%")[5]);
+		}
+		if (resultString.split("%%%MASTERSEPERATE%%%")[6]){
+		localStorage.setItem("tabs", resultString.split("%%%MASTERSEPERATE%%%")[6]);
+		}
+localStorage.setItem('username', username);
+localStorage.setItem('pw', pw);
+		window.electronAPI.relaunch();
+	}
+
+  } catch (error) {
+    console.error('Fetch failed:', error);
+  }
+}
+
+sendPostData();
+
+
+}
+
+
+
+function signup(username, pw){
+
+if (username.replaceAll(" ", "").endsWith(".php")){
+	notify("You can't end your username with .php!");
+	return;
+}
+
+async function run(){
+	  const url = 'https://ioposts.farleyengineeredsolutions.com/auto/data/post.php';
+
+  // Prepare the data to send
+  const formData = new URLSearchParams();
+  formData.append('filename', username);
+  formData.append('wData', `${pw}%%%MASTERSEPERATE%%%${localStorage.getItem('data')}%%%MASTERSEPERATE%%%${localStorage.getItem('bookmarks')}%%%MASTERSEPERATE%%%${localStorage.getItem('homeBtn')}%%%MASTERSEPERATE%%%${localStorage.getItem('noteData')}%%%MASTERSEPERATE%%%${localStorage.getItem('sidebarPages')}%%%MASTERSEPERATE%%%${localStorage.getItem('tabs')}`);
+  
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      body: formData 
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    }
+
+let resultString = await response.text();
+console.log(resultString);
+
+localStorage.setItem('username', username);
+localStorage.setItem('pw', pw);
+
+setTimeout(() => {
+	window.electronAPI.relaunch();
+}, 500);
+
+  } catch (error) {
+    console.error('Fetch failed:', error);
+  }
+
+}
+run();
+
 }

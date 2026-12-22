@@ -386,6 +386,10 @@ Randomize 100 swadesh word=Chọn ngẫu nhiên 100 từ swadesh;
 Randomize 207 swadesh word=Chọn ngẫu nhiên 207 từ swadesh;
 Home Button Status=Trạng thái nút Trang chủ;
 Source Code=Mã nguồn;
+Enter Username...=Nhập tên người dùng...;
+Enter Password=Nhập mật khẩu;
+Don't have an Account yet? Sign up below=Chưa có tài khoản? Đăng ký bên dưới;
+Sign up=Đăng ký;
 `,
 `
 

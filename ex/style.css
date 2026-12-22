@@ -106,6 +106,8 @@ body {
     background-color: rgb(227, 227, 227);
     margin-top: 3px;
     font-size: 0.6rem;
+	z-index:30;
+	-webkit-app-region:no-drag;
 }
 
 .tab:hover button:hover, .group button:hover {
@@ -548,4 +550,31 @@ margin:5px;
 	background-color:var(--theme);
 	border:none;
 	margin:2px;
+}
+
+.divWebview {
+	text-align:center;
+	background-color:white;
+	border:5px solid transparent;
+	border-image:linear-gradient(blue, cyan);
+	display:flex;
+	align-items:center;
+	justify-content:space-around;
+}
+
+.divWebview div {
+	padding:5px;
+	box-shadow:5px 5px 5px lightgray;
+	background-color:lightgray;
+	width:50%;
+	height:100%;
+}
+
+.divWebview button, .divWebview input {
+	margin:5px;
+	padding:5px;
+	background-color:#BFBFBF;
+	box-shadow:3px 3px 3px white;
+	border:none;
+	outline:none;
 }

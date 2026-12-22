@@ -56,7 +56,7 @@ newContainerEl.innerHTML=`
 <h1 onclick="newSidebarPage(document.querySelector('.activeWebview').getURL())"><i class="fa-regular fa-square-plus"></i></h1>
 </div>
 <div>
-<h1 onclick="window.electronAPI.relaunch()" id="updateBtn" class="hidden"><i class="fa-solid fa-cloud-arrow-down"></i></h1>
+<h1 onclick="window.electronAPI.update()" id="updateBtn" class="hidden"><i class="fa-solid fa-cloud-arrow-down"></i></h1>
 <h1 onclick='toggleSettings();' id="settingsBtn"><i class="fa-solid fa-gear"></i></h1>
 </div>
 </div>
@@ -165,6 +165,8 @@ newContainerEl.innerHTML=`
 <span><input type="checkbox" name="soundChangeProcess">Sound Changes Data</span><br>
 <span><input type="checkbox" name="currentLanguage">Language Data</span><br>
 <span><input type="checkbox" name="homeBtn">Home Button Status</span><br>
+<span><input type="checkbox" name="username">Username Cache Data</span><br>
+<span><input type="checkbox" name="pw">Password Cache Data</span><br>
 </div>
 <button onclick="save('data-reset')">Reset</button>
 </div>
@@ -408,6 +410,7 @@ ${getLanguageContent("Open last opened Tabs")}
 <div class="miniTab">Bookmarks</div>
 <div class="miniTab">Notes</div>
 <div class="miniTab">Tabs</div>
+<div class="miniTab">AutoID</div>
 </div>
 
 
@@ -420,7 +423,7 @@ ${getLanguageContent("Open last opened Tabs")}
 <h2>History:</h2>
 <input type="checkbox" onchange="incognito = this.checked; notify('Incognito Status updated'+': '+incognito, 500, false, false, true); save('data'); setTimeout(() => { window.electronAPI.relaunch(); }, 1200);"><span>Incognito</span>
 <p>(When toggling Incognito save any unsaved data because it relaunchs AutoBrowser)</p><br>
-<button onclick="browsingHistory = ''; save('data')">Clear History</button>
+<button onclick="browsingHistory = ''; save('data'); document.getElementById('historyText').innerHTML=browsingHistory">Clear History</button>
 <p id="historyText"></p>
 
 
@@ -493,7 +496,25 @@ ${getLanguageContent("Open last opened Tabs")}
 </div>
 
 
+<div class="miniContent">
+<br>
 
+<div style="display:flex; align-items:center; justify-content:space-around;">
+<img src="https://cdn.pixabay.com/photo/2015/12/22/04/00/photo-1103597_1280.png" alt="Profile" height="50">
+<h1>AutoID</h1>
+</div>
+
+
+<p class='loggedInOnlyDisplay'>Logged In as ${localStorage.getItem("username")}</p>
+<br>
+${formCode}
+
+<button onclick="signup(localStorage.getItem('username'), localStorage.getItem('pw'))" class='loggedInOnlyDisplay'>Upload Data to ${localStorage.getItem("username")}</button>
+<button onclick="login(localStorage.getItem('username'), localStorage.getItem('pw'))" class='loggedInOnlyDisplay'>Download Data from ${localStorage.getItem("username")}</button>
+<br>
+<button onclick="localStorage.removeItem('username'); localStorage.removeItem('pw'); window.electronAPI.relaunch()" class="loggedInOnlyDisplay">Log Out</button>
+
+</div>
 
 
 </div>
@@ -787,6 +808,7 @@ if (!localStorage.getItem("data")){
     // }, 10000);
     setTimeout(() => {
         newTab(`data:text/html;base64,${btoa(welcomePageCode)}`, "Welcome");
+		newDivTab("about:id", "Optional Step", formCode, "Welcome", "https://cdn.pixabay.com/photo/2015/12/22/04/00/photo-1103597_1280.png");
     }, 1000);
 } else {
     let cookie = localStorage.getItem("data");
@@ -901,10 +923,6 @@ if (!localStorage.getItem("tabs")){
         }, 500);
     }
 
-} else {
-setTimeout(() => {
-    newTab(homepage);
-}, 500);
 }
 
 
@@ -914,6 +932,12 @@ if (localStorage.getItem("soundChangeProcess")){
 
 if (localStorage.getItem("homeBtn") === "true"){
 	document.getElementById("homeBtn").classList.remove("hidden");
+}
+
+if (!localStorage.getItem("username")){
+for (let i = 0; i < document.querySelectorAll(".loggedInOnlyDisplay").length; i++){
+	document.querySelectorAll(".loggedInOnlyDisplay")[i].style.display="none";
+}
 }
 
 }

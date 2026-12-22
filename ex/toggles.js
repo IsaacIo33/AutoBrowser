@@ -169,7 +169,7 @@ updateAddressBarValue();
 
 
 if (updateTabsAlreadyRunning){
-	return;
+	//return;
 }
 
 updateTabsAlreadyRunning = true;
@@ -184,7 +184,18 @@ let toAppendTo = document.getElementById("tabContainer");
 if (ce.root){
 if (!document.querySelector(`.group_${ce.root}`)){
 let newGroup = document.createElement("div");
-newGroup.innerHTML = `<p style="margin:3px;">${ce.root}</p><button onclick="newTab(homepage, '${ce.root}')" class="newGroupTabBtn"><i class="fa-regular fa-square-plus"></i></button>`;
+let newLabel = document.createElement("p");
+newLabel.textContent = ce.root;
+newLabel.style.margin="3px";
+newGroup.prepend(newLabel);
+let newButton = document.createElement("button");
+newButton.innerHTML=`<i class="fa-regular fa-square-plus"></i>`;
+newButton.classList.add("newGroupTabBtn");
+newButton.addEventListener("click", () => {
+	newTab(homepage, ce.root);
+});
+newGroup.appendChild(newButton);
+
 newGroup.classList.add("group");
 newGroup.classList.add(`group_${ce.root}`);
 document.getElementById("tabContainer").appendChild(newGroup);
