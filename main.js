@@ -46,10 +46,11 @@ ipcMain.on('relaunch', () => {
 });
 
 ipcMain.on('update', async () => {
+	/* (Uncomment when publishing) 
 	await updateAppFiles();
 	app.relaunch();
 	app.exit(0);
-	
+	*/
 });
 
 
