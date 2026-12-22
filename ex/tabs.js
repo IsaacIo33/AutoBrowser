@@ -225,10 +225,13 @@ function newTab(url, tabParent){
 
     newWebview.addEventListener("dom-ready", () => {
         toUpdate = true;
+    });
+	
+	newWebview.addEventListener("did-finish-load", () => {
 		setTimeout(() => {
 		updateTabs();
 		}, 50);
-    });
+	});
 
 
 

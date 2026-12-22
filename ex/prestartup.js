@@ -104,13 +104,10 @@ let formCode = `
 <br>
 `;
 
-if (currentLanguage > 0){
-for (let i = 0; i < languages[currentLanguage].split("\n").length; i++){
-	let element = languages[currentLanguage].split("\n")[i];
-	if (!element.split("=")[1]){ continue; }
-	formCode = formCode.replaceAll(">"+element.split("=")[0]+"<", ">"+element.split("=")[1].split(";")[0]+"<").replaceAll("'"+element.split("=")[0]+"'", "'"+element.split("=")[1].split(";")[0]+"'").replaceAll("\""+element.split("=")[0]+"\"", "\""+element.split("=")[1].split(";")[0]+"\"");
+if (localStorage.getItem("username")){
+	formCode = "<h3>Welcome back, "+localStorage.getItem("username")+"!</h3><br>";
 }
-}
+
 
 
 
@@ -145,8 +142,9 @@ h3 {
 </div>
 <pre>
  -- Added a page Translation Feature. (Requires AutoID) (IsaacIo33)
- -- Fixed a bug. (IsaacIo33)
+ -- Fixed some bugs. (IsaacIo33)
  -- Translated more Content. (IsaacIo33)
+ -- Updated the Menu. (IsaacIo33)
  </pre>
 </body>
 </html>

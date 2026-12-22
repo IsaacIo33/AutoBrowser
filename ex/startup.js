@@ -32,6 +32,14 @@ if (localStorage.getItem("bookmarks") || localStorage.getItem("bookmarks") == ""
 }
 
 
+if (currentLanguage > 0){
+for (let i = 0; i < languages[currentLanguage].split("\n").length; i++){
+	let element = languages[currentLanguage].split("\n")[i];
+	if (!element.split("=")[1]){ continue; }
+	formCode = formCode.replaceAll(">"+element.split("=")[0]+"<", ">"+element.split("=")[1].split(";")[0]+"<").replaceAll("'"+element.split("=")[0]+"'", "'"+element.split("=")[1].split(";")[0]+"'").replaceAll("\""+element.split("=")[0]+"\"", "\""+element.split("=")[1].split(";")[0]+"\"");
+}
+}
+
 // <script type="module" src="https://cdn.skypack.dev/vanilla-colorful"></script>
 
 
@@ -829,7 +837,7 @@ From:
 </div>
 <div style="display:flex; align-items:center; justify-content:center; width:100%;">
 <input id="bar" placeholder="Search the Web or Enter URL">
-<button onclick="toggleMenu()" class="barBtn" id="toggleMenuBtn"><i class="fa-solid fa-square-caret-down"></i></button>
+<button onclick="toggleMenu()" class="barBtn" id="toggleMenuBtn"><i class="fa-solid fa-bars"></i></button>
 <button onclick="document.querySelector('#sidebar').classList.toggle('sidebarHidden'); if (document.querySelector('#sidebar').classList.contains('sidebarHidden')){ document.documentElement.style.setProperty('--sidebarWidth', '0px'); clearSidebars(null) } else { document.documentElement.style.setProperty('--sidebarWidth', '45px'); }" class="barBtn"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-layout-sidebar-inset" viewBox="0 0 16 16">
   <path d="M14 2a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM2 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2z"/>
   <path d="M3 4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
