@@ -13,5 +13,6 @@ To create your own browser from the source you can download AutoBrowser and remo
 
 You can fork AutoBrowser to create your own <b>Web Browser</b>.
 
-You can open Pull Requests which: <b>may</b> or <b>may not</b> be accepted.
+You can open Pull Requests which will be reviewed:
+
 View Contributing.md for more information (required).
