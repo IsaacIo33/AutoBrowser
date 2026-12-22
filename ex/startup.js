@@ -423,7 +423,7 @@ ${getLanguageContent("Open last opened Tabs")}
 <h2>History:</h2>
 <input type="checkbox" onchange="incognito = this.checked; notify('Incognito Status updated'+': '+incognito, 500, false, false, true); save('data'); setTimeout(() => { window.electronAPI.relaunch(); }, 1200);"><span>Incognito</span>
 <p>(When toggling Incognito save any unsaved data because it relaunchs AutoBrowser)</p><br>
-<button onclick="browsingHistory = ''; save('data')">Clear History</button>
+<button onclick="browsingHistory = ''; save('data'); document.getElementById('historyText').innerHTML=browsingHistory">Clear History</button>
 <p id="historyText"></p>
 
 
@@ -498,15 +498,21 @@ ${getLanguageContent("Open last opened Tabs")}
 
 <div class="miniContent">
 <br>
-<h1>AutoID</h1>
 
-<p>Logged In as ${localStorage.getItem("username")}</p>
+<div style="display:flex; align-items:center; justify-content:space-around;">
+<img src="https://cdn.pixabay.com/photo/2015/12/22/04/00/photo-1103597_1280.png" alt="Profile" height="50">
+<h1>AutoID</h1>
+</div>
+
+
+<p class='loggedInOnlyDisplay'>Logged In as ${localStorage.getItem("username")}</p>
 <br>
 ${formCode}
 
-<button onclick="signup(localStorage.getItem('username'), localStorage.getItem('pw'))">Upload Data to ${localStorage.getItem("username")}</button>
-<button onclick="login(localStorage.getItem('username'), localStorage.getItem('pw'))">Download Data from ${localStorage.getItem("username")}</button>
-
+<button onclick="signup(localStorage.getItem('username'), localStorage.getItem('pw'))" class='loggedInOnlyDisplay'>Upload Data to ${localStorage.getItem("username")}</button>
+<button onclick="login(localStorage.getItem('username'), localStorage.getItem('pw'))" class='loggedInOnlyDisplay'>Download Data from ${localStorage.getItem("username")}</button>
+<br>
+<button onclick="localStorage.removeItem('username'); localStorage.removeItem('pw'); window.electronAPI.relaunch()" class="loggedInOnlyDisplay">Log Out</button>
 
 </div>
 
@@ -926,6 +932,12 @@ if (localStorage.getItem("soundChangeProcess")){
 
 if (localStorage.getItem("homeBtn") === "true"){
 	document.getElementById("homeBtn").classList.remove("hidden");
+}
+
+if (!localStorage.getItem("username")){
+for (let i = 0; i < document.querySelectorAll(".loggedInOnlyDisplay").length; i++){
+	document.querySelectorAll(".loggedInOnlyDisplay")[i].style.display="none";
+}
 }
 
 }

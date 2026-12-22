@@ -81,6 +81,7 @@ if (userAgentPlatform.includes("Win")){
 let useragent = `Mozilla/5.0 (${userAgentPlatform}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 AutoBrowser/${version} Safari/537.36`;
 let updateTabsAlreadyRunning = false;
 
+
 let formCode = `
 <div>
 <h3>Sign In:</h3>
@@ -97,10 +98,13 @@ let formCode = `
 <input placeholder="Enter Username..." style="width:80%;"><br>
 <input placeholder="Enter Password..." style="width:80%;"><br>
 <button onclick="signup(this.parentElement.querySelector('input').value, this.parentElement.querySelectorAll('input')[1].value)">Sign up</button>
+<p>All data <sup>besides your username</sup> is encrypted!</p>
 </div>
 
 <br>
 `;
+
+
 
 let whatsnew = `
 <!DOCTYPE html>
@@ -128,13 +132,15 @@ h3 {
 <h1>Whats new in AutoBrowser v${version}?</h1>
 <div style="display:flex; align-items:center; justify-content:space-around;">
 <h3>Updated Check for Updates function</h3>
-<h3>Redesigned Action buttons</h3>
+<h3>AutoID</h3>
 <h3>Cleaned up code and bug fixes... (Like always)</h3>
 </div>
 <pre>
  -- You now must click the Update button to update. (It doesn't update on startup anymore) (IsaacIo33)
  -- Cleaned up code. (IsaacIo33)
  -- Added AutoID. (This time it's stable) (IsaacIo33)
+ -- Fixed some bugs. (IsaacIo33)
+ -- Fixed Security Issues. (IsaacIo33)
  </pre>
 </body>
 </html>

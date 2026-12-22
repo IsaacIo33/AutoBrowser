@@ -106,6 +106,8 @@ body {
     background-color: rgb(227, 227, 227);
     margin-top: 3px;
     font-size: 0.6rem;
+	z-index:30;
+	-webkit-app-region:no-drag;
 }
 
 .tab:hover button:hover, .group button:hover {

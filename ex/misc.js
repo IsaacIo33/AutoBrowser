@@ -106,7 +106,7 @@ function newSidebarPage(url){
     <input placeholder="Enter URL..." style="width:58%; height:15px;">
     <button onclick="document.querySelectorAll('.newSidebarPages')[Number(this.parentElement.getAttribute('lastId'))-1].click()" style="width:5%;"><i class="fa-solid fa-backward"></i></button>
     <button onclick="document.querySelectorAll('.newSidebarPages')[Number(this.parentElement.getAttribute('lastId'))+1].click()" style="width:5%;"><i class="fa-solid fa-forward"></i></button>
-    <button onclick="newTab(this.parentElement.querySelector('webview').getURL()); this.parentElement.classList.add('hidden')" style="width:5%;"><i class="fa-solid fa-file-export"></i></button>
+    <button onclick="clearSidebars(); newTab(this.parentElement.querySelector('webview').getURL()); this.parentElement.classList.add('hidden')" style="width:5%;"><i class="fa-solid fa-file-export"></i></button>
     <webview src="${url}" style="height:calc(100% - 17px); width:100%; display:flex;" useragent="${useragent}"></webview>`;
     newSidebarPageEl.addEventListener("click", () => {
         clearSidebars(newWebviewEl, newSidebarPageEl);
@@ -359,11 +359,12 @@ function login(username, pw){
 
 
 async function sendPostData() {
-  const url = 'https://ioposts.farleyengineeredsolutions.com/auto/data/'+username;
+  const url = 'https://ioposts.farleyengineeredsolutions.com/auto/data/testgg.php';
 
   // Prepare the data to send
   const formData = new URLSearchParams();
   formData.append('file', username);
+  formData.append('pw', pw);
   
   try {
     const response = await fetch(url, {
@@ -417,6 +418,11 @@ sendPostData();
 
 
 function signup(username, pw){
+
+if (username.replaceAll(" ", "").endsWith(".php")){
+	notify("You can't end your username with .php!");
+	return;
+}
 
 async function run(){
 	  const url = 'https://ioposts.farleyengineeredsolutions.com/auto/data/post.php';
