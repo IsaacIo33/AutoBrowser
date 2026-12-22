@@ -727,6 +727,74 @@ ${getLanguageContent("Match Case")}
 </div>
 </fieldset>
 
+
+<br><br>
+
+
+
+<fieldset class='disableIfNoAutoId'>
+
+<legend>Page Translation:</legend>
+From:
+<select>
+<option value="en">English</option>
+<option value="vi">Vietnamese</option>
+<option value="ka">Georgian</option>
+<option value="de">German</option>
+<option value="nl">Dutch</option>
+<option value="sr">Serbian</option>
+<option value="fr">French</option>
+<option value="hy">Armenian</option>
+<option value="el">Greek</option>
+<option value="sk">Slovak</option>
+<option value="ja">Japanese</option>
+<option value="ne">Nepali</option>
+<option value="cnh">Hakha Chin</option>
+<option value="zh-TW">Chinese (Traditional)</option>
+<option value="zh-CN">Chinese (Simple)</option>
+<option value="hi">Hindi</option>
+<option value="hu">Hungarian</option>
+<option value="ru">Russian</option>
+<option value="es">Spanish</option>
+<option value="bn">Bengali</option>
+<option value="mn">Mongolian</option>
+<option value="ar">Arabic</option>
+<option value="crh-Latn">Crimean Tatar (Latin)</option>
+</select>
+ to 
+<select>
+<option value="vi">Vietnamese</option>
+<option value="ka">Georgian</option>
+<option value="de">German</option>
+<option value="nl">Dutch</option>
+<option value="en">English</option>
+<option value="sr">Serbian</option>
+<option value="fr">French</option>
+<option value="hy">Armenian</option>
+<option value="el">Greek</option>
+<option value="sk">Slovak</option>
+<option value="ja">Japanese</option>
+<option value="ne">Nepali</option>
+<option value="cnh">Hakha Chin</option>
+<option value="zh-TW">Chinese (Traditional)</option>
+<option value="zh-CN">Chinese (Simple)</option>
+<option value="hi">Hindi</option>
+<option value="hu">Hungarian</option>
+<option value="ru">Russian</option>
+<option value="es">Spanish</option>
+<option value="bn">Bengali</option>
+<option value="mn">Mongolian</option>
+<option value="ar">Arabic</option>
+<option value="crh-Latn">Crimean Tatar (Latin)</option>
+</select>
+<br>
+<button onclick="pageTranslation(this.parentElement.querySelector('select').value, this.parentElement.querySelectorAll('select')[1].value)">Translate</button>
+
+</fieldset>
+
+
+
+
 </div>
 
 </div>
@@ -808,7 +876,7 @@ if (!localStorage.getItem("data")){
     // }, 10000);
     setTimeout(() => {
         newTab(`data:text/html;base64,${btoa(welcomePageCode)}`, "Welcome");
-		newDivTab("about:id", "Optional Step", formCode, "Welcome", "https://cdn.pixabay.com/photo/2015/12/22/04/00/photo-1103597_1280.png");
+		newDivTab("about:id", "Optional Step", "<div><img src='https://cdn.pixabay.com/photo/2020/04/04/03/42/space-5000696_1280.png' alt='Computer Space rocket' height='120'><br><h1>Get started with your AutoID Account:</h1><br></div>"+formCode.replaceAll('below', 'on the right'), "Welcome", "https://cdn.pixabay.com/photo/2015/12/22/04/00/photo-1103597_1280.png");
     }, 1000);
 } else {
     let cookie = localStorage.getItem("data");
@@ -937,6 +1005,11 @@ if (localStorage.getItem("homeBtn") === "true"){
 if (!localStorage.getItem("username")){
 for (let i = 0; i < document.querySelectorAll(".loggedInOnlyDisplay").length; i++){
 	document.querySelectorAll(".loggedInOnlyDisplay")[i].style.display="none";
+}
+for (let i = 0; i < document.querySelectorAll(".disableIfNoAutoId").length; i++){
+	document.querySelectorAll(".disableIfNoAutoId")[i].disabled="true";
+	document.querySelectorAll(".disableIfNoAutoId")[i].style.filter="grayscale(100%)";
+	document.querySelectorAll(".disableIfNoAutoId")[i].innerHTML += "<br> - Requires to be Logged In with AutoID - ";
 }
 }
 

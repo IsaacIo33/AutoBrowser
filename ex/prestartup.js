@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://search.brave.com/search?q=";
-let version = "1.3.13.22";
+let version = "1.3.13.23";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -104,6 +104,14 @@ let formCode = `
 <br>
 `;
 
+if (currentLanguage > 0){
+for (let i = 0; i < languages[currentLanguage].split("\n").length; i++){
+	let element = languages[currentLanguage].split("\n")[i];
+	if (!element.split("=")[1]){ continue; }
+	formCode = formCode.replaceAll(">"+element.split("=")[0]+"<", ">"+element.split("=")[1].split(";")[0]+"<").replaceAll("'"+element.split("=")[0]+"'", "'"+element.split("=")[1].split(";")[0]+"'").replaceAll("\""+element.split("=")[0]+"\"", "\""+element.split("=")[1].split(";")[0]+"\"");
+}
+}
+
 
 
 let whatsnew = `
@@ -131,16 +139,14 @@ h3 {
 <body>
 <h1>Whats new in AutoBrowser v${version}?</h1>
 <div style="display:flex; align-items:center; justify-content:space-around;">
-<h3>Updated Check for Updates function</h3>
+<h3>Page Translation</h3>
 <h3>AutoID</h3>
 <h3>Cleaned up code and bug fixes... (Like always)</h3>
 </div>
 <pre>
- -- You now must click the Update button to update. (It doesn't update on startup anymore) (IsaacIo33)
- -- Cleaned up code. (IsaacIo33)
- -- Added AutoID. (This time it's stable) (IsaacIo33)
- -- Fixed some bugs. (IsaacIo33)
- -- Fixed Security Issues. (IsaacIo33)
+ -- Added a page Translation Feature. (Requires AutoID) (IsaacIo33)
+ -- Fixed a bug. (IsaacIo33)
+ -- Translated more Content. (IsaacIo33)
  </pre>
 </body>
 </html>
