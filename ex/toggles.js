@@ -365,17 +365,19 @@ function toggleMenu(){
     setTimeout(() => {
         menuInTransition = true;
         newMenu.style.height="calc(100% - 300px)";
+        newMenu.style.width="40%";
+        newMenu.style.marginLeft="60%";
         setTimeout(() => {
             menuInTransition = false;
         }, 500);
     }, 1);
     document.body.prepend(newMenu);
-    document.getElementById("toggleMenuBtn").innerHTML='<i class="fa-solid fa-square-caret-up"></i>';
     } else {
         setTimeout(() => {
         menuInTransition = true;
         document.getElementById("menu").style.height="0px";
-        document.getElementById("toggleMenuBtn").innerHTML='<i class="fa-solid fa-square-caret-down"></i>';
+        document.getElementById("menu").style.width="0%";
+        document.getElementById("menu").style.marginLeft="100%";
         setTimeout(() => {
         document.getElementById("menu").outerHTML = '';
         menuInTransition = false;

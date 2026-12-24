@@ -124,7 +124,9 @@ function runHomePageJS(webview){
                     let newHistory = document.createElement("div");
                     newHistory.id="bookmarks";
                     newHistory.innerHTML += \`${bookmarks.replaceAll('`', '\\`').replaceAll("<br>", "")}\`;
+					if (${!webview.parentElement.classList.contains('sidebarApp')}){
                     document.body.appendChild(newHistory);
+					}
 
                     document.querySelector("form").action="${searchURL.split("?")[0]}";
                     document.querySelector("form").querySelectorAll("input")[1].placeholder="Search with ${sName}";
@@ -223,10 +225,13 @@ function newTab(url, tabParent){
 
     newWebview.addEventListener("dom-ready", () => {
         toUpdate = true;
+    });
+	
+	newWebview.addEventListener("did-finish-load", () => {
 		setTimeout(() => {
 		updateTabs();
 		}, 50);
-    });
+	});
 
 
 

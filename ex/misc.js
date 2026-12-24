@@ -127,6 +127,10 @@ function newSidebarPage(url){
         });
 		save('miniSidebarBrowsers');
     });
+	
+
+	
+	
     newWebviewEl.querySelector("webview").addEventListener("did-navigate", (event) => {
         if (newWebviewEl.querySelector("input") !== document.activeElement){
         newWebviewEl.querySelector("input").value = event.url;
@@ -431,6 +435,8 @@ async function run(){
   const formData = new URLSearchParams();
   formData.append('filename', username);
   formData.append('wData', `${pw}%%%MASTERSEPERATE%%%${localStorage.getItem('data')}%%%MASTERSEPERATE%%%${localStorage.getItem('bookmarks')}%%%MASTERSEPERATE%%%${localStorage.getItem('homeBtn')}%%%MASTERSEPERATE%%%${localStorage.getItem('noteData')}%%%MASTERSEPERATE%%%${localStorage.getItem('sidebarPages')}%%%MASTERSEPERATE%%%${localStorage.getItem('tabs')}`);
+  console.log(formData);
+  
   
   try {
     const response = await fetch(url, {

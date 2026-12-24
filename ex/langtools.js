@@ -389,7 +389,14 @@ Source Code=Mã nguồn;
 Enter Username...=Nhập tên người dùng...;
 Enter Password=Nhập mật khẩu;
 Don't have an Account yet? Sign up below=Chưa có tài khoản? Đăng ký bên dưới;
+Sign up:=Đăng ký;
 Sign up=Đăng ký;
+Sign In:=Đăng nhập:;
+Sign In=Đăng nhập;
+Enter Password...=Nhập mật khẩu...;
+All data =Mọi dữ liệu ;
+besides your username=ngoại trừ tên người dùng của bạn;
+ is encrypted!=đều được mã hóa!;
 `,
 `
 
@@ -539,6 +546,17 @@ Randomize 100 swadesh word=D̦umars Sov Corvo Swadesh 100;
 Randomize 207 swadesh word=D̦umars Sov Corvo Swadesh 207;
 Home Button Status=Makano Sferon Zekvi;
 Source Code=Okyno Hatmi;
+Enter Username...=UNTRANSLATED;
+Enter Password=UNTRANSLATED;
+Don't have an Account yet? Sign up below=UNTRANSLATED;
+Sign up:=UNTRANSLATED;
+Sign up=UNTRANSLATED;
+Sign In:=UNTRANSLATED;
+Sign In=UNTRANSLATED;
+Enter Password...=UNTRANSLATED;
+All data =UNTRANSLATED;
+besides your username=UNTRANSLATED;
+ is encrypted!=UNTRANSLATED;
 `,
 ];
 
@@ -572,4 +590,40 @@ function randomSwadeshListWordGenerator(amount){
 	} else {
 	return swadesh100[Math.floor(Math.random()*swadesh100.length)];
 	}
+}
+
+function pageTranslation(from, to){
+	document.querySelector(".activeWebview").executeJavaScript(`
+	let newDiv = document.createElement("div");
+	newDiv.id="google_translate_element";
+	newDiv.style.height="1px";
+	newDiv.style.overflow="auto";
+	newDiv.style.width="0px";
+	document.body.prepend(newDiv);
+
+	let newScript = document.createElement("script");
+	newScript.src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+	document.body.appendChild(newScript);
+  window.location.hash = '#googtrans(${from}|${to})';
+
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({pageLanguage: '${from}', layout: google.translate.TranslateElement.InlineLayout.SIMPLE}, 'google_translate_element');
+
+
+
+}
+	`);
+	
+	/*
+	
+	
+<div id="google_translate_element"></div>
+
+<script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({pageLanguage: 'en'}, 'google_translate_element');
+}
+</script>
+	
+	*/
 }
