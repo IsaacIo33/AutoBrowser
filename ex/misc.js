@@ -350,7 +350,7 @@ function findInPage(query, caseSen){
 // }
 
 function addNewUrlToHistory(url){
-browsingHistory += "<p>"+url+"</p>";
+browsingHistory = `<p>${url}</p>${browsingHistory}`;
 save('data');
     if (updateHistory && lastUpdatedHistory !== browsingHistory){
         lastUpdatedHistory = browsingHistory;
