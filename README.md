@@ -19,3 +19,4 @@ You can fork AutoBrowser to create your own <b>Web Browser</b>.
 You can open Pull Requests which will be reviewed:
 
 View Contributing.md for more information (required).
+
