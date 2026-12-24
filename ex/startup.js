@@ -9,6 +9,9 @@ for (let i = 0; i < languages[currentLanguage].split("\n").length; i++){
 }
 }
 
+    if (!localStorage.getItem("profilepicture")){
+        localStorage.setItem("profilepicture", "https://cdn.pixabay.com/photo/2017/07/18/23/23/user-2517433_1280.png");
+    }
     if (localStorage.getItem("data")){
 
         document.documentElement.style.setProperty('--theme', localStorage.getItem("data").split("%%%")[0]);
@@ -175,6 +178,7 @@ newContainerEl.innerHTML=`
 <span><input type="checkbox" name="homeBtn">Home Button Status</span><br>
 <span><input type="checkbox" name="username">Username Cache Data</span><br>
 <span><input type="checkbox" name="pw">Password Cache Data</span><br>
+<span><input type="checkbox" name="profilepicture">Profile Picture Cache</span><br>
 </div>
 <button onclick="save('data-reset')">Reset</button>
 </div>
@@ -512,7 +516,27 @@ ${getLanguageContent("Open last opened Tabs")}
 <h1>AutoID</h1>
 </div>
 
-
+<div class='loggedInOnlyDisplay' style='display:flex; align-items:center; justify-content:space-around;'>
+<img src="${localStorage.getItem("profilepicture")}" alt="Profile Picture" height="50" id="profilePictureMain">
+<p>${localStorage.getItem("username")}</p>
+</div>
+<div class='loggedInOnlyDisplay'>
+<br>
+<fieldset>
+<legend>Customize Profile Picture</legend>
+<img src="https://cdn.pixabay.com/photo/2017/07/18/23/23/user-2517433_1280.png" alt="Blue-Green Profile Picture" height="50" onclick="localStorage.setItem('profilepicture', this.src); this.parentElement.parentElement.parentElement.querySelector('#profilePictureMain').src=this.src">
+<img src="https://cdn.pixabay.com/photo/2016/03/31/17/33/avatar-1293744_1280.png" alt="Profile Picture" height="50" onclick="localStorage.setItem('profilepicture', this.src); this.parentElement.parentElement.parentElement.querySelector('#profilePictureMain').src=this.src">
+<img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973461_1280.png" alt="Profile Picture" height="50" onclick="localStorage.setItem('profilepicture', this.src); this.parentElement.parentElement.parentElement.querySelector('#profilePictureMain').src=this.src">
+<img src="https://cdn.pixabay.com/photo/2012/04/26/19/43/profile-42914_1280.png" alt="Profile Picture" height="50" onclick="localStorage.setItem('profilepicture', this.src); this.parentElement.parentElement.parentElement.querySelector('#profilePictureMain').src=this.src">
+<img src="https://cdn.pixabay.com/photo/2015/12/22/04/00/photo-1103596_1280.png" alt="Profile Picture" height="50" onclick="localStorage.setItem('profilepicture', this.src); this.parentElement.parentElement.parentElement.querySelector('#profilePictureMain').src=this.src">
+<img src="https://cdn.pixabay.com/photo/2023/08/13/16/06/linux-8187943_1280.png" alt="Ubuntu Loo" height="50" onclick="localStorage.setItem('profilepicture', this.src); this.parentElement.parentElement.parentElement.querySelector('#profilePictureMain').src=this.src">
+<img src="https://cdn.pixabay.com/photo/2022/08/18/17/43/ship-7395378_1280.png" alt="Ship" height="50" onclick="localStorage.setItem('profilepicture', this.src); this.parentElement.parentElement.parentElement.querySelector('#profilePictureMain').src=this.src">
+<img src="https://cdn.pixabay.com/photo/2020/11/29/05/11/console-5786491_1280.png" alt="Code" height="50" onclick="localStorage.setItem('profilepicture', this.src); this.parentElement.parentElement.parentElement.querySelector('#profilePictureMain').src=this.src">
+<img src="https://cdn.pixabay.com/photo/2018/10/23/22/11/domino-3769153_1280.png" alt="Domino" height="50" onclick="localStorage.setItem('profilepicture', this.src); this.parentElement.parentElement.parentElement.querySelector('#profilePictureMain').src=this.src">
+</fieldset>
+<br>
+<button onclick="newTab('https://ioposts.farleyengineeredsolutions.com/auto/data/uu.php?username='+localStorage.getItem('username'))">View Public Profile listing</button>
+</div>
 <p class='loggedInOnlyDisplay'>Logged In as ${localStorage.getItem("username")}</p>
 <br>
 ${formCode}

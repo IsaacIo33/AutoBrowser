@@ -149,6 +149,8 @@ h3 {
  -- Removed a useless variable in the code. (IsaacIo33)
  -- Translated more content... (vikenaitProductions)
  -- Added a toggle password input visiblity button to AutoID (Log In and Sign up) (IsaacIo33)
+ -- Added the Profile Picture feature for AutoID. (IsaacIo33)
+ -- Introducing Public Profile listings! (Only displays Profile picture, Username and last time the user used AutoID) (IsaacIo33)
  </pre>
 </body>
 </html>

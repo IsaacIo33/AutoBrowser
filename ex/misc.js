@@ -404,6 +404,9 @@ async function sendPostData() {
 		if (resultString.split("%%%MASTERSEPERATE%%%")[6]){
 		localStorage.setItem("tabs", resultString.split("%%%MASTERSEPERATE%%%")[6]);
 		}
+		if (resultString.split("%%%MASTERSEPERATE%%%")[7]){
+		localStorage.setItem("profilepicture", resultString.split("%%%MASTERSEPERATE%%%")[7]);
+		}
 localStorage.setItem('username', username);
 localStorage.setItem('pw', pw);
 		window.electronAPI.relaunch();
@@ -431,10 +434,13 @@ if (username.replaceAll(" ", "").endsWith(".php")){
 async function run(){
 	  const url = 'https://ioposts.farleyengineeredsolutions.com/auto/data/post.php';
 
+    let dataToSave = [pw, localStorage.getItem('data'), localStorage.getItem('bookmarks'), localStorage.getItem('homeBtn'), localStorage.getItem('noteData'), localStorage.getItem('sidebarPages'), localStorage.getItem('tabs'), localStorage.getItem('profilepicture')];
+
+
   // Prepare the data to send
   const formData = new URLSearchParams();
   formData.append('filename', username);
-  formData.append('wData', `${pw}%%%MASTERSEPERATE%%%${localStorage.getItem('data')}%%%MASTERSEPERATE%%%${localStorage.getItem('bookmarks')}%%%MASTERSEPERATE%%%${localStorage.getItem('homeBtn')}%%%MASTERSEPERATE%%%${localStorage.getItem('noteData')}%%%MASTERSEPERATE%%%${localStorage.getItem('sidebarPages')}%%%MASTERSEPERATE%%%${localStorage.getItem('tabs')}`);
+  formData.append('wData', dataToSave.join("%%%MASTERSEPERATE%%%"));
   console.log(formData);
   
   
