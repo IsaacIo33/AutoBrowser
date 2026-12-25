@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://search.brave.com/search?q=";
-let version = "1.3.13.24";
+let version = "1.3.13.25";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -145,12 +145,11 @@ h3 {
 <h3>Cleaned up code and bug fixes... (Like always)</h3>
 </div>
 <pre>
- -- Now new records in Browsing history get added to the top and not the bottom. (IsaacIo33)
- -- Removed a useless variable in the code. (IsaacIo33)
- -- Translated more content... (vikenaitProductions)
- -- Added a toggle password input visiblity button to AutoID (Log In and Sign up) (IsaacIo33)
- -- Added the Profile Picture feature for AutoID. (IsaacIo33)
- -- Introducing Public Profile listings! (Only displays Profile picture, Username and last time the user used AutoID) (IsaacIo33)
+ -- Reordered 2 buttons in the sidebar. (IsaacIo33)
+ -- Orginazed AutoID. (IsaacIo33)
+ -- Fixed a bug where when you Use page translation then reload the homepage it doesn't get new content (On a tab). (IsaacIo33)
+ -- Fixed a bug where when you add a page that you previously used page translation on to a mini sidebar browser it doesn't get new content. (IsaacIo33)
+ -- Fixed a potential Speed issue. (IsaacIo33)
  </pre>
 </body>
 </html>

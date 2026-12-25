@@ -60,8 +60,8 @@ newContainerEl.innerHTML=`
 <h1 onclick="document.querySelector('.activeWebview').goForward()" id="goForward" class="hidden"><i class="fa-solid fa-angle-right"></i></h1>
 <h1 onclick="document.querySelector('.activeWebview').print()" id="printOpenBtn" class="hidden"><i class="fa-solid fa-print"></i></h1>
 <h1 onclick="readingMode()" id="readOpenBtn" class="hidden"><i class="fa-solid fa-book-open"></i></h1>
-<h1 onclick="toggleDevTools()" id="devToolsOpenBtn"><i class="fa-solid fa-code"></i></h1>
 <h1 onclick="toggleHistory()" id="historyOpenBtn"><i class="fa-solid fa-database"></i></h1>
+<h1 onclick="toggleDevTools()" id="devToolsOpenBtn"><i class="fa-solid fa-code"></i></h1>
 <h1 onclick="toggleNewTabGroup()" id="newTabGroupBtn"><i class="fa-solid fa-screwdriver-wrench"></i></h1>
 <div id="miniSidebarBrowserBtnContainer"></div>
 <h1 onclick="newSidebarPage(document.querySelector('.activeWebview').getURL())"><i class="fa-regular fa-square-plus"></i></h1>
@@ -516,6 +516,7 @@ ${getLanguageContent("Open last opened Tabs")}
 <h1>AutoID</h1>
 </div>
 
+${formCode}
 <div class='loggedInOnlyDisplay' style='display:flex; align-items:center; justify-content:space-around;'>
 <img src="${localStorage.getItem("profilepicture")}" alt="Profile Picture" height="50" id="profilePictureMain">
 <p>${localStorage.getItem("username")}</p>
@@ -537,9 +538,8 @@ ${getLanguageContent("Open last opened Tabs")}
 <br>
 <button onclick="newTab('https://ioposts.farleyengineeredsolutions.com/auto/data/uu.php?username='+localStorage.getItem('username'))">View Public Profile listing</button>
 </div>
-<p class='loggedInOnlyDisplay'>Logged In as ${localStorage.getItem("username")}</p>
 <br>
-${formCode}
+
 
 <button onclick="signup(localStorage.getItem('username'), localStorage.getItem('pw'))" class='loggedInOnlyDisplay'>Upload Data to ${localStorage.getItem("username")}</button>
 <button onclick="login(localStorage.getItem('username'), localStorage.getItem('pw'))" class='loggedInOnlyDisplay'>Download Data from ${localStorage.getItem("username")}</button>
@@ -857,7 +857,6 @@ From:
 <button onclick="window.electronAPI.restore(); this.classList.add('hidden'); document.getElementById('maximizeBtn').classList.remove('hidden')" class="actionBtn hidden" id="restoreBtn"><i class="fa-solid fa-window-restore"></i></button>
 <button onclick="window.electronAPI.maximize(); this.classList.add('hidden'); document.getElementById('restoreBtn').classList.remove('hidden')" class="actionBtn" id="maximizeBtn"><i class="fa-solid fa-maximize"></i></button>
 <button onclick="window.close()" class="actionBtn" id="closeBtn"><i class="fa-regular fa-square-minus"></i></button>
-
 </div>
 <div style="display:flex; align-items:center; justify-content:center; width:100%;">
 <input id="bar" placeholder="Search the Web or Enter URL">

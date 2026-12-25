@@ -225,6 +225,11 @@ function newTab(url, tabParent){
 
     newWebview.addEventListener("dom-ready", () => {
         toUpdate = true;
+        if (toUpdate && newWebview.getURL().startsWith("https://isaacio33.github.io/auto-start-page/addons.html?downloadUrl")){
+        let result = newWebview.getURL().split("?downloadUrl=")[1];
+       newWebview.loadURL(newWebview.getURL().split("?downloadUrl=")[0]);
+        newSidebarPage(result);
+        }
     });
 	
 	newWebview.addEventListener("did-finish-load", () => {
@@ -293,7 +298,7 @@ document.body.appendChild(newNewStyle);
 
         
             `);
-            if (newWebview.getURL().toLowerCase().trim() == "https://isaacio33.github.io/auto-start-page/"){
+            if (newWebview.getURL().toLowerCase().trim().includes("https://isaacio33.github.io/auto-start-page/") && !newWebview.getURL().toLowerCase().trim().includes("addons.html")){
                runHomePageJS(newWebview);
 
             } else if (newWebview.getURL().toLowerCase().trim().startsWith("https://isaacio33.github.io/auto-start-page/addons")){
