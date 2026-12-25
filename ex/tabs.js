@@ -337,6 +337,12 @@ document.body.appendChild(newNewStyle);
 					.addon img {
 						width:50px !important;
 					}
+
+        
+                     .addon:hover {
+                    transform: translateY(-4px);
+                    padding:2px !important;
+                    }
 				`);
 			}
 			
