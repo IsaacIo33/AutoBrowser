@@ -150,6 +150,7 @@ h3 {
  -- Fixed a bug where when you Use page translation then reload the homepage it doesn't get new content (On a tab). (IsaacIo33)
  -- Fixed a bug where when you add a page that you previously used page translation on to a mini sidebar browser it doesn't get new content. (IsaacIo33)
  -- Fixed a potential Speed issue. (IsaacIo33)
+ -- Made the window action buttons more user intuitive (vikenaitProductions)
  </pre>
 </body>
 </html>

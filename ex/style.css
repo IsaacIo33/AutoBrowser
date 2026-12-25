@@ -544,12 +544,32 @@ margin:5px;
 
 
 .actionBtn {
-	height:48px;
-	width:48px;
-	border-radius:5px;
-	background-color:var(--theme);
-	border:none;
-	margin:2px;
+	height: 50px;
+    width: 50px;
+    background-color: var(--theme);
+    /* border-top-left-radius: 2px; */
+    /* border-top-right-radius: 2px; */
+    margin-top: 5px; 
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    border: none;
+    outline: none;
+    overflow: hidden;
+    text-align: left;
+    background-size: 11% 45%;
+    background-repeat: no-repeat;
+    background-position: 3% 50%;
+    margin-right: 2px;
+	border:1px solid var(--theme);
+	transform:scale(0.9);
+	border-image: linear-gradient(45deg, var(--theme), rgba(255, 255, 255, 0.67)) 1;
+	 -webkit-app-region: no-drag;
+	 transition:0.2s;
+}
+
+.actionBtn:hover {
+  color:white ;
 }
 
 .divWebview {

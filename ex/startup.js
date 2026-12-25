@@ -856,7 +856,7 @@ From:
 
 <button onclick="window.electronAPI.restore(); this.classList.add('hidden'); document.getElementById('maximizeBtn').classList.remove('hidden')" class="actionBtn hidden" id="restoreBtn"><i class="fa-solid fa-window-restore"></i></button>
 <button onclick="window.electronAPI.maximize(); this.classList.add('hidden'); document.getElementById('restoreBtn').classList.remove('hidden')" class="actionBtn" id="maximizeBtn"><i class="fa-solid fa-maximize"></i></button>
-<button onclick="window.close()" class="actionBtn" id="closeBtn"><i class="fa-regular fa-square-minus"></i></button>
+<button onclick="window.close()" class="actionBtn" id="closeBtn"><i class="fa-solid fa-xmark"></i></button>
 </div>
 <div style="display:flex; align-items:center; justify-content:center; width:100%;">
 <input id="bar" placeholder="Search the Web or Enter URL">
