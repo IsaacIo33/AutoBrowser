@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://search.brave.com/search?q=";
-let version = "1.3.13.23";
+let version = "1.3.13.24";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -86,7 +86,9 @@ let formCode = `
 <div>
 <h3>Sign In:</h3>
 <input placeholder="Enter Username..." style="width:80%;"><br>
-<input placeholder="Enter Password..." style="width:80%;"><br>
+<input placeholder="Enter Password..." type="password" style="width:80%;">
+<button onclick="let element = this.previousElementSibling; if (element.type == 'text'){ element.type = 'password'; } else { element.type = 'text'; }">👁</button>
+<br>
 <button onclick="login(this.parentElement.querySelector('input').value, this.parentElement.querySelectorAll('input')[1].value)">Sign In</button>
 <p>Don't have an Account yet? Sign up below</p>
 </div>
@@ -96,7 +98,9 @@ let formCode = `
 <div>
 <h3>Sign up:</h3>
 <input placeholder="Enter Username..." style="width:80%;"><br>
-<input placeholder="Enter Password..." style="width:80%;"><br>
+<input placeholder="Enter Password..." type="password" style="width:80%;">
+<button onclick="let element = this.previousElementSibling; if (element.type == 'text'){ element.type = 'password'; } else { element.type = 'text'; }">👁</button>
+<br>
 <button onclick="signup(this.parentElement.querySelector('input').value, this.parentElement.querySelectorAll('input')[1].value)">Sign up</button>
 <p>All data <sup>besides your username</sup> is encrypted!</p>
 </div>
@@ -141,18 +145,16 @@ h3 {
 <h3>Cleaned up code and bug fixes... (Like always)</h3>
 </div>
 <pre>
- -- Added a page Translation Feature. (Requires AutoID) (IsaacIo33)
- -- Fixed some bugs. (IsaacIo33)
- -- Translated more Content. (IsaacIo33)
- -- Updated the Menu. (IsaacIo33)
+ -- Now new records in Browsing history get added to the top and not the bottom. (IsaacIo33)
+ -- Removed a useless variable in the code. (IsaacIo33)
+ -- Translated more content... (vikenaitProductions)
+ -- Added a toggle password input visiblity button to AutoID (Log In and Sign up) (IsaacIo33)
+ -- Added the Profile Picture feature for AutoID. (IsaacIo33)
+ -- Introducing Public Profile listings! (Only displays Profile picture, Username and last time the user used AutoID) (IsaacIo33)
  </pre>
 </body>
 </html>
  `;
-
-let settingsCode = `
-
-`;
 
 
 let menuInTransition = false;

@@ -546,17 +546,17 @@ Randomize 100 swadesh word=D̦umars Sov Corvo Swadesh 100;
 Randomize 207 swadesh word=D̦umars Sov Corvo Swadesh 207;
 Home Button Status=Makano Sferon Zekvi;
 Source Code=Okyno Hatmi;
-Enter Username...=UNTRANSLATED;
-Enter Password=UNTRANSLATED;
-Don't have an Account yet? Sign up below=UNTRANSLATED;
-Sign up:=UNTRANSLATED;
-Sign up=UNTRANSLATED;
-Sign In:=UNTRANSLATED;
-Sign In=UNTRANSLATED;
-Enter Password...=UNTRANSLATED;
-All data =UNTRANSLATED;
-besides your username=UNTRANSLATED;
- is encrypted!=UNTRANSLATED;
+Enter Username...=Kèb Ruson Zènie Xai;
+Enter Password=Kèb Kèpkèvgèt;
+Don't have an Account yet? Sign up below=Èks ša qait lušik e? Zèlkìs lal ze;
+Sign up:=Zèlkìs;
+Sign up=Zèlkìs;
+Sign In:=Qazèlkìs;
+Sign In=Qazèlkìs;
+Enter Password...=Kèb Kèpkèvgèt...;
+All data =Atiakars;
+besides your username=odu aki ruson zènie xai;
+ is encrypted!=et enkripsul o;
 `,
 ];
 
