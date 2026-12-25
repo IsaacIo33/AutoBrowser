@@ -151,6 +151,7 @@ h3 {
  -- Fixed a bug where when you add a page that you previously used page translation on to a mini sidebar browser it doesn't get new content. (IsaacIo33)
  -- Fixed a potential Speed issue. (IsaacIo33)
  -- Made the window action buttons more user intuitive (vikenaitProductions)
+ -- Updated the hover style of addons on the Addons store. (IsaacIo33)
  </pre>
 </body>
 </html>
