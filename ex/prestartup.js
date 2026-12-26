@@ -87,7 +87,7 @@ let formCode = `
 <h3>Sign In:</h3>
 <input placeholder="Enter Username..." style="width:80%;"><br>
 <input placeholder="Enter Password..." type="password" style="width:80%;">
-<button onclick="let element = this.previousElementSibling; if (element.type == 'text'){ element.type = 'password'; } else { element.type = 'text'; }">👁</button>
+<button onclick="let element = this.previousElementSibling; if (element.type == 'text'){ element.type = 'password'; this.innerHTML=\`<i class='fa-solid fa-eye'></i>\` } else { element.type = 'text'; this.innerHTML=\`<i class='fa-solid fa-eye-slash'></i>\` }"><i class="fa-solid fa-eye"></i></button>
 <br>
 <button onclick="login(this.parentElement.querySelector('input').value, this.parentElement.querySelectorAll('input')[1].value)">Sign In</button>
 <p>Don't have an Account yet? Sign up below</p>
@@ -99,7 +99,7 @@ let formCode = `
 <h3>Sign up:</h3>
 <input placeholder="Enter Username..." style="width:80%;"><br>
 <input placeholder="Enter Password..." type="password" style="width:80%;">
-<button onclick="let element = this.previousElementSibling; if (element.type == 'text'){ element.type = 'password'; } else { element.type = 'text'; }">👁</button>
+<button onclick="let element = this.previousElementSibling; if (element.type == 'text'){ element.type = 'password'; this.innerHTML=\`<i class='fa-solid fa-eye'></i>\` } else { element.type = 'text'; this.innerHTML=\`<i class='fa-solid fa-eye-slash'></i>\` }"><i class="fa-solid fa-eye"></i></button>
 <br>
 <button onclick="signup(this.parentElement.querySelector('input').value, this.parentElement.querySelectorAll('input')[1].value)">Sign up</button>
 <p>All data <sup>besides your username</sup> is encrypted!</p>
@@ -124,7 +124,7 @@ let whatsnew = `
 body {
 text-align:center;
 font-family:system-ui, verdana, sans-serif;
-background-image:url(https://cdn.pixabay.com/photo/2012/06/08/06/19/clouds-49520_1280.jpg);
+background-image:url(https://cdn.pixabay.com/photo/2020/02/15/14/33/network-4851119_1280.jpg);
 background-size:100vw 100vh;
 }
 
@@ -132,7 +132,17 @@ h3 {
 	background-color:white;
 	padding:5px;
 	border-radius:10px;
-	
+}
+
+h1 {
+	padding:13px;
+	background-image:linear-gradient(45deg, white, lightgray);
+}
+
+pre {
+	text-align:left;
+	padding:5px;
+	background-image:linear-gradient(45deg, white, lightgray);
 }
 
 </style>
@@ -140,18 +150,28 @@ h3 {
 <body>
 <h1>Whats new in AutoBrowser v${version}?</h1>
 <div style="display:flex; align-items:center; justify-content:space-around;">
-<h3>Page Translation</h3>
-<h3>AutoID</h3>
+<h3>Orginazed AutoID</h3>
+<h3>A New Forum</h3>
 <h3>Cleaned up code and bug fixes... (Like always)</h3>
 </div>
-<pre>
- -- Reordered 2 buttons in the sidebar. (IsaacIo33)
- -- Orginazed AutoID. (IsaacIo33)
- -- Fixed a bug where when you Use page translation then reload the homepage it doesn't get new content (On a tab). (IsaacIo33)
- -- Fixed a bug where when you add a page that you previously used page translation on to a mini sidebar browser it doesn't get new content. (IsaacIo33)
- -- Fixed a potential Speed issue. (IsaacIo33)
- -- Made the window action buttons more user intuitive (vikenaitProductions)
- -- Updated the hover style of addons on the Addons store. (IsaacIo33)
+<pre> <!-- Use "-" if it changes something. "*" if it fixes something and "+" if it adds something. -->
+ - Reordered 2 buttons in the sidebar. (IsaacIo33)
+ - Orginazed AutoID. (IsaacIo33)
+ * Fixed a bug where when you Use page translation then reload the homepage it doesn't get new content (On a tab). (IsaacIo33)
+ * Fixed a bug where when you add a page that you previously used page translation on to a mini sidebar browser it doesn't get new content. (IsaacIo33)
+ * Fixed a potential Speed issue. (IsaacIo33)
+ - Made the window action buttons more user intuitive (vikenaitProductions)
+ - Updated the hover style of addons on the Addons store. (IsaacIo33)
+ + Introducing the new Forum! (IsaacIo33)
+ * Fixed a bug where when the window was maximized when AutoBrowser started the restore window feature would malfunction. (IsaacIo33)
+ - Redesigned the Password visibility buttons. (IsaacIo33)
+ - Fixed a bug where when you open a local file that isn't of type HTML it would display Tab [id] in the title. (Now it displays the file path) (IsaacIo33)
+ - Redesigned the Whats new page. (IsaacIo33)
+ - Changed the default window size. (IsaacIo33)
+ - Replaced the Annoucements link with a Forum Link. (IsaacIo33)
+ * Fixed a small layout issue that formed during Development. (IsaacIo33)
+ * Removed extra line breaks in the Tools Sidebar page. (IsaacIo33)
+ - Slightly changed the border radius of Sidebar page buttons. (IsaacIo33)
  </pre>
 </body>
 </html>

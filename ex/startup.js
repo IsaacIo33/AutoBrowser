@@ -269,7 +269,7 @@ ${getLanguageContent("Open last opened Tabs")}
 <legend><p>Support:</p></legend>
 
 <button onclick="newTab('https://github.com/IsaacIo33/AutoBrowser/wiki')">Wiki</button>
-<button onclick="newTab('https://github.com/IsaacIo33/AutoBrowser/discussions/categories/announcements')">Announcements</button>
+<button onclick="newTab('https://ioposts.farleyengineeredsolutions.com/auto/forum/index.php')">Forum</button>
 
 
 </fieldset>
@@ -589,7 +589,6 @@ ${formCode}
 <div class="miniContent">
 
 <div>
-<br><br>
 
 <h3>Find in Page:</h3>
 
@@ -606,7 +605,7 @@ ${getLanguageContent("Match Case")}
 
 
 <div class="miniContent">
-<br><br>
+
 
 
 <h3>Control:</h3>

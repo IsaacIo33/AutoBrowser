@@ -111,6 +111,8 @@ let ce = tabs[i];
 tabs[i].id = i;
 if (toUpdate && document.querySelectorAll(".webview")[i].getURL().startsWith("view-source:")){
     tabs[i].title = getLanguageContent("Source code");
+} else if (toUpdate && document.querySelectorAll(".webview")[i].getURL().startsWith("file:") && tabs[i].title.split(" ")[0] == "Tab" && (tabs[i].title.split(" ")[1] == "0" || Number(tabs[i].title.split(" ")[1]))){
+    tabs[i].title = document.querySelectorAll(".webview")[i].getURL();
 }
 }
 

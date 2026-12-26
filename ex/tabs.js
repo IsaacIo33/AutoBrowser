@@ -261,6 +261,8 @@ function newTab(url, tabParent){
                 newLink.click();
             }
         });
+		
+		
 
 let newNewStyle = document.createElement("style");
 newNewStyle.textContent = \`
