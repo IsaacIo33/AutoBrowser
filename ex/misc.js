@@ -4,7 +4,6 @@
 
 function update(){ // Around 28 lines of code ONLY!!
     if (document.querySelector('.activeWebview') && toUpdate){
-		
     if (document.querySelector(".activeWebview").getURL().includes("https://isaacio33.github.io/")){
     document.querySelector(".activeWebview").executeJavaScript(`document.redirectAutoHome`).then(result => {
     if (result){
@@ -12,29 +11,15 @@ function update(){ // Around 28 lines of code ONLY!!
     }
     }).catch(err => console.error(err));		
 	}
-
-        if (toUpdate && document.querySelectorAll(".webview").length > 0 && document.querySelector(".activeWebview").getURL().startsWith("https://isaacio33.github.io/auto-start-page/addons.html?downloadUrl")){
-        let result = document.querySelector(".activeWebview").getURL().split("?downloadUrl=")[1];
-        document.querySelector(".activeWebview").loadURL(document.querySelector(".activeWebview").getURL().split("?downloadUrl=")[0]);
-        newSidebarPage(result);
-        }
-
     }
-
     let bookmarksToText = bookmarks;
-
     if (bookmarksToText == ""){
         bookmarksToText = "No Bookmarks...";
     }
-
     if (document.getElementById("bookmarks").innerHTML !== bookmarksToText && updateBookmarks){
     document.getElementById("bookmarks").innerHTML = bookmarksToText;
     }
-	
 	document.getElementById("browserConsoleLog").innerText = browserConsoleLog;
-	
-	
-	
 }
 
 let updateTime = 200;
@@ -138,7 +123,7 @@ function newSidebarPage(url){
         }
     });
     newWebviewEl.querySelector("webview").addEventListener("dom-ready", (event) => {
-        if (newWebviewEl.querySelector("webview").getURL() == "https://isaacio33.github.io/auto-start-page/"){
+        if (newWebviewEl.querySelector("webview").getURL().includes("https://isaacio33.github.io/auto-start-page/")){
         runHomePageJS(newWebviewEl.querySelector("webview"));
 		save('miniSidebarBrowsers');
         }

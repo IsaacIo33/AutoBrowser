@@ -5,8 +5,8 @@ const path = require('path');
 function createWindow() {
 	
   const mainWindow = new BrowserWindow({
-    width: 1200,
-    height: 800,
+    width: 1230,
+    height: 780,
 	show: false,
     autoHideMenuBar: true,
     icon: path.join(__dirname, 'images/icon.png'),
@@ -59,8 +59,22 @@ ipcMain.on('maximize', () => {
 	BrowserWindow.getAllWindows()[0].maximize();
 });
 
-ipcMain.on('restore', () => {
-	BrowserWindow.getAllWindows()[0].restore();
+ipcMain.on('restore', (event) => {
+	let win = BrowserWindow.fromWebContents(event.sender);
+	if (win){
+		win.setResizable(true);
+		win.setMinimumSize(1, 2);
+	if (win.isMinimized()){
+		win.unminimize();
+	}
+	if (win.isMaximized()){
+		win.unmaximize();
+	}
+	setTimeout(() => {
+	win.setBounds({ width: 1000, height: 800 });
+	win.center();
+	}, 50);
+	}
 });
 
 app.on('web-contents-created', (event, contents) => {
