@@ -1,8 +1,17 @@
 const { app, BrowserWindow, ipcMain, session } = require('electron');
 const fs = require('fs/promises');
+const fs2 = require('fs');
 const path = require('path');
 
+const customCachePath = path.join(app.getAppPath(), 'cache');
+
+if (!fs2.existsSync(customCachePath)) {
+  fs2.mkdirSync(customCachePath, { recursive: true });
+}
+app.setPath('userData', customCachePath);
+
 function createWindow() {
+	
 	
   const mainWindow = new BrowserWindow({
     width: 1230,
@@ -99,6 +108,7 @@ app.on('web-contents-created', (event, contents) => {
 
 
 
+
 async function updateAppFiles() {
   const baseUrl = 'https://raw.githubusercontent.com/IsaacIo33/AutoBrowser/refs/heads/main';
   
@@ -154,6 +164,7 @@ app.whenReady().then(async () => {
 
 	
 	createWindow();
+
 	
 	});
 

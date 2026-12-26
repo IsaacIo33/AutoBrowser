@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://search.brave.com/search?q=";
-let version = "1.3.13.25";
+let version = "1.3.13.26";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -12,7 +12,6 @@ let browserConsoleLog = "";
 let tabs = [];
 let workingFaviconUrls = [];
 let unWorkingFaviconUrls = [];
-let updateBookmarks = true;
 
 
 let inspectShortcut = "Control+J";
@@ -50,6 +49,7 @@ let defaultBookmarks = `
 <br><br><a class="bookmark" onclick="newTab('https://mail.yahoo.com')"><img src="https://play-lh.googleusercontent.com/qWWpxNSBSTXvDgbnAMpBQEI8QmWXuE8lEhFSxoeBCEoKedY2g2K8-3b0mgxC5M0Xos_BYNfzZJefdlc9q1eZbw=w240-h480-rw" alt=""> Yahoo Mail</a>
 <br><br><a class="bookmark" onclick="newTab('https://outlook.live.com/mail/')"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Microsoft_Outlook_Icon_%282025%E2%80%93present%29.svg/250px-Microsoft_Outlook_Icon_%282025%E2%80%93present%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" alt=""> Outlook Mail</a>
 <br><br><a class="bookmark" onclick="newTab('https://amazon.com')"><img src="https://assets.aboutamazon.com/dims4/default/8bc99b1/2147483647/strip/true/crop/6110x2047+0+0/resize/645x216!/format/webp/quality/90/?url=https%3A%2F%2Fassets.aboutamazon.com%2F2e%2Fd7%2Fac71f1f344c39f8949f48fc89e71%2Famazon-logo-squid-ink-smile-orange.png" alt=""> Amazon</a>
+<br><br><a class="bookmark" onclick="newTab('https://ioposts.farleyengineeredsolutions.com/auto/forum/')"><img src="https://cdn.pixabay.com/photo/2024/08/09/14/40/conversation-8957426_1280.png" alt="">AutoBrowser Forum</a>
 `;
 
 let bookmarks = defaultBookmarks;
@@ -154,24 +154,14 @@ pre {
 <h3>A New Forum</h3>
 <h3>Cleaned up code and bug fixes... (Like always)</h3>
 </div>
-<pre> <!-- Use "-" if it changes something. "*" if it fixes something and "+" if it adds something. -->
- - Reordered 2 buttons in the sidebar. (IsaacIo33)
- - Orginazed AutoID. (IsaacIo33)
- * Fixed a bug where when you Use page translation then reload the homepage it doesn't get new content (On a tab). (IsaacIo33)
- * Fixed a bug where when you add a page that you previously used page translation on to a mini sidebar browser it doesn't get new content. (IsaacIo33)
- * Fixed a potential Speed issue. (IsaacIo33)
- - Made the window action buttons more user intuitive (vikenaitProductions)
- - Updated the hover style of addons on the Addons store. (IsaacIo33)
- + Introducing the new Forum! (IsaacIo33)
- * Fixed a bug where when the window was maximized when AutoBrowser started the restore window feature would malfunction. (IsaacIo33)
- - Redesigned the Password visibility buttons. (IsaacIo33)
- - Fixed a bug where when you open a local file that isn't of type HTML it would display Tab [id] in the title. (Now it displays the file path) (IsaacIo33)
- - Redesigned the Whats new page. (IsaacIo33)
- - Changed the default window size. (IsaacIo33)
- - Replaced the Annoucements link with a Forum Link. (IsaacIo33)
- * Fixed a small layout issue that formed during Development. (IsaacIo33)
- * Removed extra line breaks in the Tools Sidebar page. (IsaacIo33)
- - Slightly changed the border radius of Sidebar page buttons. (IsaacIo33)
+<pre> <!-- Use "-" if it changes something. "*" if it fixes or removes something and "+" if it adds something. -->
+ - Redesigned Scrollbars. (IsaacIo33)
+ + Added the AutoBrowser Forum as a default bookmark. (IsaacIo33)
+ - Now Cache is stored in the cache folder so you can transfer cache accross installation of AutoBrowser. (IsaacIo33)
+ + Translated more content. (IsaacIo33, vikenaitProductions)
+ + Introducing the new Addons store! (IsaacIo33)
+ * Fixed a Speed issue. (IsaacIo33)
+ * Removed the Tab Hover size animation. (IsaacIo33)
  </pre>
 </body>
 </html>
@@ -189,6 +179,54 @@ let credits = `
 <li>vikenaitProductions - Maintainer - https://github.com/vikenaitProductions/</li>
 </ul>
 `;
+
+let addons = [
+{
+	name: "Calculator",
+	type: "Tool",
+	url: "https://isaacio.farleyengineeredsolutions.org/browser/calc.html",
+	icon: "https://cdn.pixabay.com/photo/2020/03/10/17/09/calculator-4919597_1280.png"
+},
+{
+	name: "FLG",
+	type: "Generator",
+	url: "https://flg.farleyengineeredsolutions.org/",
+	icon: "https://flg.farleyengineeredsolutions.org/icon.png"
+},
+{
+	name: "TinyCiv",
+	type: "Game",
+	url: "https://joseph2.farleyengineeredsolutions.org/tinyciv/",
+	icon: "https://joseph2.farleyengineeredsolutions.org/tinyciv/images/chest.png"
+},
+{
+	name: "Wikipedia",
+	type: "Website",
+	url: "https://www.wikipedia.org/",
+	icon: "https://www.wikipedia.org/static/apple-touch/wikipedia.png"
+},
+{
+	name: "Pine Tools",
+	type: "Tools",
+	url: "https://pinetools.com/",
+	icon: "https://pinetools.com/files/favicon.ico"
+},
+{
+	name: "Wiktionary",
+	type: "Website",
+	url: "https://en.wiktionary.org/wiki/Wiktionary:Main_Page",
+	icon: "https://en.wiktionary.org/static/images/icons/enwiktionary.svg"
+},
+{
+	name: "Dungeon Game",
+	type: "Game",
+	url: "https://joseph2.farleyengineeredsolutions.org/ofekalModschek/dungeonGame.html",
+	icon: "https://joseph2.farleyengineeredsolutions.org/ofekalModschek/images/dungeonGameBeartrap.png"
+}
+];
+
+
+let addonsAddonSectionCode = "";
 
 
 
@@ -243,3 +281,19 @@ function save(toSave){
     }
 }
 
+
+function openAddonsStore(){
+
+for (let i = 0; i < addons.length; i++){
+	let element = addons[i];
+	addonsAddonSectionCode += `
+    <span class="addon" onclick="newSidebarPage(\`${element.url}\`)">
+      <img src="${element.icon}" alt="Image">
+      <h3>${element.name}</h3>
+      <p>${element.type}</p>
+    </span>
+	`;
+}
+
+newDivTab("about:addons", "Addons Store", `<div style="width:100%; flex-direction:column; background-color:var(--theme);"><span class='addon'>Welcome to the Addons store! Click one of the following to install it as an addon:</span>${addonsAddonSectionCode}</div>`, null, "https://cdn.pixabay.com/photo/2021/05/04/17/53/right-6229287_1280.png");
+}

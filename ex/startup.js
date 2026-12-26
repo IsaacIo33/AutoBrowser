@@ -250,7 +250,7 @@ ${getLanguageContent("Open last opened Tabs")}
 <button onclick="newTab('data:text/html;base64,'+btoa(whatsnew))">Whats New</button>
 <button onclick="notify(credits, 5000, null, null)">Credits</button>
 <button onclick="newTab('https://github.com/IsaacIo33/AutoBrowser/')">Repo</button>
-<button onclick="newTab('https://isaacio33.github.io/auto-start-page/addons.html')">Addons</button>
+<button onclick="openAddonsStore()">Addons</button>
 <button onclick="checkForUpdates()">Check for Updates</button>
 
 <br>
@@ -333,7 +333,7 @@ ${getLanguageContent("Open last opened Tabs")}
 <br>
 
 <p>Full Browser Session Console log:</p>
-<button onclick="browserConsoleLog = ''">Clear</button>
+<button onclick="browserConsoleLog = ''; document.getElementById('browserConsoleLog').innerText = browserConsoleLog;">Clear</button>
 <p id="browserConsoleLog"></p>
 
 
@@ -766,7 +766,7 @@ ${getLanguageContent("Match Case")}
 <fieldset class='disableIfNoAutoId'>
 
 <legend>Page Translation:</legend>
-From:
+<span>From:</span>
 <select>
 <option value="en">English</option>
 <option value="vi">Vietnamese</option>
@@ -792,7 +792,7 @@ From:
 <option value="ar">Arabic</option>
 <option value="crh-Latn">Crimean Tatar (Latin)</option>
 </select>
- to 
+<span> to </span>
 <select>
 <option value="vi">Vietnamese</option>
 <option value="ka">Georgian</option>
@@ -1039,7 +1039,7 @@ for (let i = 0; i < document.querySelectorAll(".loggedInOnlyDisplay").length; i+
 for (let i = 0; i < document.querySelectorAll(".disableIfNoAutoId").length; i++){
 	document.querySelectorAll(".disableIfNoAutoId")[i].disabled="true";
 	document.querySelectorAll(".disableIfNoAutoId")[i].style.filter="grayscale(100%)";
-	document.querySelectorAll(".disableIfNoAutoId")[i].innerHTML += "<br> - Requires to be Logged In with AutoID - ";
+	document.querySelectorAll(".disableIfNoAutoId")[i].innerHTML += "<br>"+getLanguageContent(" - Requires to be Logged In with AutoID - ");
 }
 }
 
@@ -1048,4 +1048,5 @@ for (let i = 0; i < document.querySelectorAll(".disableIfNoAutoId").length; i++)
 
 startup();
 postStartup();
+
 

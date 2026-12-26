@@ -1,25 +1,9 @@
 
-
+/*
 // Update and often functions:
 
 function update(){ // Around 28 lines of code ONLY!!
-    if (document.querySelector('.activeWebview') && toUpdate){
-    if (document.querySelector(".activeWebview").getURL().includes("https://isaacio33.github.io/")){
-    document.querySelector(".activeWebview").executeJavaScript(`document.redirectAutoHome`).then(result => {
-    if (result){
-        document.querySelector(".activeWebview").loadURL(result);
-    }
-    }).catch(err => console.error(err));		
-	}
-    }
-    let bookmarksToText = bookmarks;
-    if (bookmarksToText == ""){
-        bookmarksToText = "No Bookmarks...";
-    }
-    if (document.getElementById("bookmarks").innerHTML !== bookmarksToText && updateBookmarks){
-    document.getElementById("bookmarks").innerHTML = bookmarksToText;
-    }
-	document.getElementById("browserConsoleLog").innerText = browserConsoleLog;
+
 }
 
 let updateTime = 200;
@@ -30,7 +14,17 @@ updateTime = 800;
 
 setInterval(update, updateTime);
 
+*/
 
+function updateBookmarks(){
+    let bookmarksToText = bookmarks;
+    if (bookmarksToText == ""){
+        bookmarksToText = "No Bookmarks...";
+    }
+    if (document.getElementById("bookmarks").innerHTML !== bookmarksToText){
+    document.getElementById("bookmarks").innerHTML = bookmarksToText;
+    }
+}
 
 
 
@@ -254,7 +248,7 @@ xhr.send();
 
 }
 
-checkForUpdates(true);
+//checkForUpdates(true);
 
 
 
@@ -284,6 +278,8 @@ function addNewBookmark(){
     notify("The current webview was added to Bookmarks", 1100);
     localStorage.setItem("bookmarks", bookmarks);
 
+updateBookmarks();
+
 }
 
 
@@ -292,30 +288,7 @@ function addNewBookmark(){
 
 
 
-function searchTabs(query, openTabIndex){
 
-    if (openTabIndex || openTabIndex == 0){
-        deselectTabs();
-        tabs[openTabIndex].active = true;
-        document.querySelectorAll(".webview")[openTabIndex].style.display="flex";
-        document.querySelectorAll(".webview")[openTabIndex].classList.add("activeWebview");
-        updateTabs();
-        return;
-    }
-
-    let htmlContent = "";
-    for (let i = 0; i < tabs.length; i++) {
-        let element = tabs[i].title.toLowerCase(); // zuzu18ProMax
-        query = query.toLowerCase();
-        if (element.replaceAll("&nbsp;", " ").includes(query)){
-        htmlContent += `<br><p onclick="searchTabs(null, ${i})" class="tabInSearch">${tabs[i].title}</p>`;
-        }
-    }
-    if (query == ""){
-        htmlContent = "";
-    }
-    document.getElementById("searchTabs").innerHTML = htmlContent;
-}
 
 function findInPage(query, caseSen){
     document.querySelector(".activeWebview").findInPage(query, {

@@ -47,7 +47,8 @@ function runHomePageJS(webview){
                 webview.executeJavaScript(`
 
                     function newTab(url){
-                    document.redirectAutoHome = url;
+						document.title = "ITISTIMETOREDIRECTAUTOHOME"+url;
+						document.title = "New Tab";
                     }
 
                     let newStyle = document.createElement("style");
@@ -241,9 +242,17 @@ function newTab(url, tabParent){
 
 
     newWebview.addEventListener("page-title-updated", (event) => {
+		let openNewTabWhenDone = false;
+		let titleToUse = event.title;
+		if (event.title.includes("ITISTIMETOREDIRECTAUTOHOME") && newWebview.getURL().includes("isaacio33.github.io")){ openNewTabWhenDone = true; }
         event.title = event.title.slice(0, 14);
+		if (!openNewTabWhenDone){
         newTabObj.title=event.title.replaceAll(" ", "&nbsp;");
+		}
         updateTabs();
+		if (openNewTabWhenDone){
+			newTab(titleToUse.split("ITISTIMETOREDIRECTAUTOHOME")[1]);
+		}
     });
 
     newWebview.addEventListener("dom-ready", () => {
@@ -268,15 +277,18 @@ let newNewStyle = document.createElement("style");
 newNewStyle.textContent = \`
 
 *::-webkit-scrollbar {
-    width: 10px;
+    width: 5px;
     border-radius: 0;
-    background-color: gray;
+    background-color: lightgray;
     cursor: default;
 }
 
+*::-webkit-scrollbar:active {
+    width: 10px;
+}
+
 *::-webkit-scrollbar-thumb {
-    background-color: lightgray;
-    border-radius: 5px;
+    background-color: gray;
     cursor: default;
 }
 
@@ -289,8 +301,7 @@ newNewStyle.textContent = \`
 }
 
 *::-webkit-scrollbar-button {
-    background-color: lightgray;
-    color: gray;
+    background-color: transparent;
 }
 
 \`;
@@ -424,4 +435,29 @@ setTimeout(() => {
 updateTabs();
 }, 20);
 
+}
+
+function searchTabs(query, openTabIndex){
+
+    if (openTabIndex || openTabIndex == 0){
+        deselectTabs();
+        tabs[openTabIndex].active = true;
+        document.querySelectorAll(".webview")[openTabIndex].style.display="flex";
+        document.querySelectorAll(".webview")[openTabIndex].classList.add("activeWebview");
+        updateTabs();
+        return;
+    }
+
+    let htmlContent = "";
+    for (let i = 0; i < tabs.length; i++) {
+        let element = tabs[i].title.toLowerCase(); // zuzu18ProMax
+        query = query.toLowerCase();
+        if (element.replaceAll("&nbsp;", " ").includes(query)){
+        htmlContent += `<br><p onclick="searchTabs(null, ${i})" class="tabInSearch">${tabs[i].title}</p>`;
+        }
+    }
+    if (query == ""){
+        htmlContent = "";
+    }
+    document.getElementById("searchTabs").innerHTML = htmlContent;
 }

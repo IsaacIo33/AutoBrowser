@@ -8,13 +8,12 @@ document.getElementById("bookmarks").addEventListener("contextmenu", (event) => 
         brAbove.remove();
         brAboveAbove.remove();
     console.log(event.target);
-    updateBookmarks = false;
     let link = event.target;
     link.outerHTML='';
     localStorage.setItem("bookmarks", document.getElementById("bookmarks").innerHTML);
     bookmarks = document.getElementById("bookmarks").innerHTML;
-    updateBookmarks = true;
     }
+	updateBookmarks();
 });
 
 
@@ -68,6 +67,8 @@ window.electronAPI.onOpenNewTab((url) => {
 });
 
 
+
+
 // Extra Event listeners:
 
 document.getElementById("historyText").addEventListener("contextmenu", (event) => {
@@ -119,9 +120,8 @@ document.addEventListener("keydown", (event) => {
     } else if (event.key.toLowerCase() == "w" && event.ctrlKey){
         event.preventDefault();
     let currentTabIndex;
-    for (let i = 0; i < document.querySelectorAll(".webview").length; i++) {
-        let element = document.querySelectorAll(".webview")[i];
-        if (element == document.querySelector(".activeWebview")){
+    for (let i = 0; i < tabs.length; i++) {
+        if (tabs[i].active){
              currentTabIndex = i;
         }
     }
