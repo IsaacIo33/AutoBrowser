@@ -368,7 +368,7 @@ function toggleMenu(){
         menuInTransition = true;
         newMenu.style.height="calc(100% - 300px)";
         newMenu.style.width="40%";
-        newMenu.style.marginLeft="60%";
+        newMenu.style.marginLeft="59%";
         setTimeout(() => {
             menuInTransition = false;
         }, 500);

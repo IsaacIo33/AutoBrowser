@@ -430,3 +430,13 @@ setTimeout(() => {
 run();
 
 }
+
+
+function logout(){
+	if (confirm('Are you sure to log out?')){
+		localStorage.removeItem('username');
+		localStorage.removeItem('pw');
+		window.electronAPI.relaunch(); 
+	}
+}
+

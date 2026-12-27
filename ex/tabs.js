@@ -20,29 +20,7 @@ tabs[i].active = false;
 // runHomePageJS
 
 function runHomePageJS(webview){
- let sName = searchURL.split("?")[0].split("/")[2];
 
-                if (sName == "search.brave.com"){
-                    sName = "Brave";
-                } else if (sName == "google.com"){
-                    if (searchURL.includes("?udm=14")){
-                    sName = "Google UDM14";
-                    } else {
-                        sName = "Google";
-                    }
-                } else if (sName == "search.yahoo.com"){
-                    sName = "Yahoo!";
-                } else if (sName == "bing.com"){
-                    sName = "Bing";
-                } else if (sName == "www.mojeek.com" || sName == "mojeek.com"){
-                    sName = "Mojeek";
-                } else if (sName == "start.duckduckgo.com"){
-                    sName = "DuckDuckGo";
-                } else if (sName == "noai.duckduckgo.com"){
-                    sName = "No-AI DuckDuckGo";
-                } else if (sName == "yandex.com"){
-                    sName = "Yandex";
-                }
 
                 webview.executeJavaScript(`
 
@@ -130,7 +108,7 @@ function runHomePageJS(webview){
 					}
 
                     document.querySelector("form").action="${searchURL.split("?")[0]}";
-                    document.querySelector("form").querySelectorAll("input")[1].placeholder="Search with ${sName}";
+                    document.querySelector("form").querySelectorAll("input")[1].placeholder="Search with ${getSearchEngineName()}";
                     if (!document.querySelector("form").querySelectorAll("input")[1].placeholder.endsWith("UDM14")){
                     document.querySelector("form").querySelector("input").remove();
                     }
@@ -251,7 +229,7 @@ function newTab(url, tabParent){
 		}
         updateTabs();
 		if (openNewTabWhenDone){
-			newTab(titleToUse.split("ITISTIMETOREDIRECTAUTOHOME")[1]);
+		newWebview.loadURL(titleToUse.split("ITISTIMETOREDIRECTAUTOHOME")[1]);
 		}
     });
 

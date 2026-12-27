@@ -405,6 +405,12 @@ Translate=Dịch;
  - Requires to be Logged In with AutoID - =- Yêu cầu đăng nhập bằng AutoID -;
 Enter Search URL with query at end=Nhập URL tìm kiếm với truy vấn ở cuối;
 Forum=Diễn đàn;
+Welcome back,=Chào mừng trở lại,;
+Customize Profile Picture=Tùy chỉnh ảnh đại diện;
+Log Out=Đăng xuất;
+Upload Data to=Tải dữ liệu lên tài khoản có tên người dùng nằm sau đây:;
+Download Data from=Tải dữ liệu từ tài khoản có tên người dùng nằm sau đây:;
+View Public Profile listing=Xem danh sách hồ sơ công khai;
 `,
 `
 
@@ -573,6 +579,12 @@ Translate=Translat;
  - Requires to be Logged In with AutoID - =Flènt Zèlkìs i AutoID - ;
 Enter Search URL with query at end=Kèb URL Fìntèx i akar limi;
 Forum=Forum;
+Welcome back,=Qaablaŏ Za;
+Customize Profile Picture=Kustomizi Paš Meta;
+Log Out=Ku Zèlkìs;
+Upload Data to=Alplat Iakars ko;
+Download Data from=Lasak Iakars ok;
+View Public Profile listing=Ceg Pašei Šeher;
 `,
 ];
 
