@@ -397,6 +397,14 @@ Enter Password...=Nhập mật khẩu...;
 All data =Mọi dữ liệu ;
 besides your username=ngoại trừ tên người dùng của bạn;
  is encrypted!=đều được mã hóa!;
+Search the Web or Enter URL=Tìm kiếm trên web hoặc nhập URL;
+Page Translation:=Dịch trang:;
+From:=Từ:;
+ to = đến ;
+Translate=Dịch;
+ - Requires to be Logged In with AutoID - =- Yêu cầu đăng nhập bằng AutoID -;
+Enter Search URL with query at end=Nhập URL tìm kiếm với truy vấn ở cuối;
+Forum=Diễn đàn;
 `,
 `
 
@@ -557,6 +565,14 @@ Enter Password...=Kèb Kèpkèvgèt...;
 All data =Atiakars;
 besides your username=odu aki ruson zènie xai;
  is encrypted!=et enkripsul o;
+Search the Web or Enter URL=Fìnt mi Vèb lès Kèb URL;
+Page Translation:=Feizon Meta Translataia:;
+From:=Ok:;
+ to =ko;
+Translate=Translat;
+ - Requires to be Logged In with AutoID - =Flènt Zèlkìs i AutoID - ;
+Enter Search URL with query at end=Kèb URL Fìntèx i akar limi;
+Forum=Forum;
 `,
 ];
 
