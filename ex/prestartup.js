@@ -162,6 +162,7 @@ pre {
  + Introducing the new Addons store! (IsaacIo33)
  * Fixed a Speed issue. (IsaacIo33)
  * Removed the Tab Hover size animation. (IsaacIo33)
+ + Added a new Addon. (IsaacIo33)
  </pre>
 </body>
 </html>
@@ -222,6 +223,12 @@ let addons = [
 	type: "Game",
 	url: "https://joseph2.farleyengineeredsolutions.org/ofekalModschek/dungeonGame.html",
 	icon: "https://joseph2.farleyengineeredsolutions.org/ofekalModschek/images/dungeonGameBeartrap.png"
+},
+{
+	name: "Civilization",
+	type: "Game",
+	url: "https://joseph2.farleyengineeredsolutions.org/civ/",
+	icon: "https://joseph2.farleyengineeredsolutions.org/civ/images/tiles/grass.png"
 }
 ];
 
@@ -295,5 +302,5 @@ for (let i = 0; i < addons.length; i++){
 	`;
 }
 
-newDivTab("about:addons", "Addons Store", `<div style="width:100%; flex-direction:column; background-color:var(--theme);"><span class='addon'>Welcome to the Addons store! Click one of the following to install it as an addon:</span>${addonsAddonSectionCode}</div>`, null, "https://cdn.pixabay.com/photo/2021/05/04/17/53/right-6229287_1280.png");
+newDivTab("about:addons", "Addons Store", `<div style="width:100%; flex-direction:column; background-color:var(--theme);"><h3>Welcome to the Addons store! Click one of the following to install it as an addon:</h3>${addonsAddonSectionCode}</div>`, null, "https://cdn.pixabay.com/photo/2021/05/04/17/53/right-6229287_1280.png");
 }
