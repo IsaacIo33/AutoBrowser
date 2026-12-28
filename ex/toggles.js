@@ -210,6 +210,7 @@ toAppendTo = document.querySelector(`.group_${ce.root}`);
 
 let newWebview = document.querySelectorAll(".webview")[ce.id];
     let newTabEl = document.createElement("div");
+    newTabEl.title = newWebview.getTitle();
     let newTabAlignmentContainerEl = document.createElement("div");
     newTabAlignmentContainerEl.style.width = "fit-content";
     newTabAlignmentContainerEl.style.height = "100%";
@@ -368,7 +369,7 @@ function toggleMenu(){
         menuInTransition = true;
         newMenu.style.height="calc(100% - 300px)";
         newMenu.style.width="40%";
-        newMenu.style.marginLeft="60%";
+        newMenu.style.marginLeft="59%";
         setTimeout(() => {
             menuInTransition = false;
         }, 500);

@@ -1,5 +1,17 @@
 
+function updateAddressBarPlaceholder(){
+document.getElementById("bar").placeholder='Search with '+getSearchEngineName()+' or Enter URL'
+}
+
+
 function startup(){
+	
+	
+
+if (localStorage.getItem("username")){
+	formCode = "<h3>"+getLanguageContent("Welcome back,")+" "+localStorage.getItem("username")+"!</h3><br>";
+}
+
 	
 if (currentLanguage > 0){
 for (let i = 0; i < languages[currentLanguage].split("\n").length; i++){
@@ -131,7 +143,7 @@ newContainerEl.innerHTML=`
 
 <fieldset>
 <legend><p>Search Engine:</p></legend>
-<select onchange="searchURL = this.value; save('data')">
+<select onchange="searchURL = this.value; save('data'); updateAddressBarPlaceholder()">
 <option value="https://search.brave.com/search?q=">Brave</option>
 <option value="https://google.com/search?udm=14&q=">Google No-AI</option>
 <option value="https://google.com/search?q=">Google</option>
@@ -482,6 +494,7 @@ ${getLanguageContent("Open last opened Tabs")}
 <button onclick="document.execCommand('removeFormat')"><i class="fa-solid fa-text-slash"></i></button>
 <div contenteditable="true" oninput="localStorage.setItem('noteData', this.innerHTML)" style="resize:vertical;" id="noteDiv">${localStorage.getItem("noteData")}</div>
 <button onclick="snapSiteToNotes()">Paste Site content to Notes</button>
+<button onclick="newTab(searchURL+window.getSelection().toString())">Search for current Selection</button>
 
 
 </div>
@@ -541,10 +554,10 @@ ${formCode}
 <br>
 
 
-<button onclick="signup(localStorage.getItem('username'), localStorage.getItem('pw'))" class='loggedInOnlyDisplay'>Upload Data to ${localStorage.getItem("username")}</button>
-<button onclick="login(localStorage.getItem('username'), localStorage.getItem('pw'))" class='loggedInOnlyDisplay'>Download Data from ${localStorage.getItem("username")}</button>
+<button onclick="signup(localStorage.getItem('username'), localStorage.getItem('pw'))" class='loggedInOnlyDisplay'> ${getLanguageContent("Upload Data to")} ${localStorage.getItem("username")}</button>
+<button onclick="login(localStorage.getItem('username'), localStorage.getItem('pw'))" class='loggedInOnlyDisplay'>${getLanguageContent("Download Data from")} ${localStorage.getItem("username")}</button>
 <br>
-<button onclick="localStorage.removeItem('username'); localStorage.removeItem('pw'); window.electronAPI.relaunch()" class="loggedInOnlyDisplay">Log Out</button>
+<button onclick="logout()" class="loggedInOnlyDisplay">Log Out</button>
 
 </div>
 
@@ -854,11 +867,11 @@ ${getLanguageContent("Match Case")}
 </div>
 
 <button onclick="window.electronAPI.restore(); this.classList.add('hidden'); document.getElementById('maximizeBtn').classList.remove('hidden')" class="actionBtn hidden" id="restoreBtn"><i class="fa-solid fa-window-restore"></i></button>
-<button onclick="window.electronAPI.maximize(); this.classList.add('hidden'); document.getElementById('restoreBtn').classList.remove('hidden')" class="actionBtn" id="maximizeBtn"><i class="fa-solid fa-maximize"></i></button>
+<button onclick="window.electronAPI.maximize(); this.classList.add('hidden'); document.getElementById('restoreBtn').classList.remove('hidden')" class="actionBtn" id="maximizeBtn"><i class="fa-regular fa-window-maximize"></i></button>
 <button onclick="window.close()" class="actionBtn" id="closeBtn"><i class="fa-solid fa-xmark"></i></button>
 </div>
 <div style="display:flex; align-items:center; justify-content:center; width:100%;">
-<input id="bar" placeholder="Search the Web or Enter URL">
+<input id="bar" placeholder="">
 <button onclick="toggleMenu()" class="barBtn" id="toggleMenuBtn"><i class="fa-solid fa-bars"></i></button>
 <button onclick="document.querySelector('#sidebar').classList.toggle('sidebarHidden'); if (document.querySelector('#sidebar').classList.contains('sidebarHidden')){ document.documentElement.style.setProperty('--sidebarWidth', '0px'); clearSidebars(null) } else { document.documentElement.style.setProperty('--sidebarWidth', '45px'); }" class="barBtn"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-layout-sidebar-inset" viewBox="0 0 16 16">
   <path d="M14 2a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM2 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2z"/>
@@ -881,10 +894,7 @@ newContainerEl.id = "root_container";
 document.body.appendChild(newContainerEl);
 // newSidebarPage("https://wikipedia.org/");
 
-
-
-
-
+updateAddressBarPlaceholder();
 
 
 
@@ -905,8 +915,8 @@ if (!localStorage.getItem("data")){
     // toggleSettings();
     // }, 10000);
     setTimeout(() => {
-        newTab(`data:text/html;base64,${btoa(welcomePageCode)}`, "Welcome");
 		newDivTab("about:id", "Optional Step", "<div><img src='https://cdn.pixabay.com/photo/2020/04/04/03/42/space-5000696_1280.png' alt='Computer Space rocket' height='120'><br><h1>Get started with your AutoID Account:</h1><br></div>"+formCode.replaceAll('below', 'on the right'), "Welcome", "https://cdn.pixabay.com/photo/2015/12/22/04/00/photo-1103597_1280.png");
+        newTab(`data:text/html;base64,${btoa(welcomePageCode)}`, "Welcome");
     }, 1000);
 } else {
     let cookie = localStorage.getItem("data");
@@ -919,6 +929,7 @@ if (!localStorage.getItem("data")){
     browsingHistory = sCookie[4];
     incognito = eval(sCookie[5]);
     showBottomTitle = eval(sCookie[6]);
+	updateAddressBarPlaceholder();
     document.querySelector("select").value = sCookie[2];
     if (document.querySelector("select").value == ''){
     document.querySelector("#customSearchEngineInput").value = sCookie[2];
