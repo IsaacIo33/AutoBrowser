@@ -210,6 +210,7 @@ toAppendTo = document.querySelector(`.group_${ce.root}`);
 
 let newWebview = document.querySelectorAll(".webview")[ce.id];
     let newTabEl = document.createElement("div");
+    newTabEl.title = newWebview.getTitle();
     let newTabAlignmentContainerEl = document.createElement("div");
     newTabAlignmentContainerEl.style.width = "fit-content";
     newTabAlignmentContainerEl.style.height = "100%";

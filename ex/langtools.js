@@ -411,6 +411,9 @@ Log Out=Đăng xuất;
 Upload Data to=Tải dữ liệu lên tài khoản có tên người dùng nằm sau đây:;
 Download Data from=Tải dữ liệu từ tài khoản có tên người dùng nằm sau đây:;
 View Public Profile listing=Xem danh sách hồ sơ công khai;
+Account Settings=Cài đặt tài khoản;
+Upload Data to AutoID=Tải dữ liệu lên AutoID;
+Download Data from AutoID=Tải dữ liệu từ AutoID;
 `,
 `
 
