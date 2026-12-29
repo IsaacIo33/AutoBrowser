@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://search.brave.com/search?q=";
-let version = "1.3.13.27";
+let version = "1.3.13.28";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -37,7 +37,7 @@ if (localStorage.getItem("username")){
   <path d="M7.646 15.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 14.293V5.5a.5.5 0 0 0-1 0v8.793l-2.146-2.147a.5.5 0 0 0-.708.708z"/>
 </svg></button>
 	</div>
-	<button onclick="toggleHistory(); setTimeout(() => { document.getElementById('history').querySelectorAll('.miniTab')[4].click(); }, 80);">Account Settings</button>
+	<button onclick="openAutoID()">Account Settings</button>
 	<button onclick="logout()">Log Out</button>
 	<hr>
 	`;
@@ -121,6 +121,7 @@ if (userAgentPlatform.includes("Win")){
 
 let useragent = `Mozilla/5.0 (${userAgentPlatform}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 AutoBrowser/${version} Safari/537.36`;
 let updateTabsAlreadyRunning = false;
+let versionFetchURL = "https://raw.githubusercontent.com/IsaacIo33/AutoBrowser/refs/heads/main/ex/prestartup.js";
 
 
 let formCode = `
@@ -194,18 +195,10 @@ pre {
 <h3>Cleaned up code and bug fixes... (Like always)</h3>
 </div>
 <pre> <!-- Use "-" if it changes something. "*" if it fixes or removes something and "+" if it adds something. -->
- - Now when you open Bookmarks on the homepage it opens in the same tab instead of a new tab. (IsaacIo33)
- * Fixed a bug where the address bar didn't work on div tabs. (IsaacIo33)
- - Made username inputs in AutoID have a slightly bigger width. (IsaacIo33)
- - Translated more content. (IsaacIo33, vikenaitProductions)
- - Slightly Changed the position and border radius of the menu. (IsaacIo33)
- * Removed a useless CSS property. (IsaacIo33)
- + Introducing the new AutoID in Menu feature. (IsaacIo33)
- - Updated which Icon is used in the Maximize button. (IsaacIo33)
- + Added a Search for current Selection button to Notes. (IsaacIo33)
- - Now the Address bar includes your Default Search Engine in the placeholder. (IsaacIo33)
- - Redesigned Tab Groups. (IsaacIo33)
- - Now Tabs have a tooltip of the page's full title. (IsaacIo33)
+ + Added a profile picture that appears in the tab bar when your are logged in. (IsaacIo33)
+ * Made some small Improvements. (IsaacIo33)
+ - Changed the "Change current Tab to be Protected" button to be a "Toggle Protect current Tab" button. (IsaacIo33)
+ - Now AutoBrowser Checks for updates on startup. (IsaacIo33)
  </pre>
 </body>
 </html>

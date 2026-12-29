@@ -338,7 +338,7 @@ function setAllAsProtected(){
     updateTabs();
 }
 
-function setCurrentTabAsProtected(){
+function toggleCurrentTabAsProtected(){
     let currentTabIndex;
     for (let i = 0; i < document.querySelectorAll(".tab").length; i++) {
         let element = document.querySelectorAll(".tab")[i];
@@ -346,7 +346,7 @@ function setCurrentTabAsProtected(){
              currentTabIndex = i;
         }
     }
-    tabs[currentTabIndex].protected = true;
+    tabs[currentTabIndex].protected = !tabs[currentTabIndex].protected;
     updateTabs();
 }
 

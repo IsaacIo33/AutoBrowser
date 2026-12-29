@@ -232,7 +232,7 @@ ${getLanguageContent("Open last opened Tabs")}
 <button onclick="document.getElementById('readOpenBtn').classList.toggle('hidden'); localStorage.setItem('readOpenBtn', !document.getElementById('readOpenBtn').classList.contains('hidden')); save('data')">Toggle Reading Mode Button</button><br>
 <hr>
 <button onclick="document.querySelector('.activeWebview').print()">Print current Page</button><br>
-<button onclick="setCurrentTabAsProtected()">Change current Tab to be Protected</button><br>
+<button onclick="toggleCurrentTabAsProtected()">Toggle Protect current Tab</button><br>
 <button onclick="setAllAsProtected()">Change all Tabs to be Protected</button><br>
 <button onclick="togglePinCurrentTab()" id="pinCurrentTabButton">Pin current Tab</button><br>
 <button onclick="closeAllTabs()">Close all Tabs</button>
@@ -856,9 +856,9 @@ ${getLanguageContent("Match Case")}
 
 
 <div style="display:flex; align-items:center; justify-content:left; width:100%;">
-<!--
-<img src="https://isaacio33.github.io/icon.png" id="toggleSidebarBtn" alt="Menu" height="50" width="45" draggable="false" onclick="document.querySelector('#sidebar').classList.toggle('sidebarHidden'); if (document.querySelector('#sidebar').classList.contains('sidebarHidden')){ document.documentElement.style.setProperty('--sidebarWidth', '0px'); clearSidebars(null) } else { document.documentElement.style.setProperty('--sidebarWidth', '45px'); }" style="-webkit-app-region: no-drag !important;">
--->
+
+<img src="${localStorage.getItem("profilepicture")}" alt="${localStorage.getItem("username")}" height="50" width="50" draggable="false" class="loggedInOnlyDisplay" style="-webkit-app-region: no-drag !important;" onclick="openAutoID();">
+
 <div id="tabbar">
 <div id="tabContainer"></div>
 <div class="tab" style="font-size:1.4rem; width:30px; height:30px; margin-left:5px;" id="newTabBtn" onclick="newTab(homepage)"><p><i class="fa-regular fa-square-plus"></i></p></div>
@@ -1053,6 +1053,8 @@ for (let i = 0; i < document.querySelectorAll(".disableIfNoAutoId").length; i++)
 	document.querySelectorAll(".disableIfNoAutoId")[i].innerHTML += "<br>"+getLanguageContent(" - Requires to be Logged In with AutoID - ");
 }
 }
+
+
 
 }
 
