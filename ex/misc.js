@@ -198,7 +198,7 @@ function setVolume(value){
 
 function checkForUpdates(doNotShow){
 
-let url = "https://raw.githubusercontent.com/IsaacIo33/AutoBrowser/refs/heads/main/ex/prestartup.js"
+let url = versionFetchURL;
 // 1. Create the request object
 const xhr = new XMLHttpRequest();
 
@@ -218,9 +218,6 @@ if (localVersion < parsedOnlineVersion){
 document.getElementById("updateBtn").classList.remove("hidden");
 
 alertMessage = "Your version is out of date click the cloud arrow down button to update!";
-} else if (localVersion > parsedOnlineVersion){
-document.getElementById("updateBtn").classList.remove("hidden");
-alertMessage = "Your version is unreleased or modified click the cloud arrow down button to refresh!";
 } else {
 
 alertMessage = "The version you are using is the latest version.";
@@ -248,7 +245,7 @@ xhr.send();
 
 }
 
-//checkForUpdates(true);
+checkForUpdates(true);
 
 
 
@@ -440,3 +437,7 @@ function logout(){
 	}
 }
 
+function openAutoID(){
+	toggleHistory();
+	document.getElementById('history').querySelectorAll('.miniTab')[4].click();
+}

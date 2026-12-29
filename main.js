@@ -8,6 +8,9 @@ const customCachePath = path.join(app.getAppPath(), 'cache');
 if (!fs2.existsSync(customCachePath)) {
   fs2.mkdirSync(customCachePath, { recursive: true });
 }
+
+
+
 app.setPath('userData', customCachePath);
 
 function createWindow() {
@@ -64,9 +67,10 @@ ipcMain.on('update', async () => {
 
 
 
-ipcMain.on('maximize', () => {
-	BrowserWindow.getAllWindows()[0].maximize();
+ipcMain.on('maximize', (event) => {
+	BrowserWindow.fromWebContents(event.sender).maximize();
 });
+
 
 ipcMain.on('restore', (event) => {
 	let win = BrowserWindow.fromWebContents(event.sender);
@@ -80,7 +84,7 @@ ipcMain.on('restore', (event) => {
 		win.unmaximize();
 	}
 	setTimeout(() => {
-	win.setBounds({ width: 1000, height: 800 });
+	win.setBounds({ width: 1230, height: 780 });
 	win.center();
 	}, 50);
 	}
