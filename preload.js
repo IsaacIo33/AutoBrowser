@@ -6,5 +6,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   relaunch: () => ipcRenderer.send('relaunch'),
   maximize: () => ipcRenderer.send('maximize'),
   restore: () => ipcRenderer.send('restore'),
-  update: () => ipcRenderer.send('update')
+  update: () => ipcRenderer.send('update'),
+  isMaximized: () => ipcRenderer.send('isMaximized')
 });
+
