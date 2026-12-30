@@ -191,6 +191,15 @@ function setVolume(value){
         `);
 }
 
+function setAudioSpeed(value){
+    document.querySelector(".activeWebview").executeJavaScript(`
+        for (let i = 0; i < document.querySelectorAll("audio, video").length; i++) {
+        let element = document.querySelectorAll("audio, video")[i];
+        element.playbackRate = ${value};
+    }
+        `);
+}
+
 
 
 
@@ -440,4 +449,32 @@ function logout(){
 function openAutoID(){
 	toggleHistory();
 	document.getElementById('history').querySelectorAll('.miniTab')[4].click();
+}
+
+function search(query){
+
+let webviewIsDiv = document.querySelector(".activeWebview").tagName.toLowerCase() == "div";
+let redirectURL;
+    if (!addressBarEl.value.includes("://localhost") && !query.startsWith("file:") && (query.includes(" ") || !query.split(".")[1] || query.split(".")[1] == '')){
+    redirectURL = searchURL+query
+    document.querySelector(".activeWebview").focus();
+    } else if (query.startsWith("file:")){
+    redirectURL = addressBarEl.value;
+    document.querySelector(".activeWebview").focus();
+    } else if (!query.startsWith("http")){
+    redirectURL = "http://"+query;
+    document.querySelector(".activeWebview").focus();
+    } else {
+    redirectURL = query;
+    document.querySelector(".activeWebview").focus();
+    }
+    if (!incognito){
+        addNewUrlToHistory(query);
+    }
+if (webviewIsDiv){
+	newTab(redirectURL);
+} else {
+	document.querySelector(".activeWebview").loadURL(redirectURL);
+}
+	
 }

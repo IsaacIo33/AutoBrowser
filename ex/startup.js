@@ -626,7 +626,7 @@ ${getLanguageContent("Match Case")}
 
 
 <p>Volume Control:</p>
-<input type="range" oninput="setVolume(this.value)" min="0" max="10" value="10">
+<input type="range" oninput="setVolume(this.value)" min="0" max="10" value="10" style="width:80%;">
 <br>
 <hr>
 
@@ -634,6 +634,15 @@ ${getLanguageContent("Match Case")}
 <input type="range" oninput="document.querySelector('.activeWebview').setZoomLevel(this.value / 100)" min="-300" max="300" value="10" style="width:80%;"><br>
 <button onclick="this.parentElement.querySelectorAll('input[type=range]')[1].value = 0; document.querySelector('.activeWebview').setZoomLevel(0)">Reset</button>
 <br>
+<hr>
+
+<p>Audio Speed Control:</p>
+<input type="range" oninput="setAudioSpeed(this.value)" min="1" max="16" value="1" style="width:80%;">
+<br>
+<button onclick="setAudioSpeed(1); this.parentElement.querySelectorAll('input[type=range]')[2].value = 1;">Reset</button>
+<br>
+
+
 
 
 
@@ -761,12 +770,11 @@ ${getLanguageContent("Match Case")}
 <fieldset>
 <legend>Random Swadesh List Word:</legend>
 <div>
-<button onclick='this.parentElement.querySelector("p").innerText=randomSwadeshListWordGenerator(100)'>Randomize 100 swadesh word</button>
-<p></p>
-</div>
-<hr>
-<div>
-<button onclick='this.parentElement.querySelector("p").innerText=randomSwadeshListWordGenerator(207)'>Randomize 207 swadesh word</button>
+<button onclick='this.parentElement.querySelector("p").innerText=randomSwadeshListWordGenerator(this.parentElement.querySelector("select").value)'>Randomize swadesh word</button>
+<select>
+<option value="100">100</option>
+<option value="207">207</option>
+</select>
 <p></p>
 </div>
 </fieldset>
@@ -870,7 +878,7 @@ ${getLanguageContent("Match Case")}
 <button onclick="window.electronAPI.maximize(); this.classList.add('hidden'); document.getElementById('restoreBtn').classList.remove('hidden')" class="actionBtn" id="maximizeBtn"><i class="fa-regular fa-window-maximize"></i></button>
 <button onclick="window.close()" class="actionBtn" id="closeBtn"><i class="fa-solid fa-xmark"></i></button>
 </div>
-<div style="display:flex; align-items:center; justify-content:center; width:100%;">
+<div style="display:flex; align-items:center; justify-content:center; width:100%; overflow:hidden;">
 <input id="bar" placeholder="">
 <button onclick="toggleMenu()" class="barBtn" id="toggleMenuBtn"><i class="fa-solid fa-bars"></i></button>
 <button onclick="document.querySelector('#sidebar').classList.toggle('sidebarHidden'); if (document.querySelector('#sidebar').classList.contains('sidebarHidden')){ document.documentElement.style.setProperty('--sidebarWidth', '0px'); clearSidebars(null) } else { document.documentElement.style.setProperty('--sidebarWidth', '45px'); }" class="barBtn"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-layout-sidebar-inset" viewBox="0 0 16 16">

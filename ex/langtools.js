@@ -414,6 +414,7 @@ View Public Profile listing=Xem danh sách hồ sơ công khai;
 Account Settings=Cài đặt tài khoản;
 Upload Data to AutoID=Tải dữ liệu lên AutoID;
 Download Data from AutoID=Tải dữ liệu từ AutoID;
+Audio Speed Control:=Điều khiển tốc độ âm thanh:;
 `,
 `
 
@@ -588,6 +589,7 @@ Log Out=Ku Zèlkìs;
 Upload Data to=Alplat Iakars ko;
 Download Data from=Lasak Iakars ok;
 View Public Profile listing=Ceg Pašei Šeher;
+Audio Speed Control:=Se Kauie Musino Maraia;
 `,
 ];
 

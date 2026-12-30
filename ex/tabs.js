@@ -28,6 +28,23 @@ function runHomePageJS(webview){
 						document.title = "ITISTIMETOREDIRECTAUTOHOME"+url;
 						document.title = "New Tab";
                     }
+					
+					let newLink1 = document.createElement("link");
+					newLink1.rel="preconnect";
+					newLink1.href="https://fonts.googleapis.com";
+					document.head.appendChild(newLink1);
+					
+					let newLink2 = document.createElement("link");
+					newLink2.rel="preconnect";
+					newLink2.href="https://fonts.gstatic.com";
+					newLink2.setAttribute("crossorigin", "");
+					document.head.appendChild(newLink2);
+					
+					let newLink3 = document.createElement("link");
+					newLink3.rel="stylesheet";
+					newLink3.href="https://fonts.googleapis.com/css2?family=Nova+Square&display=swap";
+					document.head.appendChild(newLink3);
+					
 
                     let newStyle = document.createElement("style");
                     newStyle.textContent = \`
@@ -79,24 +96,28 @@ function runHomePageJS(webview){
                     
 
                 form input {
-                    border-radius:50px;
-                    box-shadow:2px 2px 3px lightgray;
+                    border-radius:10px;
                     transition:0.2s;
                     border:none;
+					font-size:1.6rem;
+					background-color:transparent;
+					border:1px solid white;
                 }
-
-                form input:hover {
-                    transform: translateY(-2px);
-                }
+				
+				form input:focus {
+					width:90%;
+				}
 
 
 
                     
                     \`;
-                    document.body.appendChild(newStyle);
+                    document.head.appendChild(newStyle);
+					
 
+                    document.body.querySelector('img').outerHTML=\`<h1 style='font-family:"Nova Square", system-ui; font-size:3rem;'>AutoBrowser</h1>\`;
+					
 
-                    document.body.querySelector('img').style.display='none';
 
                     document.body.innerHTML+='<br><br>';
 					
@@ -108,10 +129,17 @@ function runHomePageJS(webview){
 					}
 
                     document.querySelector("form").action="${searchURL.split("?")[0]}";
-                    document.querySelector("form").querySelectorAll("input")[1].placeholder="Search with ${getSearchEngineName()}";
+                    document.querySelector("form").querySelectorAll("input")[1].placeholder="Search with ${getSearchEngineName()} or Enter URL";
                     if (!document.querySelector("form").querySelectorAll("input")[1].placeholder.endsWith("UDM14")){
                     document.querySelector("form").querySelector("input").remove();
                     }
+					document.querySelector("form").addEventListener("submit", (event) => {
+						event.preventDefault
+						let url = document.querySelector("form").querySelector("input").value;
+						if (!url){ return; }
+						document.title = "SEARCHITISTIMETOREDIRECTAUTOHOME"+url;
+						document.title = "New Tab";
+					});
 
     document.addEventListener("dragstart", (event) => {
     if (event.target.tagName.toLowerCase() == "img"){
@@ -221,15 +249,19 @@ function newTab(url, tabParent){
 
     newWebview.addEventListener("page-title-updated", (event) => {
 		let openNewTabWhenDone = false;
+		let searchFor = false;
 		let titleToUse = event.title;
-		if (event.title.includes("ITISTIMETOREDIRECTAUTOHOME") && newWebview.getURL().includes("isaacio33.github.io")){ openNewTabWhenDone = true; }
+		if (event.title.includes("ITISTIMETOREDIRECTAUTOHOME") && !event.title.startsWith("SEARCH") && newWebview.getURL().includes("isaacio33.github.io")){ openNewTabWhenDone = true; }
+		if (event.title.includes("SEARCHITISTIMETOREDIRECTAUTOHOME") && newWebview.getURL().includes("isaacio33.github.io")){ searchFor = true; }
         event.title = event.title.slice(0, 14);
-		if (!openNewTabWhenDone){
+		if (!openNewTabWhenDone && !searchFor){
         newTabObj.title=event.title.replaceAll(" ", "&nbsp;");
 		}
         updateTabs();
 		if (openNewTabWhenDone){
 		newWebview.loadURL(titleToUse.split("ITISTIMETOREDIRECTAUTOHOME")[1]);
+		} else if (searchFor){
+			search(titleToUse.split("ITISTIMETOREDIRECTAUTOHOME")[1]);
 		}
     });
 
@@ -340,12 +372,14 @@ document.body.appendChild(newNewStyle);
 			
 			
     });
+	
 
-	// newWebview.addEventListener("did-fail-load", (event) => {
-		// if (event.errorCode.startsWith(4) || event.errorCode.startsWith(5)){
-		// newWebview.loadURL("data:text/html,<h1 style='font-family:sans-serif;'>404 Page not found...</h1>");
-		// }
-	// });
+
+newWebview.addEventListener("did-fail-load", (event) => {
+  if (event.errorCode === -3 || !event.isMainFrame) return;
+		let desc = event.errorDescription;
+		newWebview.loadURL(`data:text/html;base64,${btoa(errorCode.replaceAll("[ERROR-CODE-HERE]", Math.abs(event.errorCode)).replaceAll("[ERROR_DESC]", desc))}`);
+});
 
 
 

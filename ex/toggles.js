@@ -95,6 +95,11 @@ function readingMode(){
 	}
 	setTimeout(() => {
 		updateTabs();
+		if (tabs.length == 0){
+			setTimeout(() => {
+				window.close();
+			}, 250);
+		}
 	}, 80);
 	}, 20);
     }
@@ -367,7 +372,7 @@ function toggleMenu(){
     newMenu.innerHTML = menuHTML;
     setTimeout(() => {
         menuInTransition = true;
-        newMenu.style.height="calc(100% - 300px)";
+        newMenu.style.height="calc(100% - 160px)";
         newMenu.style.width="40%";
         newMenu.style.marginLeft="59%";
         setTimeout(() => {

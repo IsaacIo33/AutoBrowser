@@ -22,29 +22,8 @@ document.getElementById("bookmarks").addEventListener("contextmenu", (event) => 
 
 addressBarEl.addEventListener("keydown", (event) => {
 if (event.key.toLowerCase() == "enter"){
-let webviewIsDiv = document.querySelector(".activeWebview").tagName.toLowerCase() == "div";
-let redirectURL;
-    if (!addressBarEl.value.includes("://localhost") && !addressBarEl.value.startsWith("file:") && (addressBarEl.value.includes(" ") || !addressBarEl.value.split(".")[1] || addressBarEl.value.split(".")[1] == '')){
-    redirectURL = searchURL+addressBarEl.value;
-    document.querySelector(".activeWebview").focus();
-    } else if (addressBarEl.value.startsWith("file:")){
-    redirectURL = addressBarEl.value;
-    document.querySelector(".activeWebview").focus();
-    } else if (!addressBarEl.value.startsWith("http")){
-    redirectURL = "http://"+addressBarEl.value;
-    document.querySelector(".activeWebview").focus();
-    } else {
-    redirectURL = addressBarEl.value;
-    document.querySelector(".activeWebview").focus();
-    }
-    if (!incognito){
-        addNewUrlToHistory(addressBarEl.value);
-    }
-if (webviewIsDiv){
-	newTab(redirectURL);
-} else {
-	document.querySelector(".activeWebview").loadURL(redirectURL);
-}
+search(addressBarEl.value);
+
 }
 });
 
