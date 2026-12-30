@@ -212,6 +212,9 @@ function newTab(url, tabParent){
     });
 
     newWebview.addEventListener("console-message", (event) => {
+		if (browserConsoleLog.length > 1500){
+			browserConsoleLog.innerHTML="";
+		}
         browserConsoleLog += `\n [Level ${event.level} on Line ${event.line}] ${event.message}`;
 		document.getElementById("browserConsoleLog").innerText = browserConsoleLog;
     });

@@ -547,6 +547,8 @@ ${formCode}
 <img src="https://cdn.pixabay.com/photo/2022/08/18/17/43/ship-7395378_1280.png" alt="Ship" height="50" onclick="localStorage.setItem('profilepicture', this.src); this.parentElement.parentElement.parentElement.querySelector('#profilePictureMain').src=this.src">
 <img src="https://cdn.pixabay.com/photo/2020/11/29/05/11/console-5786491_1280.png" alt="Code" height="50" onclick="localStorage.setItem('profilepicture', this.src); this.parentElement.parentElement.parentElement.querySelector('#profilePictureMain').src=this.src">
 <img src="https://cdn.pixabay.com/photo/2018/10/23/22/11/domino-3769153_1280.png" alt="Domino" height="50" onclick="localStorage.setItem('profilepicture', this.src); this.parentElement.parentElement.parentElement.querySelector('#profilePictureMain').src=this.src">
+<br>
+<img src="https://cdn.pixabay.com/photo/2016/01/03/00/43/upload-1118928_1280.png" alt="Upload" height="50" onclick="uploadProfilePicture()">
 </fieldset>
 <br>
 <button onclick="newTab('https://ioposts.farleyengineeredsolutions.com/auto/data/uu.php?username='+localStorage.getItem('username'))">View Public Profile listing</button>
@@ -626,7 +628,8 @@ ${getLanguageContent("Match Case")}
 
 
 <p>Volume Control:</p>
-<input type="range" oninput="setVolume(this.value)" min="0" max="10" value="10" style="width:80%;">
+<input type="range" oninput="setVolume(this.value)" min="0" max="10" value="10" style="width:80%;"><br>
+<button onclick="this.parentElement.querySelector('input[type=range]').value = 10; setVolume(10)">Reset</button>
 <br>
 <hr>
 

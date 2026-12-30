@@ -388,11 +388,41 @@ sendPostData();
 
 
 
-function signup(username, pw){
+async function signup(username, pw, ifNotAlreadyExists){
 
 if (username.replaceAll(" ", "").endsWith(".php")){
 	notify("You can't end your username with .php!");
 	return;
+}
+
+if (ifNotAlreadyExists){
+	
+  // Prepare the data to send
+ //const formData = new URLSearchParams();
+  //formData.append('file', username);
+ // formData.append('pw', pw);
+  
+  let url2 = "https://ioposts.farleyengineeredsolutions.com/auto/data/list.php";
+  
+  
+  try {
+    const response = await fetch(url2);
+	
+
+let resultString = await response.text();
+if (resultString.includes(`>${username}<br>`)){
+	alert("User with Username already exists!");
+	window.electronAPI.relaunch();
+	return;
+}
+
+  } catch (error) {
+	  console.error("Error");
+  }
+
+	
+
+  
 }
 
 async function run(){
@@ -477,4 +507,41 @@ if (webviewIsDiv){
 	document.querySelector(".activeWebview").loadURL(redirectURL);
 }
 	
+}
+
+async function uploadProfilePicture(){
+  try {
+
+    const [fileHandle] = await window.showOpenFilePicker({
+      multiple: false,
+      types: [
+        {
+          description: 'Documents & Images',
+          accept: {
+            'image/*': ['.png', '.jpg', '.jpeg', '.gif']
+          }
+        }
+      ]
+    });
+
+    const file = await fileHandle.getFile();
+
+
+    // 3. Convert the File to a Data URL using FileReader
+    const blobUrl = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(file);
+    });
+
+
+	localStorage.setItem("profilepicture", blobUrl);
+	window.electronAPI.relaunch();
+
+  } catch (err) {
+    if (err.name !== 'AbortError') {
+      console.error('Error:', err);
+    }
+  }
 }
