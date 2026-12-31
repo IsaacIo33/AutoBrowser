@@ -2,7 +2,6 @@ const { app, BrowserWindow, ipcMain, session } = require('electron');
 const fs = require('fs/promises');
 const fs2 = require('fs');
 const path = require('path');
-
 const customCachePath = path.join(app.getAppPath(), 'cache');
 
 if (!fs2.existsSync(customCachePath)) {
@@ -35,9 +34,9 @@ function createWindow() {
   mainWindow.loadFile('index.html');
 
 
-
 mainWindow.once('ready-to-show', () => {
 	mainWindow.show();
+
 });
 
 
@@ -168,6 +167,9 @@ app.whenReady().then(async () => {
 
 	
 	createWindow();
+	
+	
+
 
 	
 	});
