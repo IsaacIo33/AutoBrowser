@@ -248,7 +248,7 @@ pre {
  + Added a Reset button for Volume Control. (IsaacIo33)
  - Now Control+R and Control+P works on the webview. (IsaacIo33)
  - Redesigned buttons near the address bar. (IsaacIo33)
- - Redesigned Sidebar button
+ - Redesigned Sidebar button. (IsaacIo33)
  </pre>
 </body>
 </html>
