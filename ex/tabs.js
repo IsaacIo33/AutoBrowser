@@ -212,10 +212,14 @@ function newTab(url, tabParent){
     });
 
     newWebview.addEventListener("console-message", (event) => {
+		if (!localStorage.getItem("disableConsole")){ 
 		if (browserConsoleLog.length > 1500){
 			browserConsoleLog.innerHTML="";
 		}
         browserConsoleLog += `\n [Level ${event.level} on Line ${event.line}] ${event.message}`;
+		} else {
+			browserConsoleLog = "Disabled...";
+		}
 		document.getElementById("browserConsoleLog").innerText = browserConsoleLog;
     });
 

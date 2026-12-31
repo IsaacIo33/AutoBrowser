@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://search.brave.com/search?q=";
-let version = "1.4.13.29";
+let version = "1.4.13.30";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -240,15 +240,10 @@ pre {
 <h3>Cleaned up code and bug fixes... (Like always)</h3>
 </div>
 <pre> <!-- Use "-" if it changes something. "*" if it fixes or removes something and "+" if it adds something. -->
- + Added a Quick Reload AutoBrowser button to the Menu. (IsaacIo33)
- - Now the Browser Console Log has a max of 1500 characters (If higher it clears.) (IsaacIo33)
- - Moved the buttons in the Welcome page. (IsaacIo33)
- * Now more then one AutoID user can't have the same username. (IsaacIo33)
- + Added the Upload Custom Profile Picture feature. (IsaacIo33)
- + Added a Reset button for Volume Control. (IsaacIo33)
- - Now Control+R and Control+P works on the webview. (IsaacIo33)
- - Redesigned buttons near the address bar. (IsaacIo33)
- - Redesigned Sidebar button. (IsaacIo33)
+ + Added a Disable Browser Console Log checkbox. (IsaacIo33)
+ - Now more Data Reset options are selected. (IsaacIo33)
+ * Fixed a bug where Bookmarks did not appear. (IsaacIo33)
+          ..... 
  </pre>
 </body>
 </html>
