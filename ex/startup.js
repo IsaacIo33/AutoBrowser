@@ -973,6 +973,29 @@ openLastOpenTabs = eval(localStorage.getItem('openLastOpenTabs'));
 
 
 
+function runMiniLoop(elementToCheck){
+for (let i = 0; i < elementToCheck.querySelectorAll(".miniTabContentContainer").length; i++) {
+    let element = elementToCheck.querySelectorAll(".miniTabContentContainer")[i];
+    for (let j = 0; j < element.querySelectorAll(".miniTab").length; j++) {
+        let elementTab = element.querySelectorAll(".miniTab")[j];
+        elementTab.addEventListener("click", () => {
+            for (let k = 0; k < element.querySelectorAll(".miniContent").length; k++) {
+                let elementClear = element.querySelectorAll(".miniContent")[k];
+                elementClear.style.display = "none";
+            }
+            for (let k = 0; k < element.querySelectorAll(".miniTab").length; k++) {
+                let elementClear = element.querySelectorAll(".miniTab")[k];
+                elementClear.classList.remove("active");
+            }
+            element.querySelectorAll(".miniContent")[j].style.display="block";
+            elementTab.classList.add("active");
+        });
+    }
+    element.querySelector(".miniTab").click();
+}
+}
+
+
 
 function postStartup(){
 
@@ -1004,27 +1027,7 @@ if (localStorage.getItem("readOpenBtn") == "true"){
 
   
 
-
-
-for (let i = 0; i < document.querySelectorAll(".miniTabContentContainer").length; i++) {
-    let element = document.querySelectorAll(".miniTabContentContainer")[i];
-    for (let j = 0; j < element.querySelectorAll(".miniTab").length; j++) {
-        let elementTab = element.querySelectorAll(".miniTab")[j];
-        elementTab.addEventListener("click", () => {
-            for (let k = 0; k < element.querySelectorAll(".miniContent").length; k++) {
-                let elementClear = element.querySelectorAll(".miniContent")[k];
-                elementClear.style.display = "none";
-            }
-            for (let k = 0; k < element.querySelectorAll(".miniTab").length; k++) {
-                let elementClear = element.querySelectorAll(".miniTab")[k];
-                elementClear.classList.remove("active");
-            }
-            element.querySelectorAll(".miniContent")[j].style.display="block";
-            elementTab.classList.add("active");
-        });
-    }
-    element.querySelector(".miniTab").click();
-}
+runMiniLoop(document);
 
 
 
