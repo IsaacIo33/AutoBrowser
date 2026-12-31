@@ -284,6 +284,16 @@ function newTab(url, tabParent){
             }
         });
 		
+		document.addEventListener("keydown", (event) => {
+			if (event.ctrlKey && event.key == "r"){
+				event.preventDefault();
+				window.location.reload();
+			} else if (event.ctrlKey && event.key == "p"){
+				event.preventDefault();
+				window.print();
+			}
+		});
+		
 		
 
 let newNewStyle = document.createElement("style");

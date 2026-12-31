@@ -159,7 +159,7 @@ body {
     width: 90%;
     height: 42px;
     margin-left: 5%;
-    border-radius: 15px;
+    border-radius: 5px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -181,11 +181,12 @@ body {
     /* border-top-right-radius: 0px; */
     /* border-bottom-right-radius: 0px; */
     /* padding: 5px; */
-    border-top-left-radius: 15px;
-    border-bottom-left-radius: 15px;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
     border-top-right-radius: 0px;
     border-bottom-right-radius: 0px;
 }
+
 
 
 #sidebar .active:hover, #sidebar h1:active {
@@ -213,7 +214,7 @@ body {
 }
 
 
-.sidebarApp input, .sidebarApp select, .sidebarApp button, .bookmarkBtn, .sidebarApp textarea, #menu button, #bar {
+.sidebarApp input, .sidebarApp select, .sidebarApp button, .bookmarkBtn, .sidebarApp textarea, #menu button, #bar, .barBtn {
     /* border: 1px solid rgb(146, 146, 146); */
     border: none;
     outline: none;
@@ -226,7 +227,7 @@ body {
     border-radius: 3px;
 }
 
-.sidebarApp input:hover, .sidebarApp select:hover, .sidebarApp button:hover, .bookmarkBtn:hover, .sidebarApp textarea:hover, #menu button:hover, #bar:hover {
+.sidebarApp input:hover, .sidebarApp select:hover, .sidebarApp button:hover, .bookmarkBtn:hover, .sidebarApp textarea:hover, #menu button:hover, #bar:hover, .barBtn:hover {
     /* border: 1px solid rgb(59, 116, 250); */
     background-color: #e3e3e3;
     /* border-top-left-radius: 5px; */
@@ -235,7 +236,7 @@ body {
 }
 
 
-.sidebarApp input:focus, .sidebarApp select:focus, .sidebarApp button:focus, .bookmarkBtn:focus, .sidebarApp textarea:focus, #menu button:focus, #bar:focus {
+.sidebarApp input:focus, .sidebarApp select:focus, .sidebarApp button:focus, .bookmarkBtn:focus, .sidebarApp textarea:focus, #menu button:focus, #bar:focus, .barBtn:focus {
     /* border: 1px solid rgb(59, 116, 250); */
     outline: none;
     border: 1px solid #0a7aff;
@@ -500,10 +501,6 @@ margin:5px;
 }
 
 .barBtn {
-    background-color: white;
-    border: none;
-    border-radius: 15px;
-    height:25px;
     margin-left: 2px;
 }
 
