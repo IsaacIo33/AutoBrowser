@@ -212,6 +212,9 @@ function newTab(url, tabParent){
     });
 
     newWebview.addEventListener("console-message", (event) => {
+		if (browserConsoleLog.length > 1500){
+			browserConsoleLog.innerHTML="";
+		}
         browserConsoleLog += `\n [Level ${event.level} on Line ${event.line}] ${event.message}`;
 		document.getElementById("browserConsoleLog").innerText = browserConsoleLog;
     });
@@ -280,6 +283,16 @@ function newTab(url, tabParent){
                 newLink.click();
             }
         });
+		
+		document.addEventListener("keydown", (event) => {
+			if (event.ctrlKey && event.key == "r"){
+				event.preventDefault();
+				window.location.reload();
+			} else if (event.ctrlKey && event.key == "p"){
+				event.preventDefault();
+				window.print();
+			}
+		});
 		
 		
 

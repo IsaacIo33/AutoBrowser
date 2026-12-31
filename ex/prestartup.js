@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://search.brave.com/search?q=";
-let version = "1.3.13.29";
+let version = "1.4.13.29";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -59,6 +59,7 @@ ${idLoggedInCode}
 <hr>
 <button onclick="newTab('view-source:'+document.querySelector('.activeWebview').getURL())"><span>View Page Source</span> <span>Control+U</span></button>
 <button onclick="document.querySelector('.activeWebview').openDevTools()"><span>Inspect</span> <span>${inspectShortcut}</span></button>
+<button onclick="window.location.reload()">Quick Reload AutoBrowser</button>
 `;
 
 
@@ -85,23 +86,29 @@ let welcomePageCode = `
 </head>
 <body style="text-align:center; font-family:system-ui, verdana, sans-serif; background-image:url(https://cdn.pixabay.com/photo/2012/06/08/06/19/clouds-49520_1280.jpg); background-size:100vw 100vh;">
 <div id="step1">
+<div style="height:500px;">
 <h1>Welcome to AutoBrowser</h1>
 <img src="https://isaacio33.github.io/images/2026_10_27_0j9_Kleki.png" alt="Desktop running AutoBrowser" height="200">
 <h3>Open Settings by clicking the gear icon in the sidebar to customize AutoBrowser.</h3>
+</div>
 <button onclick='document.querySelector("#step1").style.display="none"; document.querySelector("#step2").style.display="block";' style="background-color:white; padding:5px; border:none; margin:2px; border-radius:5px;">Next</button>
 </div>
 <div id="step2" style="display:none;">
+<div style="height:500px;">
 <h1>Welcome to AutoBrowser: Set up AutoID</h1>
 <img src='https://cdn.pixabay.com/photo/2020/04/04/03/42/space-5000696_1280.png' alt='Computer Space rocket' height='120'>
 <p>It is Suggested that you create an AutoID Account on the tab labeled "Optional Step" (When finished go back on this tab after AutoBrowser relaunchs. (If this tab is still visible)).</p>
 <p>If you already have an Account simply log in on the tab.</p>
+</div>
 <button onclick='document.querySelector("#step2").style.display="none"; document.querySelector("#step1").style.display="block";' style="background-color:white; padding:5px; border:none; margin:2px; border-radius:5px;">Pre</button>
 <button onclick='document.querySelector("#step2").style.display="none"; document.querySelector("#step3").style.display="block";' style="background-color:white; padding:5px; border:none; margin:2px; border-radius:5px;">I'm Done</button>
 <button onclick='document.querySelector("#step2").style.display="none"; document.querySelector("#step3").style.display="block";' style="background-color:white; padding:5px; border:none; margin:2px; border-radius:5px;">Skip</button>
 </div>
-<div id="step3" style="display:none;">
+<div id="step3" style="display:none; height:800px;">
+<div style="height:500px;">
 <h1>For more Information:</h1>
 <p>You can read the wiki at https://github.com/IsaacIo33/AutoBrowser/wiki. It may be a little outdated but it would still have some useful information.</p>
+</div>
 <button onclick='document.querySelector("#step3").style.display="none"; document.querySelector("#step2").style.display="block";' style="background-color:white; padding:5px; border:none; margin:2px; border-radius:5px;">Pre</button>
 <button onclick='document.querySelector("#step3").style.display="none"; document.querySelector("#step4").style.display="block";' style="background-color:white; padding:5px; border:none; margin:2px; border-radius:5px;">Next</button>
 </div>
@@ -143,7 +150,7 @@ let formCode = `
 <input placeholder="Enter Password..." type="password" style="width:80%;">
 <button onclick="let element = this.previousElementSibling; if (element.type == 'text'){ element.type = 'password'; this.innerHTML=\`<i class='fa-solid fa-eye'></i>\` } else { element.type = 'text'; this.innerHTML=\`<i class='fa-solid fa-eye-slash'></i>\` }"><i class="fa-solid fa-eye"></i></button>
 <br>
-<button onclick="signup(this.parentElement.querySelector('input').value, this.parentElement.querySelectorAll('input')[1].value)">Sign up</button>
+<button onclick="signup(this.parentElement.querySelector('input').value, this.parentElement.querySelectorAll('input')[1].value, true)">Sign up</button>
 <p>All data <sup>besides your username</sup> is encrypted!</p>
 </div>
 
@@ -233,16 +240,13 @@ pre {
 <h3>Cleaned up code and bug fixes... (Like always)</h3>
 </div>
 <pre> <!-- Use "-" if it changes something. "*" if it fixes or removes something and "+" if it adds something. -->
- - Increased the height of the menu. (IsaacIo33)
- - Redesigned the menu. (IsaacIo33)
- - Redesigned the Address bar to make it look like sidebar page inputs. (IsaacIo33)
- + Added an Error page. (IsaacIo33)
- - Updated credits. (IsaacIo33)
- + Added Audio Speed Control to Tools. (IsaacIo33)
- - Changed how you use the Random Swadesh List Word Generator in LangTools. (IsaacIo33)
- - Redesigned active mini tabs. (IsaacIo33)
- - Increased the size of the Tab Container. (IsaacIo33)
- - Now when you close the last Tab the window closes. (IsaacIo33)
+ + Added a Quick Reload AutoBrowser button to the Menu. (IsaacIo33)
+ - Now the Browser Console Log has a max of 1500 characters (If higher it clears.) (IsaacIo33)
+ - Moved the buttons in the Welcome page. (IsaacIo33)
+ * Now more then one AutoID user can't have the same username. (IsaacIo33)
+ + Added the Upload Custom Profile Picture feature. (IsaacIo33)
+ + Added a Reset button for Volume Control. (IsaacIo33)
+ - Now Control+R and Control+P works on the webview. (IsaacIo33)
  </pre>
 </body>
 </html>
@@ -383,7 +387,7 @@ for (let i = 0; i < addons.length; i++){
 	`;
 }
 
-newDivTab("about:addons", "Addons Store", `<div style="width:100%; flex-direction:column; background-color:var(--theme);"><h3>Welcome to the Addons store! Click one of the following to install it as an addon:</h3>${addonsAddonSectionCode}</div>`, null, "https://cdn.pixabay.com/photo/2021/05/04/17/53/right-6229287_1280.png");
+newDivTab("about:addons", "Addons Store", `<div style="width:100%; flex-direction:column; background-color:var(--theme); display:block;"><h3>Welcome to the Addons store! Click one of the following to install it as an addon:</h3>${addonsAddonSectionCode}</div>`, null, "https://cdn.pixabay.com/photo/2021/05/04/17/53/right-6229287_1280.png");
 }
 
 function getSearchEngineName(){

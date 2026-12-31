@@ -78,11 +78,9 @@ document.getElementById("historyText").addEventListener("click", (event) => {
     }
 });
 
+
 document.addEventListener("keydown", (event) => {
-    if (event.key == "r" && event.ctrlKey){
-        event.preventDefault();
-        document.querySelector(".activeWebview").reload();
-    } else if (event.key == "R" && event.ctrlKey){
+    if (event.key == "R" && event.ctrlKey){
         event.preventDefault();
         document.querySelector(".activeWebview").reloadIgnoringCache();
     } else if (event.key.toLowerCase() == "j" && event.ctrlKey){
