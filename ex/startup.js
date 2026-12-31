@@ -184,10 +184,10 @@ newContainerEl.innerHTML=`
 <span><input type="checkbox" name="noteData">Note Data</span><br>
 <span><input type="checkbox" name="bookmarks">Bookmarks</span><br>
 <span><input type="checkbox" checked name="openLastOpenTabs">Tab Startup Data</span><br>
-<span><input type="checkbox" name="readOpenBtn">Reading Mode Button Data</span><br>
+<span><input type="checkbox" name="readOpenBtn" checked>Reading Mode Button Data</span><br>
 <span><input type="checkbox" name="soundChangeProcess">Sound Changes Data</span><br>
 <span><input type="checkbox" name="currentLanguage">Language Data</span><br>
-<span><input type="checkbox" name="homeBtn">Home Button Status</span><br>
+<span><input type="checkbox" name="homeBtn" checked>Home Button Status</span><br>
 <span><input type="checkbox" name="username">Username Cache Data</span><br>
 <span><input type="checkbox" name="pw">Password Cache Data</span><br>
 <span><input type="checkbox" name="profilepicture">Profile Picture Cache</span><br>
@@ -334,6 +334,14 @@ ${getLanguageContent("Open last opened Tabs")}
   if (file){
   newTab(path);
   }">
+ <button onclick="
+  let fileInput = this.previousElementSibling;
+  const file = fileInput.files[0];
+  const path = window.electronAPI.getFilePath(file);
+  if (file){
+  newTab(path);
+  }
+ ">Re-open</button>
 
 </div>
 
@@ -345,6 +353,10 @@ ${getLanguageContent("Open last opened Tabs")}
 <br>
 
 <p>Full Browser Session Console log:</p>
+
+<span><input type="checkbox" onclick="if (this.checked){ localStorage.setItem('disableConsole', 'true'); } else { localStorage.removeItem('disableConsole'); }" id="disableConsole">Disable Browser Console log.</span>
+
+<br>
 <button onclick="browserConsoleLog = ''; document.getElementById('browserConsoleLog').innerText = browserConsoleLog;">Clear</button>
 <p id="browserConsoleLog"></p>
 
@@ -462,8 +474,8 @@ ${getLanguageContent("Open last opened Tabs")}
 <h3>Bookmarks:</h3>
 
 
-<button onclick="bookmarks = ''; localStorage.setItem('bookmarks', bookmarks)">Clear Bookmarks</button>
-<button onclick="bookmarks = defaultBookmarks; localStorage.setItem('bookmarks', defaultBookmarks)">Reset</button>
+<button onclick="bookmarks = ''; localStorage.setItem('bookmarks', bookmarks); document.getElementById('bookmarks').innerHTML = bookmarks;">Clear Bookmarks</button>
+<button onclick="bookmarks = defaultBookmarks; localStorage.setItem('bookmarks', defaultBookmarks); document.getElementById('bookmarks').innerHTML = bookmarks;">Reset</button>
 <p id="bookmarks"></p>
 
 
@@ -997,6 +1009,7 @@ for (let i = 0; i < elementToCheck.querySelectorAll(".miniTabContentContainer").
 
 
 
+
 function postStartup(){
 
 document.getElementById("languageSelector").value = currentLanguage;
@@ -1056,6 +1069,9 @@ if (localStorage.getItem("soundChangeProcess")){
 if (localStorage.getItem("homeBtn") === "true"){
 	document.getElementById("homeBtn").classList.remove("hidden");
 }
+if (localStorage.getItem("disableConsole")){
+	document.querySelector("#disableConsole").checked = eval(localStorage.getItem("disableConsole"));
+}
 
 if (!localStorage.getItem("username")){
 for (let i = 0; i < document.querySelectorAll(".loggedInOnlyDisplay").length; i++){
@@ -1069,6 +1085,8 @@ for (let i = 0; i < document.querySelectorAll(".disableIfNoAutoId").length; i++)
 }
 
 
+
+document.getElementById("bookmarks").innerHTML = bookmarks;
 
 }
 
