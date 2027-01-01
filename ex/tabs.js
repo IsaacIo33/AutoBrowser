@@ -93,6 +93,12 @@ function runHomePageJS(webview){
                     div a:hover {
                     transform: translateY(-4px);
                     }
+					
+					form {
+						display:flex;
+						align-items:center;
+						justify-content:space-around;
+					}
                     
 
                 form input {
@@ -105,7 +111,7 @@ function runHomePageJS(webview){
                 }
 				
 				form input:focus {
-					width:90%;
+					width:85%;
 				}
 
 
@@ -115,8 +121,8 @@ function runHomePageJS(webview){
                     document.head.appendChild(newStyle);
 					
 
-                    document.body.querySelector('img').outerHTML=\`<h1 style='font-family:"Nova Square", system-ui; font-size:3rem;'>AutoBrowser</h1>\`;
-					
+                    document.body.querySelector('img').outerHTML=\`\`;
+					document.querySelector("form").innerHTML = \`<h1 style='font-family:"Nova Square", system-ui; font-size:1.3rem;'>AutoBrowser</h1>\`+document.querySelector("form").innerHTML
 
 
                     document.body.innerHTML+='<br><br>';

@@ -66,7 +66,7 @@ newContainerEl.innerHTML=`
 
 <div id="sidebar">
 <div style="max-height:calc(100% - 50px); overflow:auto;">
-<h1 onclick="document.querySelector('.activeWebview').reload()" id="reloadBtn"><i class="fa-solid fa-rotate-right"></i></h1>
+<h1 onclick="document.querySelector('.activeWebview').loadURL(document.querySelector('.activeWebview').getURL())" id="reloadBtn"><i class="fa-solid fa-rotate-right"></i></h1>
 <h1 onclick="document.querySelector('.activeWebview').loadURL(homepage)" class="hidden" id="homeBtn"><i class="fa-regular fa-house"></i></h1>
 <h1 onclick="document.querySelector('.activeWebview').goBack()" id="goBack" class="hidden"><i class="fa-solid fa-angle-left"></i></h1>
 <h1 onclick="document.querySelector('.activeWebview').goForward()" id="goForward" class="hidden"><i class="fa-solid fa-angle-right"></i></h1>
@@ -195,6 +195,15 @@ newContainerEl.innerHTML=`
 <button onclick="save('data-reset')">Reset</button>
 </div>
 </fieldset>
+
+<br>
+
+<fieldset>
+<legend><p>Cookies and Cache</p></legend>
+<button onclick="window.electronAPI.clearData()">Clear Webview Cookies and cache</button>
+</fieldset>
+
+
 
 
 </div>

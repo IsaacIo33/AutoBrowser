@@ -415,6 +415,14 @@ Account Settings=Cài đặt tài khoản;
 Upload Data to AutoID=Tải dữ liệu lên AutoID;
 Download Data from AutoID=Tải dữ liệu từ AutoID;
 Audio Speed Control:=Điều khiển tốc độ âm thanh:;
+Search for current Selection=Tìm kiếm cho vùng chọn hiện tại;
+Re-open=Mở lại;
+Username Cache Data=Dữ liệu bộ nhớ đệm tên người dùng;
+Password Cache Data=Dữ liệu bộ nhớ đệm mật khẩu;
+Profile Picture Cache=Bộ nhớ đệm ảnh đại diện;
+Disable Browser Console log.=Tắt nhật ký của Bảng điều khiển trình duyệt.;
+Randomize swadesh word=Từ ngẫu nhiên hóa trong danh sách Swadesh;
+Quick Reload AutoBrowser=Tải lại nhanh "AutoBrowser";
 `,
 `
 
@@ -590,6 +598,14 @@ Upload Data to=Alplat Iakars ko;
 Download Data from=Lasak Iakars ok;
 View Public Profile listing=Ceg Pašei Šeher;
 Audio Speed Control:=Se Kauie Musino Maraia;
+Search for current Selection=Fìnt Zèlkaia Min;
+Re-open=UNTRANSLATED;
+Username Cache Data=UNTRANSLATED;
+Password Cache Data=UNTRANSLATED;
+Profile Picture Cache=UNTRANSLATED;
+Disable Browser Console log.=UNTRANSLATED;
+Randomize swadesh word=UNTRANSLATED;
+Quick Reload AutoBrowser=UNTRANSLATED;
 `,
 ];
 
