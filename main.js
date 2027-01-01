@@ -66,6 +66,17 @@ ipcMain.on('update', async () => {
 
 
 
+
+ipcMain.on('clearData', async () => {
+  const ses = session.defaultSession;
+  await ses.clearCache();
+  await ses.clearStorageData({
+    storages: ['cookies']
+  });
+});
+
+
+
 ipcMain.on('maximize', (event) => {
 	BrowserWindow.fromWebContents(event.sender).maximize();
 });

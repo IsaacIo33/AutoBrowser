@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://search.brave.com/search?q=";
-let version = "1.4.13.30";
+let version = "1.5.13.30";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -240,10 +240,12 @@ pre {
 <h3>Cleaned up code and bug fixes... (Like always)</h3>
 </div>
 <pre> <!-- Use "-" if it changes something. "*" if it fixes or removes something and "+" if it adds something. -->
- + Added a Disable Browser Console Log checkbox. (IsaacIo33)
- - Now more Data Reset options are selected. (IsaacIo33)
- * Fixed a bug where Bookmarks did not appear. (IsaacIo33)
-          ..... 
+ - Fixed a bug where when on a non-english language view-source tabs would show as "undefined". (IsaacIo33)
+ - Translated more Content. (IsaacIo33, vikenaitProductions)
+ * Fixed a bug with the Addons Store. (IsaacIo33)
+ + Added the Installed label if you already installed the addon. (IsaacIo33)
+ * Fixed a bug with POST data on the webview when reloading. (IsaacIo33)
+ + Added a reset Webview Cache and Cookies feature. (IsaacIo33)
  </pre>
 </body>
 </html>
@@ -373,13 +375,18 @@ function save(toSave){
 
 function openAddonsStore(){
 
+addonsAddonSectionCode = "";
+
 for (let i = 0; i < addons.length; i++){
+	let extraCode = '';
 	let element = addons[i];
+	if (document.querySelector(`webview[installAddonId="${element.url}"]`)){ extraCode = '<p><b>Installed</b></p>'; }
 	addonsAddonSectionCode += `
     <span class="addon" onclick="newSidebarPage(\`${element.url}\`)">
       <img src="${element.icon}" alt="Image">
       <h3>${element.name}</h3>
       <p>${element.type}</p>
+	  ${extraCode}
     </span>
 	`;
 }
