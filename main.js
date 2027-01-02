@@ -67,9 +67,14 @@ ipcMain.on('update', async () => {
 
 
 
-ipcMain.on('clearData', async () => {
+ipcMain.on('clearCache', async () => {
   const ses = session.defaultSession;
   await ses.clearCache();
+});
+
+
+ipcMain.on('clearCookies', async () => {
+  const ses = session.defaultSession;
   await ses.clearStorageData({
     storages: ['cookies']
   });

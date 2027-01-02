@@ -1,6 +1,6 @@
 let homepage = "https://isaacio33.github.io/auto-start-page";
 let searchURL = "https://search.brave.com/search?q=";
-let version = "1.5.13.30";
+let version = "1.5.14.30";
 let updateAddress = true;
 let lastClosedTab = "unset";
 let browsingHistory = "";
@@ -68,7 +68,7 @@ ${idLoggedInCode}
 let defaultBookmarks = `
 <br><br><a class="bookmark" onclick="newTab('https://google.com')"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Google_Favicon_2025.svg/250px-Google_Favicon_2025.svg.png" alt=""> Google</a>
 <br><br><a class="bookmark" onclick="newTab('https://bing.com')"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Bing_Logo.svg/120px-Bing_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20220926222624" alt=""> Bing</a>
-<br><br><a class="bookmark" onclick="newTab('https://farleyengineeredsolutions.org/')"><img src="https://farleyengineeredsolutions.org/pyramid-sphinx-fes-logo-15-fes.jpg" alt=""> FES</a>
+<br><br><a class="bookmark" onclick="newTab('https://farleyengineeredsolutions.org/')"><img src="https://farleyengineeredsolutions.org/images/icon.png" alt=""> FES</a>
 <br><br><a class="bookmark" onclick="newTab('https://gmail.com')"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Gmail_icon_%282026%29.svg/120px-Gmail_icon_%282026%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" alt=""> Gmail</a>
 <br><br><a class="bookmark" onclick="newTab('https://mail.yahoo.com')"><img src="https://play-lh.googleusercontent.com/qWWpxNSBSTXvDgbnAMpBQEI8QmWXuE8lEhFSxoeBCEoKedY2g2K8-3b0mgxC5M0Xos_BYNfzZJefdlc9q1eZbw=w240-h480-rw" alt=""> Yahoo Mail</a>
 <br><br><a class="bookmark" onclick="newTab('https://outlook.live.com/mail/')"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Microsoft_Outlook_Icon_%282025%E2%80%93present%29.svg/250px-Microsoft_Outlook_Icon_%282025%E2%80%93present%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" alt=""> Outlook Mail</a>
@@ -239,13 +239,28 @@ pre {
 <h3>Small Improvements</h3>
 <h3>Cleaned up code and bug fixes... (Like always)</h3>
 </div>
+<!--
+
+Starting code
+
+IsaacIo33:
+ - Nothing in this update
+
+vikenaitProductions:
+ - Supported IsaacIo33 during Development.
+
+
+-->
 <pre> <!-- Use "-" if it changes something. "*" if it fixes or removes something and "+" if it adds something. -->
- - Fixed a bug where when on a non-english language view-source tabs would show as "undefined". (IsaacIo33)
- - Translated more Content. (IsaacIo33, vikenaitProductions)
- * Fixed a bug with the Addons Store. (IsaacIo33)
- + Added the Installed label if you already installed the addon. (IsaacIo33)
- * Fixed a bug with POST data on the webview when reloading. (IsaacIo33)
- + Added a reset Webview Cache and Cookies feature. (IsaacIo33)
+IsaacIo33:
+ * Fixed a bug where the FES bookmark graphic did not work because the FES logo's URL changed.
+ - Slightly changed the size the 2 buttons on the same row as the address bar.
+ - Seperated the Clear Webview Cookies and Cache button into 2 different buttons. 
+ + You can now collaspe and expand tab groups. 
+ * Fixed a bug where AutoBrowser Tab groups did not support all characters in their names.
+
+vikenaitProductions:
+ - Supported IsaacIo33 during Development.
  </pre>
 </body>
 </html>
@@ -420,4 +435,8 @@ function getSearchEngineName(){
                 }
 				
 		return sName;
+}
+
+function safenClassName(gName){
+	return gName.replaceAll(/[~@#$%^&*(){}[\]|\\?/<>'+ =]/g, '_sy_');
 }

@@ -200,7 +200,8 @@ newContainerEl.innerHTML=`
 
 <fieldset>
 <legend><p>Cookies and Cache</p></legend>
-<button onclick="window.electronAPI.clearData()">Clear Webview Cookies and cache</button>
+<button onclick="window.electronAPI.clearCookies()">Clear Webview Cookies</button>
+<button onclick="window.electronAPI.clearCache()">Clear Webview Cache</button>
 </fieldset>
 
 
@@ -615,7 +616,7 @@ ${formCode}
 
 <h3>New Tab in Tab Group:</h3>
 <input placeholder="Enter Tab Group name">
-<button onclick=" let gName = this.parentElement.querySelector('input').value.replaceAll(' ', '_'); if (gName === ''){ gName = 'Untitled'; }  newTab(homepage, gName); this.parentElement.querySelector('pre').innerHTML+='<br>'+gName; toggleNewTabGroup()">Add</button>
+<button onclick=" let gName = safenClassName(this.parentElement.querySelector('input').value); if (gName === ''){ gName = 'Untitled'; }  newTab(homepage, gName); this.parentElement.querySelector('pre').innerHTML+='<br>'+gName; toggleNewTabGroup()">Add</button>
 <p>Recently used Tab Group Names:</p>
 <pre id="recentlyUsedNames"></pre>
 

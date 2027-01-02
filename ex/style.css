@@ -364,6 +364,10 @@ div[contenteditable] {
         height:calc(100% - 5px) ;
 }
 
+.group p {
+-webkit-app-region: no-drag;
+}
+
 .group button, .group .tab {
 margin:5px;
 }
@@ -592,4 +596,8 @@ margin:5px;
 }
 .addon:hover {
 	background-color:lightgray;
+}
+
+.barBtn {
+	padding:3px;
 }

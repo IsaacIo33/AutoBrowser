@@ -104,11 +104,21 @@ function readingMode(){
 	}, 20);
     }
 
+
+	function setHiddenTabsForGroup(theRoot, targetState){
+				for (let k = 0; k < tabs.length; k++){
+						if (tabs[k].root === theRoot){
+							tabs[k].tabIsHidden = targetState;
+						}
+				}
+	}
+
 // To update tabs: 
 
 
 function updateTabs(){
 // zuzu2
+
 
 
 for (let i = 0; i < tabs.length; i++){
@@ -120,6 +130,7 @@ if (toUpdate && document.querySelectorAll(".webview")[i].getURL().startsWith("vi
     tabs[i].title = document.querySelectorAll(".webview")[i].getURL();
 }
 }
+
 
 function updateAddressBarValue(){
 
@@ -175,11 +186,7 @@ updateAddressBarValue();
 	}
 
 
-if (updateTabsAlreadyRunning){
-	//return;
-}
 
-updateTabsAlreadyRunning = true;
 
 
 document.getElementById("tabContainer").innerHTML='';
@@ -193,7 +200,16 @@ if (!document.querySelector(`.group_${ce.root}`)){
 let newGroup = document.createElement("div");
 let newLabel = document.createElement("p");
 newLabel.textContent = ce.root;
+newLabel.style.padding="3px";
+newLabel.style.backgroundColor="white";
 newLabel.style.margin="3px";
+newLabel.style.margin="3px";
+newLabel.addEventListener("mousedown", () => {
+	let targetState = !ce.tabIsHidden;
+	setHiddenTabsForGroup(ce.root, targetState);
+			updateTabs();
+			return;
+});
 newGroup.prepend(newLabel);
 let newButton = document.createElement("button");
 newButton.innerHTML=`<i class="fa-regular fa-square-plus"></i>`;
@@ -202,6 +218,9 @@ newButton.addEventListener("click", () => {
 	newTab(homepage, ce.root);
 });
 newGroup.appendChild(newButton);
+
+
+
 
 newGroup.classList.add("group");
 newGroup.classList.add(`group_${ce.root}`);
@@ -272,11 +291,20 @@ let newWebview = document.querySelectorAll(".webview")[ce.id];
 	newWebview.classList.add("activeWebview");
 	newWebview.style.display = "flex";
 	}
+	
+	
+	
+	
+	// Appending tab:
+	if (!ce.tabIsHidden){
     if (ce.pinned){
     toAppendTo.prepend(newTabEl);
     } else {
     toAppendTo.appendChild(newTabEl);
     }
+	} else if (toAppendTo.classList.contains("group")){
+		toAppendTo.querySelector("button").style.display="none";
+	}
 	
 	
     newTabEl.addEventListener("mousedown", (event) => {
@@ -323,12 +351,6 @@ updateAddressBarValue();
 }
 
 save('tabs');
-
-
-// signup(null, user.un, user.pw, false);
-
-	
-	updateTabsAlreadyRunning = false;
 
 }
 
